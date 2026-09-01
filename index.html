@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JDkinior | Full-Stack & Mobile Developer</title>
-  <meta name="description" content="Portafolio profesional de JDkinior - Estudiante de Ingeniería de Software y Desarrollador Full-Stack & Móvil (Flutter, Node.js, Java, C#)." />
+  <title>JDkinior | Full-Stack & Mobile Software Developer</title>
+  <meta name="description" content="Portafolio profesional de JDkinior - Desarrollador Full-Stack & Móvil (Flutter, Dart, Node.js, Java, C#) y Estudiante de Ingeniería de Software." />
   
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -14,14 +14,14 @@
       theme: {
         extend: {
           colors: {
-            brand: {
-              50: '#f0f9ff',
-              100: '#e0f2fe',
-              400: '#38bdf8',
-              500: '#0ea5e9',
-              600: '#0284c7',
-              700: '#0369a1',
-              900: '#0c4a6e',
+            emerald: {
+              400: '#34d399',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+              950: '#022c22',
             }
           }
         }
@@ -29,48 +29,54 @@
     }
   </script>
 
-  <!-- Lucide Icons & Devicon -->
+  <!-- Lucide Icons & Devicon Fonts -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   
-  <!-- Custom Styles -->
+  <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body class="bg-[#0b0f19] text-slate-200 antialiased relative selection:bg-sky-500/30 selection:text-sky-200">
+<body class="bg-[#050a08] text-slate-200 antialiased relative selection:bg-emerald-500/30 selection:text-emerald-200">
 
-  <!-- Background Orbs -->
+  <!-- Interactive Particles Canvas -->
+  <canvas id="particlesCanvas"></canvas>
+
+  <!-- Glowing Radial Orbs -->
   <div class="glow-orb-1"></div>
   <div class="glow-orb-2"></div>
   <div class="glow-orb-3"></div>
 
-  <!-- Toast Notification -->
+  <!-- Toast Notification Alert -->
   <div id="toast"></div>
 
-  <!-- NAVBAR -->
+  <!-- NAVIGATION BAR -->
   <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
     <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      <!-- Logo -->
+      
+      <!-- Logo Brand -->
       <a href="#" class="flex items-center space-x-2 group">
         <span class="text-2xl font-bold font-mono text-gradient">&lt;JDkinior /&gt;</span>
       </a>
 
-      <!-- Desktop Nav Links -->
+      <!-- Desktop Nav Menu -->
       <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
-        <a href="#about" class="hover:text-sky-400 transition-colors" data-i18n="nav_about">Sobre Mí</a>
-        <a href="#skills" class="hover:text-sky-400 transition-colors" data-i18n="nav_skills">Habilidades</a>
-        <a href="#projects" class="hover:text-sky-400 transition-colors" data-i18n="nav_projects">Proyectos</a>
-        <a href="#github" class="hover:text-sky-400 transition-colors" data-i18n="nav_github">GitHub Stats</a>
-        <a href="#contact" class="hover:text-sky-400 transition-colors" data-i18n="nav_contact">Contacto</a>
+        <a href="#about" class="hover:text-emerald-400 transition-colors" data-i18n="nav_about">Sobre Mí</a>
+        <a href="#skills" class="hover:text-emerald-400 transition-colors" data-i18n="nav_skills">Habilidades</a>
+        <a href="#projects" class="hover:text-emerald-400 transition-colors" data-i18n="nav_projects">Proyectos en Vivo</a>
+        <a href="#github" class="hover:text-emerald-400 transition-colors" data-i18n="nav_github">Métricas GitHub</a>
+        <a href="#contact" class="hover:text-emerald-400 transition-colors" data-i18n="nav_contact">Contacto</a>
       </nav>
 
-      <!-- Action Buttons (Lang Switcher + CTA) -->
+      <!-- Action Buttons -->
       <div class="hidden md:flex items-center space-x-4">
-        <button id="langToggle" class="px-3.5 py-1.5 rounded-full border border-slate-700 bg-slate-900/60 hover:border-sky-500/50 hover:bg-slate-800 text-xs font-semibold text-slate-300 transition-all flex items-center space-x-1.5 shadow-sm">
-          <i data-lucide="globe" class="w-3.5 h-3.5 text-sky-400"></i>
+        <!-- Bilingual Switcher -->
+        <button id="langToggle" class="px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/40 hover:border-emerald-400/60 hover:bg-emerald-900/50 text-xs font-semibold text-emerald-300 transition-all flex items-center space-x-1.5 shadow-sm">
+          <i data-lucide="globe" class="w-3.5 h-3.5 text-emerald-400"></i>
           <span id="langToggleText">EN 🇺🇸</span>
         </button>
 
-        <a href="https://github.com/JDkinior" target="_blank" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-sky-500/20 transition-all transform hover:-translate-y-0.5 flex items-center space-x-1.5">
+        <!-- GitHub Profile CTA -->
+        <a href="https://github.com/JDkinior" target="_blank" class="px-4 py-2 rounded-xl btn-emerald-glow text-white text-xs font-semibold transition-all flex items-center space-x-1.5">
           <i data-lucide="github" class="w-4 h-4"></i>
           <span>GitHub</span>
         </a>
@@ -78,68 +84,98 @@
 
       <!-- Mobile Hamburger Button -->
       <div class="flex items-center space-x-3 md:hidden">
-        <button id="mobileLangToggle" onclick="document.getElementById('langToggle').click()" class="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-xs text-slate-300">
-          <i data-lucide="globe" class="w-4 h-4 text-sky-400"></i>
+        <button id="mobileLangToggle" onclick="document.getElementById('langToggle').click()" class="p-2 rounded-lg bg-emerald-950/80 border border-emerald-800/60 text-xs text-emerald-300">
+          <i data-lucide="globe" class="w-4 h-4 text-emerald-400"></i>
         </button>
-        <button id="mobileMenuBtn" class="p-2 rounded-lg bg-slate-900/80 border border-slate-800 text-slate-300 hover:text-white focus:outline-none">
+        <button id="mobileMenuBtn" class="p-2 rounded-lg bg-emerald-950/80 border border-emerald-800/60 text-slate-300 hover:text-white focus:outline-none">
           <i data-lucide="menu" class="w-6 h-6"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown Menu -->
-    <div id="mobileMenu" class="hidden md:hidden glass-nav border-t border-slate-800/80 px-6 py-4 space-y-3">
-      <a href="#about" class="block text-slate-300 hover:text-sky-400 py-1" data-i18n="nav_about">Sobre Mí</a>
-      <a href="#skills" class="block text-slate-300 hover:text-sky-400 py-1" data-i18n="nav_skills">Habilidades</a>
-      <a href="#projects" class="block text-slate-300 hover:text-sky-400 py-1" data-i18n="nav_projects">Proyectos</a>
-      <a href="#github" class="block text-slate-300 hover:text-sky-400 py-1" data-i18n="nav_github">GitHub Stats</a>
-      <a href="#contact" class="block text-slate-300 hover:text-sky-400 py-1" data-i18n="nav_contact">Contacto</a>
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden glass-nav border-t border-emerald-900/60 px-6 py-4 space-y-3">
+      <a href="#about" class="block text-slate-300 hover:text-emerald-400 py-1" data-i18n="nav_about">Sobre Mí</a>
+      <a href="#skills" class="block text-slate-300 hover:text-emerald-400 py-1" data-i18n="nav_skills">Habilidades</a>
+      <a href="#projects" class="block text-slate-300 hover:text-emerald-400 py-1" data-i18n="nav_projects">Proyectos en Vivo</a>
+      <a href="#github" class="block text-slate-300 hover:text-emerald-400 py-1" data-i18n="nav_github">Métricas GitHub</a>
+      <a href="#contact" class="block text-slate-300 hover:text-emerald-400 py-1" data-i18n="nav_contact">Contacto</a>
     </div>
   </header>
 
-  <!-- MAIN CONTENT -->
-  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-32 space-y-32">
+  <!-- MAIN CONTAINER -->
+  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-32 space-y-36">
 
     <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[80vh] flex flex-col justify-center items-start pt-10">
+    <section id="hero" class="min-h-[85vh] flex flex-col justify-center pt-8">
       
-      <!-- Status Badge -->
-      <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card border-sky-500/30 text-xs font-medium text-sky-300 mb-8 shadow-sm">
-        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span data-i18n="hero_badge">Disponible para Oportunidades & Pasantías</span>
-      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Column: Pitch & CTA -->
+        <div class="lg:col-span-7 space-y-7">
+          
+          <!-- Status Badge -->
+          <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card border-emerald-500/30 text-xs font-medium text-emerald-300 shadow-sm">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span data-i18n="hero_badge">Disponible para Pasantías & Oportunidades</span>
+          </div>
 
-      <!-- Hero Title -->
-      <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
-        <span data-i18n="hero_greeting">Hola, soy</span> <span class="text-gradient">JDkinior</span>
-      </h1>
+          <!-- Hero Greeting -->
+          <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-tight">
+            <span data-i18n="hero_greeting">Hola, soy</span> <span class="text-gradient">JDkinior</span>
+          </h1>
 
-      <!-- Role Subtitle -->
-      <p class="mt-4 text-xl sm:text-2xl md:text-3xl font-semibold text-slate-300" data-i18n="hero_role">
-        Desarrollador Full-Stack & Móvil | Estudiante de Ing. de Software
-      </p>
+          <!-- Role Subtitle -->
+          <p class="text-xl sm:text-2xl font-semibold text-slate-300" data-i18n="hero_role">
+            Desarrollador Full-Stack & Móvil | Estudiante de Ing. de Software
+          </p>
 
-      <!-- Description -->
-      <p class="mt-6 text-base sm:text-lg text-slate-400 max-w-2xl leading-relaxed" data-i18n="hero_desc">
-        Especializado en crear aplicaciones móviles fluidas con Flutter y sistemas web robustos con Node.js, Java y C#. Enfocado en código limpio, escalabilidad y experiencias intuitivas.
-      </p>
+          <!-- Description -->
+          <p class="text-base text-slate-400 max-w-xl leading-relaxed" data-i18n="hero_desc">
+            Especializado en construir aplicaciones móviles fluidas con Flutter y backends escalables con Node.js, Java y C#. Enfocado en código limpio, arquitecturas modernas y soluciones innovadoras.
+          </p>
 
-      <!-- CTA Action Buttons -->
-      <div class="mt-10 flex flex-wrap gap-4 items-center">
-        <a href="#projects" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-sky-500/25 transition-all transform hover:-translate-y-1 flex items-center space-x-2">
-          <span data-i18n="hero_btn_projects">Ver Proyectos</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
-        </a>
+          <!-- Action Buttons -->
+          <div class="pt-2 flex flex-wrap gap-4 items-center">
+            <a href="#projects" class="px-7 py-3.5 rounded-2xl btn-emerald-glow text-white font-semibold text-sm transition-all flex items-center space-x-2">
+              <span data-i18n="hero_btn_projects">Explorar Proyectos</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
 
-        <a href="#contact" class="px-7 py-3.5 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-sky-500/40 font-semibold text-sm transition-all transform hover:-translate-y-1 flex items-center space-x-2">
-          <i data-lucide="mail" class="w-4 h-4 text-sky-400"></i>
-          <span data-i18n="hero_btn_contact">Contáctame</span>
-        </a>
+            <a href="#contact" class="px-6 py-3.5 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-emerald-500/40 font-semibold text-sm transition-all flex items-center space-x-2">
+              <i data-lucide="mail" class="w-4 h-4 text-emerald-400"></i>
+              <span data-i18n="hero_btn_contact">Contáctame</span>
+            </a>
 
-        <a href="https://github.com/JDkinior" target="_blank" class="px-5 py-3.5 rounded-2xl glass-card text-slate-400 hover:text-white transition-all transform hover:-translate-y-1 flex items-center space-x-2">
-          <i data-lucide="github" class="w-4 h-4"></i>
-          <span data-i18n="hero_btn_github">GitHub</span>
-        </a>
+            <a href="https://github.com/JDkinior" target="_blank" class="px-5 py-3.5 rounded-2xl glass-card text-slate-400 hover:text-emerald-300 transition-all flex items-center space-x-2">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span data-i18n="hero_btn_github">GitHub</span>
+            </a>
+          </div>
+
+        </div>
+
+        <!-- Right Column: Interactive Animated Code Terminal -->
+        <div class="lg:col-span-5">
+          <div class="terminal-window">
+            
+            <div class="terminal-header">
+              <div class="terminal-dots">
+                <span class="terminal-dot bg-rose-500"></span>
+                <span class="terminal-dot bg-amber-500"></span>
+                <span class="terminal-dot bg-emerald-500"></span>
+              </div>
+              <span class="text-xs font-mono text-emerald-400/80 font-medium">developer.config.dart</span>
+              <div class="w-10"></div>
+            </div>
+
+            <div class="terminal-body">
+              <pre class="text-xs font-mono text-emerald-300/90 whitespace-pre-wrap"><code id="terminalCode"></code><span class="cursor-blink"></span></pre>
+            </div>
+
+          </div>
+        </div>
+
       </div>
 
     </section>
@@ -147,47 +183,47 @@
     <!-- ABOUT SECTION -->
     <section id="about" class="space-y-12">
       <div class="space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="about_badge">Conóceme</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="about_title">Sobre Mí & Enfoque</h2>
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="about_badge">Perfil & Filosofía</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="about_title">Sobre Mí & Enfoque Técnico</h2>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         
-        <!-- Left: Text Summary -->
+        <!-- Left Card -->
         <div class="lg:col-span-5 glass-card p-8 rounded-3xl space-y-6">
-          <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-500/20 to-indigo-500/20 border border-sky-500/30 flex items-center justify-center text-sky-400">
-            <i data-lucide="terminal" class="w-8 h-8"></i>
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <i data-lucide="code-2" class="w-7 h-7"></i>
           </div>
           <div class="space-y-4 text-slate-300 text-sm sm:text-base leading-relaxed">
             <p data-i18n="about_p1">
-              Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con una sólida pasión por la construcción de productos digitales modernos.
+              Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con un fuerte enfoque en el desarrollo de productos digitales ágiles, robustos y escalables.
             </p>
             <p data-i18n="about_p2">
-              Mi objetivo es transformar desafíos complejos en aplicaciones móviles elegantes y arquitecturas de backend altamente escalables.
+              Me apasiona el ecosistema de <strong>Flutter & Dart</strong> para soluciones móviles, así como el diseño de arquitecturas de backend eficientes y bases de datos optimizadas.
             </p>
           </div>
         </div>
 
-        <!-- Right: 4 Core Pillars Grid -->
+        <!-- Right 4 Core Pillars -->
         <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
           
           <div class="glass-card p-6 rounded-2xl space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
               <i data-lucide="smartphone" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-semibold text-white" data-i18n="about_card1_title">Desarrollo Móvil</h3>
+            <h3 class="text-base font-semibold text-white" data-i18n="about_card1_title">Desarrollo Móvil Multiplataforma</h3>
             <p class="text-xs text-slate-400 leading-relaxed" data-i18n="about_card1_desc">
-              Construcción de interfaces fluidas, reactivas y accesibles con Flutter y Dart para Android e iOS.
+              Interfaces reactivas, fluidas y con excelente experiencia de usuario en Android e iOS con Flutter.
             </p>
           </div>
 
           <div class="glass-card p-6 rounded-2xl space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
               <i data-lucide="server" class="w-5 h-5"></i>
             </div>
             <h3 class="text-base font-semibold text-white" data-i18n="about_card2_title">Arquitectura & Backend</h3>
             <p class="text-xs text-slate-400 leading-relaxed" data-i18n="about_card2_desc">
-              Diseño de APIs RESTful, microservicios y código limpio con Node.js, Java, C# y .NET.
+              Diseño de APIs RESTful seguras, patrones de diseño limpios y microservicios con Node.js, Java y C#.
             </p>
           </div>
 
@@ -197,17 +233,17 @@
             </div>
             <h3 class="text-base font-semibold text-white" data-i18n="about_card3_title">Bases de Datos & Cloud</h3>
             <p class="text-xs text-slate-400 leading-relaxed" data-i18n="about_card3_desc">
-              Modelado eficiente en bases relacionales (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).
+              Modelado eficiente relacional (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).
             </p>
           </div>
 
           <div class="glass-card p-6 rounded-2xl space-y-3">
-            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center">
+            <div class="w-10 h-10 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center">
               <i data-lucide="git-branch" class="w-5 h-5"></i>
             </div>
-            <h3 class="text-base font-semibold text-white" data-i18n="about_card4_title">Buenas Prácticas & DevOps</h3>
+            <h3 class="text-base font-semibold text-white" data-i18n="about_card4_title">DevOps & Metodologías</h3>
             <p class="text-xs text-slate-400 leading-relaxed" data-i18n="about_card4_desc">
-              Control de versiones con Git, contenedores Docker y metodologías ágiles orientadas a resultados.
+              Control de versiones Git, contenedores Docker, CI/CD y mentalidad de mejora continua.
             </p>
           </div>
 
@@ -220,13 +256,13 @@
     <section id="skills" class="space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="space-y-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="skills_badge">Stack Tecnológico</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="skills_badge">Stack Tecnológico</span>
           <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="skills_title">Habilidades & Tecnologías</h2>
         </div>
 
-        <!-- Filter Buttons -->
+        <!-- Category Filters -->
         <div class="flex flex-wrap gap-2">
-          <button onclick="filterSkills('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-sky-500/20 text-sky-400 border border-sky-500/50 transition-all" data-i18n="filter_all">Todos</button>
+          <button onclick="filterSkills('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/50 transition-all" data-i18n="filter_all">Todos</button>
           <button onclick="filterSkills('mobile')" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 border border-slate-800 hover:border-slate-700 transition-all" data-i18n="filter_mobile">Móvil</button>
           <button onclick="filterSkills('backend')" data-filter="backend" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 border border-slate-800 hover:border-slate-700 transition-all" data-i18n="filter_backend">Backend & Web</button>
           <button onclick="filterSkills('db')" data-filter="db" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 border border-slate-800 hover:border-slate-700 transition-all" data-i18n="filter_db">Bases de Datos</button>
@@ -234,100 +270,84 @@
         </div>
       </div>
 
-      <!-- Skills Cards Grid -->
+      <!-- Skills Badges Grid -->
       <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
         
-        <!-- Flutter -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="mobile">
           <i class="devicon-flutter-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Flutter</span>
         </div>
 
-        <!-- Dart -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="mobile">
           <i class="devicon-dart-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Dart</span>
         </div>
 
-        <!-- Node.js -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
           <i class="devicon-nodejs-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Node.js</span>
         </div>
 
-        <!-- JavaScript -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
           <i class="devicon-javascript-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">JavaScript</span>
         </div>
 
-        <!-- TypeScript -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
           <i class="devicon-typescript-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">TypeScript</span>
         </div>
 
-        <!-- Java -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
           <i class="devicon-java-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Java</span>
         </div>
 
-        <!-- C# -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
           <i class="devicon-csharp-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">C# / .NET</span>
         </div>
 
-        <!-- PostgreSQL -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
           <i class="devicon-postgresql-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">PostgreSQL</span>
         </div>
 
-        <!-- MySQL -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
           <i class="devicon-mysql-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">MySQL</span>
         </div>
 
-        <!-- Firebase -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db mobile">
           <i class="devicon-firebase-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Firebase</span>
         </div>
 
-        <!-- MongoDB -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
           <i class="devicon-mongodb-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">MongoDB</span>
         </div>
 
-        <!-- Docker -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
           <i class="devicon-docker-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Docker</span>
         </div>
 
-        <!-- Git -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
           <i class="devicon-git-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Git</span>
         </div>
 
-        <!-- GitHub -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-github-original text-4xl text-white"></i>
+          <i class="devicon-github-original text-4xl text-emerald-400"></i>
           <span class="text-xs font-semibold text-slate-200">GitHub</span>
         </div>
 
-        <!-- Postman -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
           <i class="devicon-postman-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">Postman</span>
         </div>
 
-        <!-- VS Code -->
         <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
           <i class="devicon-vscode-plain colored text-4xl"></i>
           <span class="text-xs font-semibold text-slate-200">VS Code</span>
@@ -336,152 +356,128 @@
       </div>
     </section>
 
-    <!-- PROJECTS SECTION -->
-    <section id="projects" class="space-y-12">
+    <!-- LIVE GITHUB PROJECTS SECTION -->
+    <section id="projects" class="space-y-10">
       <div class="space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="projects_badge">Portafolio</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="projects_title">Proyectos Destacados</h2>
-      </div>
-
-      <!-- Projects Grid -->
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-        <!-- PROJECT 1: MediTime (FEATURED MAIN CARD) -->
-        <div class="glass-card rounded-3xl overflow-hidden border-sky-500/40 md:col-span-2 lg:col-span-2 flex flex-col justify-between group">
-          <div class="p-8 space-y-6">
-            <div class="flex items-center justify-between">
-              <span class="px-3.5 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold flex items-center space-x-1.5">
-                <i data-lucide="star" class="w-3.5 h-3.5 fill-sky-400 text-sky-400"></i>
-                <span>Featured Project</span>
-              </span>
-              <span class="text-xs font-mono text-slate-400">Flutter • Dart</span>
-            </div>
-
-            <div class="space-y-2">
-              <h3 class="text-2xl sm:text-3xl font-bold text-white group-hover:text-sky-300 transition-colors">
-                MediTime - Healthcare & Prescriptions
-              </h3>
-              <p class="text-slate-400 text-sm leading-relaxed" data-i18n="proj1_desc">
-                Aplicación móvil desarrollada en Flutter/Dart para la gestión integral de recetas médicas, control y recordatorio inteligente de tratamientos y salud.
-              </p>
-            </div>
-
-            <!-- Feature Bullet points -->
-            <ul class="space-y-2 text-xs text-slate-300">
-              <li class="flex items-center space-x-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
-                <span data-i18n="proj1_feat1">Seguimiento y registro de medicamentos</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
-                <span data-i18n="proj1_feat2">Interfaz reactiva y amigable</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-sky-400 flex-shrink-0"></i>
-                <span data-i18n="proj1_feat3">Arquitectura escalable en Dart</span>
-              </li>
-            </ul>
-          </div>
-
-          <div class="p-8 pt-0 flex items-center space-x-4">
-            <a href="https://github.com/JDkinior/MediTime" target="_blank" class="px-5 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-900 font-semibold text-xs flex items-center space-x-2 transition-all shadow-md shadow-sky-500/20">
-              <i data-lucide="github" class="w-4 h-4"></i>
-              <span data-i18n="proj_btn_view">Ver en GitHub</span>
-            </a>
-          </div>
-        </div>
-
-        <!-- PROJECT 2: Full-Stack Backend API -->
-        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between space-y-6 group">
-          <div class="space-y-5">
-            <div class="flex items-center justify-between">
-              <span class="px-3 py-1 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-xs font-semibold">
-                Backend API
-              </span>
-              <span class="text-xs font-mono text-slate-400">Node.js • SQL</span>
-            </div>
-
-            <h3 class="text-xl font-bold text-white group-hover:text-indigo-300 transition-colors" data-i18n="proj2_title">
-              Arquitectura Backend & REST API
-            </h3>
-
-            <p class="text-slate-400 text-xs leading-relaxed" data-i18n="proj2_desc">
-              Servicios web robustos con autenticación segura JWT, control de acceso por roles y persistencia optimizada de datos.
-            </p>
-
-            <ul class="space-y-1.5 text-xs text-slate-300">
-              <li class="flex items-center space-x-2">
-                <i data-lucide="shield-check" class="w-4 h-4 text-indigo-400 flex-shrink-0"></i>
-                <span data-i18n="proj2_feat1">Autenticación & Autorización</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <i data-lucide="layers" class="w-4 h-4 text-indigo-400 flex-shrink-0"></i>
-                <span data-i18n="proj2_feat2">Control de errores y logs</span>
-              </li>
-              <li class="flex items-center space-x-2">
-                <i data-lucide="database" class="w-4 h-4 text-indigo-400 flex-shrink-0"></i>
-                <span data-i18n="proj2_feat3">Conexión a PostgreSQL / MongoDB</span>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <a href="https://github.com/JDkinior" target="_blank" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1.5">
-              <span data-i18n="proj_btn_view">Ver en GitHub</span>
-              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
-            </a>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- GITHUB METRICS SECTION -->
-    <section id="github" class="space-y-10">
-      <div class="space-y-3">
-        <span class="text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="github_badge">Actividad</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="github_title">Métricas & Estadísticas de GitHub</h2>
-        <p class="text-slate-400 text-sm max-w-xl" data-i18n="github_desc">
-          Mi actividad de código continuo y lenguajes más utilizados en repositorios públicos.
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="projects_badge">Repositorios en Vivo</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="projects_title">Proyectos Destacados en GitHub</h2>
+        <p class="text-slate-400 text-sm max-w-xl" data-i18n="projects_desc">
+          Conectado en tiempo real a la API de GitHub para mostrar repositorios públicos actualizados.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-        <!-- Stats Card -->
-        <div class="glass-card p-6 rounded-3xl flex justify-center items-center overflow-hidden">
-          <img src="https://github-readme-stats.vercel.app/api?username=JDkinior&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub Stats" class="w-full max-w-md" />
+      <!-- Dynamic Projects Grid (Populated by script.js) -->
+      <div id="githubProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6">
+        <!-- Skeleton Loaders -->
+        <div class="glass-card rounded-3xl p-8 h-64 skeleton-loader"></div>
+        <div class="glass-card rounded-3xl p-8 h-64 skeleton-loader"></div>
+      </div>
+    </section>
+
+    <!-- GITHUB METRICS & TOP LANGUAGES (NATIVE DYNAMIC STATS) -->
+    <section id="github" class="space-y-10">
+      <div class="space-y-3">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="github_badge">Métricas en Tiempo Real</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-white" data-i18n="github_title">Estadísticas & Top Lenguajes</h2>
+        <p class="text-slate-400 text-sm max-w-xl" data-i18n="github_desc">
+          Datos calculados en vivo directamente de mis repositorios y commits públicos.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Left: Summary Counters -->
+        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+          
+          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="folder-git-2" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div id="statTotalRepos" class="text-3xl font-extrabold font-mono text-white">21</div>
+              <div class="text-xs text-slate-400" data-i18n="stat_repos">Repositorios Públicos</div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
+            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 text-yellow-400 flex items-center justify-center">
+              <i data-lucide="star" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div id="statTotalStars" class="text-3xl font-extrabold font-mono text-white">2</div>
+              <div class="text-xs text-slate-400" data-i18n="stat_stars">Estrellas Totales</div>
+            </div>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
+            <div class="w-12 h-12 rounded-xl bg-teal-500/10 text-teal-400 flex items-center justify-center">
+              <i data-lucide="users" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div id="statTotalFollowers" class="text-3xl font-extrabold font-mono text-white">0</div>
+              <div class="text-xs text-slate-400" data-i18n="stat_followers">Seguidores</div>
+            </div>
+          </div>
+
         </div>
 
-        <!-- Top Langs Card -->
-        <div class="glass-card p-6 rounded-3xl flex justify-center items-center overflow-hidden">
-          <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=JDkinior&layout=compact&theme=tokyonight&hide_border=true" alt="Top Languages" class="w-full max-w-md" />
+        <!-- Right: Language Distribution Breakdown -->
+        <div class="lg:col-span-7 glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-lg font-bold text-white flex items-center space-x-2">
+                <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-400"></i>
+                <span data-i18n="stat_langs_title">Distribución de Lenguajes Más Usados</span>
+              </h3>
+              <span class="text-xs font-mono text-emerald-400">GitHub API Live</span>
+            </div>
+
+            <!-- Segmented Top Bar -->
+            <div id="langProgressBar" class="lang-progress-bar">
+              <div style="width: 40%; background-color: #00B4AB;"></div>
+              <div style="width: 35%; background-color: #F7DF1E;"></div>
+              <div style="width: 25%; background-color: #E34F26;"></div>
+            </div>
+          </div>
+
+          <!-- Dynamic Legend Items -->
+          <div id="githubLangsBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <!-- Populated by script.js -->
+          </div>
         </div>
+
       </div>
     </section>
 
     <!-- CONTACT SECTION -->
     <section id="contact" class="space-y-12">
-      <div class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden">
+      <div class="glass-card rounded-3xl p-8 sm:p-14 relative overflow-hidden border-emerald-500/40">
         
         <div class="max-w-2xl space-y-6">
-          <span class="text-xs font-bold uppercase tracking-wider text-sky-400" data-i18n="contact_badge">Hablemos</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400" data-i18n="contact_badge">¿Hablamos?</span>
           <h2 class="text-3xl sm:text-5xl font-extrabold text-white leading-tight" data-i18n="contact_title">
-            ¿Tienes un proyecto o vacante en mente?
+            ¿Tienes una vacante o proyecto en mente?
           </h2>
           <p class="text-slate-400 text-base leading-relaxed" data-i18n="contact_desc">
-            Estoy activamente abierto a ofertas laborales, pasantías y colaboraciones en proyectos.
+            Estoy activamente disponible para pasantías de ingeniería de software, puestos junior y proyectos de desarrollo.
           </p>
 
           <div class="pt-4 flex flex-wrap gap-4 items-center">
             <!-- Copy Email Button -->
-            <button onclick="copyEmail('tu_correo@gmail.com')" class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold text-sm shadow-xl shadow-sky-500/25 transition-all transform hover:-translate-y-0.5 flex items-center space-x-2">
+            <button onclick="copyEmail('degkp13@gmail.com')" class="px-6 py-3.5 rounded-2xl btn-emerald-glow text-white font-semibold text-sm transition-all flex items-center space-x-2">
               <i data-lucide="copy" class="w-4 h-4"></i>
-              <span data-i18n="contact_copy_btn">Copiar Correo</span>
+              <span data-i18n="contact_copy_btn">Copiar Email</span>
             </button>
 
+            <!-- Direct Mail Link -->
+            <a href="mailto:degkp13@gmail.com" class="px-6 py-3.5 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-emerald-500/40 font-semibold text-sm transition-all flex items-center space-x-2">
+              <i data-lucide="send" class="w-4 h-4 text-emerald-400"></i>
+              <span data-i18n="contact_send_mail">Enviar Correo Directo</span>
+            </a>
+
             <!-- LinkedIn Link -->
-            <a href="https://www.linkedin.com/in/TU_USUARIO_LINKEDIN/" target="_blank" class="px-6 py-3.5 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-sky-500/40 font-semibold text-sm transition-all transform hover:-translate-y-0.5 flex items-center space-x-2">
-              <i data-lucide="linkedin" class="w-4 h-4 text-sky-400"></i>
+            <a href="https://www.linkedin.com/in/TU_USUARIO_LINKEDIN/" target="_blank" class="px-6 py-3.5 rounded-2xl glass-card text-slate-200 hover:text-white hover:border-emerald-500/40 font-semibold text-sm transition-all flex items-center space-x-2">
+              <i data-lucide="linkedin" class="w-4 h-4 text-emerald-400"></i>
               <span data-i18n="contact_linkedin_btn">Conectar en LinkedIn</span>
             </a>
           </div>
@@ -493,23 +489,23 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-32 border-t border-slate-800/80 py-12 text-center text-xs text-slate-500 relative z-10">
+  <footer class="mt-36 border-t border-emerald-950/80 py-12 text-center text-xs text-slate-500 relative z-10">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-mono text-gradient font-bold">
+      <div class="font-mono text-gradient font-bold text-base">
         &lt;JDkinior /&gt;
       </div>
       <p data-i18n="footer_text">
         Diseñado y desarrollado por JDkinior. Todos los derechos reservados.
       </p>
       <div class="flex items-center space-x-4">
-        <a href="https://github.com/JDkinior" target="_blank" class="text-slate-400 hover:text-sky-400 transition-colors">
-          <i data-lucide="github" class="w-4 h-4"></i>
+        <a href="https://github.com/JDkinior" target="_blank" class="text-slate-400 hover:text-emerald-400 transition-colors">
+          <i data-lucide="github" class="w-5 h-5"></i>
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- Scripts -->
+  <!-- App Script -->
   <script src="script.js"></script>
 </body>
 </html>

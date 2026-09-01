@@ -1,35 +1,37 @@
-// Translations Dictionary
+// ==========================================
+// 1. TRANSLATIONS DICTIONARY (ES / EN)
+// ==========================================
 const translations = {
   es: {
     // Nav
     nav_about: "Sobre Mí",
     nav_skills: "Habilidades",
-    nav_projects: "Proyectos",
-    nav_github: "GitHub Stats",
+    nav_projects: "Proyectos en Vivo",
+    nav_github: "Métricas GitHub",
     nav_contact: "Contacto",
     
     // Hero
-    hero_badge: "Disponible para Oportunidades & Pasantías",
+    hero_badge: "Disponible para Pasantías & Oportunidades",
     hero_greeting: "Hola, soy",
     hero_role: "Desarrollador Full-Stack & Móvil | Estudiante de Ing. de Software",
-    hero_desc: "Especializado en crear aplicaciones móviles fluidas con Flutter y sistemas web robustos con Node.js, Java y C#. Enfocado en código limpio, escalabilidad y experiencias intuitivas.",
-    hero_btn_projects: "Ver Proyectos",
+    hero_desc: "Especializado en construir aplicaciones móviles fluidas con Flutter y backends escalables con Node.js, Java y C#. Enfocado en código limpio, arquitecturas modernas y soluciones innovadoras.",
+    hero_btn_projects: "Explorar Proyectos",
     hero_btn_contact: "Contáctame",
-    hero_btn_github: "Perfil de GitHub",
+    hero_btn_github: "GitHub Oficial",
     
     // About
-    about_badge: "Conóceme",
-    about_title: "Sobre Mí & Enfoque",
-    about_p1: "Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con una sólida pasión por la construcción de productos digitales modernos.",
-    about_p2: "Mi objetivo es transformar desafíos complejos en aplicaciones móviles elegantes y arquitecturas de backend altamente escalables.",
+    about_badge: "Perfil & Filosofía",
+    about_title: "Sobre Mí & Enfoque Técnico",
+    about_p1: "Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con un fuerte enfoque en el desarrollo de productos digitales ágiles, robustos y escalables.",
+    about_p2: "Me apasiona el ecosistema de <strong>Flutter & Dart</strong> para soluciones móviles, así como el diseño de arquitecturas de backend eficientes y bases de datos optimizadas.",
     about_card1_title: "Desarrollo Móvil Multiplataforma",
-    about_card1_desc: "Construcción de interfaces fluidas, reactivas y accesibles con Flutter y Dart para Android e iOS.",
+    about_card1_desc: "Interfaces reactivas, fluidas y con excelente experiencia de usuario en Android e iOS con Flutter.",
     about_card2_title: "Arquitectura & Backend",
-    about_card2_desc: "Diseño de APIs RESTful, microservicios y código limpio con Node.js, Java, C# y .NET.",
+    about_card2_desc: "Diseño de APIs RESTful seguras, patrones de diseño limpios y microservicios con Node.js, Java y C#.",
     about_card3_title: "Bases de Datos & Cloud",
-    about_card3_desc: "Modelado eficiente en bases relacionales (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).",
-    about_card4_title: "Buenas Prácticas & DevOps",
-    about_card4_desc: "Control de versiones con Git, contenedores Docker y metodologías ágiles orientadas a resultados.",
+    about_card3_desc: "Modelado eficiente relacional (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).",
+    about_card4_title: "DevOps & Metodologías",
+    about_card4_desc: "Control de versiones Git, contenedores Docker, CI/CD y mentalidad de mejora continua.",
 
     // Skills
     skills_badge: "Stack Tecnológico",
@@ -40,39 +42,31 @@ const translations = {
     filter_db: "Bases de Datos",
     filter_tools: "Herramientas",
 
-    // Projects
-    projects_badge: "Portafolio",
-    projects_title: "Proyectos Destacados",
-    proj1_desc: "Aplicación móvil desarrollada en Flutter/Dart para la gestión integral de recetas médicas, control y recordatorio inteligente de tratamientos y salud.",
-    proj1_feat1: "Seguimiento y registro de medicamentos",
-    proj1_feat2: "Interfaz reactiva y amigable",
-    proj1_feat3: "Arquitectura escalable en Dart",
-    proj_btn_view: "Ver en GitHub",
-    proj_btn_demo: "Detalles",
+    // Projects (Dynamic GitHub)
+    projects_badge: "Repositorios en Vivo",
+    projects_title: "Proyectos Destacados en GitHub",
+    projects_desc: "Conectado en tiempo real a la API de GitHub para mostrar repositorios públicos actualizados.",
+    proj_stars: "Estrellas",
+    proj_forks: "Forks",
+    proj_updated: "Actualizado",
+    proj_view_repo: "Ver Repositorio",
+    proj_loading: "Sincronizando repositorios desde GitHub...",
 
-    proj2_title: "Arquitectura Backend & REST API",
-    proj2_desc: "Servicios web robustos con autenticación segura JWT, control de acceso por roles y persistencia optimizada de datos.",
-    proj2_feat1: "Autenticación & Autorización",
-    proj2_feat2: "Control de errores y logs",
-    proj2_feat3: "Conexión a PostgreSQL / MongoDB",
-
-    proj3_title: "Plataforma Web Interactiva",
-    proj3_desc: "Aplicación web moderna con componentes reutilizables, consumo de APIs y diseño totalmente adaptativo.",
-    proj3_feat1: "UI/UX moderna & fluida",
-    proj3_feat2: "Integración con Cloud / Firebase",
-    proj3_feat3: "Despliegue continuo",
-
-    // GitHub
-    github_badge: "Actividad",
-    github_title: "Métricas & Estadísticas de GitHub",
-    github_desc: "Mi actividad de código continuo y lenguajes más utilizados en repositorios públicos.",
+    // GitHub Stats (Dynamic Native)
+    github_badge: "Métricas en Tiempo Real",
+    github_title: "Estadísticas & Top Lenguajes",
+    github_desc: "Datos calculados en vivo directamente de mis repositorios y commits públicos.",
+    stat_repos: "Repositorios Públicos",
+    stat_stars: "Estrellas Totales",
+    stat_followers: "Seguidores",
+    stat_langs_title: "Distribución de Lenguajes Más Usados",
 
     // Contact
-    contact_badge: "Hablemos",
-    contact_title: "¿Tienes un proyecto o vacante en mente?",
-    contact_desc: "Estoy activamente abierto a ofertas laborales, pasantías y colaboraciones en proyectos.",
-    contact_copy_btn: "Copiar Correo",
-    contact_send_mail: "Enviar un Correo",
+    contact_badge: "¿Hablamos?",
+    contact_title: "¿Tienes una vacante o proyecto en mente?",
+    contact_desc: "Estoy activamente disponible para pasantías de ingeniería de software, puestos junior y proyectos de desarrollo.",
+    contact_copy_btn: "Copiar Email",
+    contact_send_mail: "Enviar Correo Directo",
     contact_linkedin_btn: "Conectar en LinkedIn",
     contact_toast: "¡Correo electrónico copiado al portapapeles! 🚀",
 
@@ -83,32 +77,32 @@ const translations = {
     // Nav
     nav_about: "About Me",
     nav_skills: "Skills",
-    nav_projects: "Projects",
-    nav_github: "GitHub Stats",
+    nav_projects: "Live Projects",
+    nav_github: "GitHub Metrics",
     nav_contact: "Contact",
     
     // Hero
-    hero_badge: "Open to Internships & Work Opportunities",
+    hero_badge: "Open to Internships & Opportunities",
     hero_greeting: "Hi, I'm",
     hero_role: "Full-Stack & Mobile Developer | Software Engineering Student",
-    hero_desc: "Specialized in building seamless mobile apps with Flutter and scalable web backends with Node.js, Java, and C#. Dedicated to clean architecture and intuitive user experiences.",
-    hero_btn_projects: "View Projects",
+    hero_desc: "Specialized in crafting fluid mobile applications with Flutter and scalable backends with Node.js, Java, and C#. Dedicated to clean code, modern architecture, and innovative solutions.",
+    hero_btn_projects: "Explore Projects",
     hero_btn_contact: "Get in Touch",
-    hero_btn_github: "GitHub Profile",
+    hero_btn_github: "Official GitHub",
     
     // About
-    about_badge: "Get to know me",
-    about_title: "About Me & Focus",
-    about_p1: "I am a <strong>Software Engineering / Computer Science Student</strong> passionate about building impactful, high-performance software.",
-    about_p2: "My focus is turning complex challenges into elegant cross-platform mobile apps and scalable backend solutions.",
+    about_badge: "Profile & Philosophy",
+    about_title: "About Me & Technical Focus",
+    about_p1: "I am a <strong>Software Engineering / Computer Science Student</strong> with a deep focus on building scalable, high-performance digital products.",
+    about_p2: "Passionate about the <strong>Flutter & Dart</strong> ecosystem for cross-platform mobile experiences, as well as robust backend architecture and data design.",
     about_card1_title: "Cross-Platform Mobile",
-    about_card1_desc: "Crafting fluid, reactive, and accessible UIs with Flutter & Dart for Android & iOS.",
+    about_card1_desc: "Creating responsive, fluid, and accessible mobile apps with Flutter & Dart for Android & iOS.",
     about_card2_title: "Architecture & Backend",
-    about_card2_desc: "Designing RESTful APIs, clean architectures, and microservices using Node.js, Java, C#, and .NET.",
+    about_card2_desc: "Designing secure RESTful APIs, clean patterns, and services with Node.js, Java, and C#.",
     about_card3_title: "Databases & Cloud",
-    about_card3_desc: "Efficient data modeling in relational (PostgreSQL, MySQL) and NoSQL (Firebase, MongoDB) systems.",
-    about_card4_title: "Best Practices & DevOps",
-    about_card4_desc: "Version control with Git, containerization with Docker, and agile development workflows.",
+    about_card3_desc: "Efficient data modeling in relational (PostgreSQL, MySQL) and NoSQL (Firebase, MongoDB).",
+    about_card4_title: "DevOps & Tooling",
+    about_card4_desc: "Version control with Git, Docker containers, CI/CD, and agile problem solving.",
 
     // Skills
     skills_badge: "Tech Stack",
@@ -119,41 +113,33 @@ const translations = {
     filter_db: "Databases",
     filter_tools: "Tools",
 
-    // Projects
-    projects_badge: "Portfolio",
-    projects_title: "Featured Projects",
-    proj1_desc: "Cross-platform mobile application built with Flutter & Dart for medical prescription management, treatment tracking, and user healthcare convenience.",
-    proj1_feat1: "Medication & prescription tracking",
-    proj1_feat2: "Intuitive and responsive mobile UI",
-    proj1_feat3: "Clean Architecture in Dart",
-    proj_btn_view: "View on GitHub",
-    proj_btn_demo: "Details",
+    // Projects (Dynamic GitHub)
+    projects_badge: "Live Repositories",
+    projects_title: "Featured GitHub Projects",
+    projects_desc: "Connected in real-time to GitHub REST API showcasing live public repositories.",
+    proj_stars: "Stars",
+    proj_forks: "Forks",
+    proj_updated: "Updated",
+    proj_view_repo: "View Repository",
+    proj_loading: "Syncing repositories from GitHub...",
 
-    proj2_title: "Backend Architecture & REST API",
-    proj2_desc: "Scalable backend services featuring JWT authentication, role-based access control, and optimized database persistence.",
-    proj2_feat1: "Auth & Security integration",
-    proj2_feat2: "Error handling & logging",
-    proj2_feat3: "PostgreSQL / MongoDB connection",
-
-    proj3_title: "Interactive Web Platform",
-    proj3_desc: "Modern responsive web application with reusable component architecture and cloud service integration.",
-    proj3_feat1: "Modern & fluid UI/UX",
-    proj3_feat2: "Firebase / Cloud integration",
-    proj3_feat3: "CI/CD & fast deployments",
-
-    // GitHub
-    github_badge: "Activity",
-    github_title: "GitHub Metrics & Analytics",
-    github_desc: "Continuous coding activity and top languages across public repositories.",
+    // GitHub Stats (Dynamic Native)
+    github_badge: "Real-time Metrics",
+    github_title: "Analytics & Top Languages",
+    github_desc: "Live calculated data directly from my public repositories and commits.",
+    stat_repos: "Public Repositories",
+    stat_stars: "Total Stars Earned",
+    stat_followers: "Followers",
+    stat_langs_title: "Top Languages Breakdown",
 
     // Contact
     contact_badge: "Let's Connect",
-    contact_title: "Have a project or opportunity in mind?",
-    contact_desc: "I am actively open to internships, junior software engineer roles, and collaborative projects.",
+    contact_title: "Have an internship or project in mind?",
+    contact_desc: "I am actively open to software engineering internships, junior developer roles, and collaborations.",
     contact_copy_btn: "Copy Email",
-    contact_send_mail: "Send an Email",
+    contact_send_mail: "Send Direct Email",
     contact_linkedin_btn: "Connect on LinkedIn",
-    contact_toast: "Email copied to clipboard! 🚀",
+    contact_toast: "Email address copied to clipboard! 🚀",
 
     // Footer
     footer_text: "Designed and built by JDkinior. All rights reserved."
@@ -162,13 +148,13 @@ const translations = {
 
 let currentLang = localStorage.getItem('jdkinior_lang') || 'es';
 
+// Language Switcher Function
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('jdkinior_lang', lang);
   
-  // Update texts
-  const elements = document.querySelectorAll('[data-i18n]');
-  elements.forEach(el => {
+  // Update data-i18n elements
+  document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (translations[lang] && translations[lang][key]) {
       el.innerHTML = translations[lang][key];
@@ -176,18 +162,382 @@ function setLanguage(lang) {
   });
 
   // Update button label
-  const langToggleBtn = document.getElementById('langToggleText');
-  if (langToggleBtn) {
-    langToggleBtn.textContent = lang === 'es' ? 'EN 🇺🇸' : 'ES 🇪🇸';
+  const langToggleText = document.getElementById('langToggleText');
+  if (langToggleText) {
+    langToggleText.textContent = lang === 'es' ? 'EN 🇺🇸' : 'ES 🇪🇸';
   }
 
-  // Refresh Lucide icons
+  // Refresh icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
 }
 
-// Copy Email Function
+// ==========================================
+// 2. INTERACTIVE PARTICLES CANVAS (EMERALD)
+// ==========================================
+function initParticleCanvas() {
+  const canvas = document.getElementById('particlesCanvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  
+  let width, height;
+  let particles = [];
+  const particleCount = window.innerWidth < 768 ? 35 : 70;
+  
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.vx = (Math.random() - 0.5) * 0.4;
+      this.vy = (Math.random() - 0.5) * 0.4;
+      this.radius = Math.random() * 1.8 + 0.8;
+      this.alpha = Math.random() * 0.5 + 0.2;
+    }
+
+    update() {
+      this.x += this.vx;
+      this.y += this.vy;
+
+      if (this.x < 0) this.x = width;
+      if (this.x > width) this.x = 0;
+      if (this.y < 0) this.y = height;
+      if (this.y > height) this.y = 0;
+    }
+
+    draw() {
+      ctx.beginPath();
+      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(52, 211, 153, ${this.alpha})`;
+      ctx.fill();
+    }
+  }
+
+  for (let i = 0; i < particleCount; i++) {
+    particles.push(new Particle());
+  }
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+
+    // Draw connecting lines
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.7;
+          ctx.stroke();
+        }
+      }
+    }
+
+    particles.forEach(p => {
+      p.update();
+      p.draw();
+    });
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+}
+
+// ==========================================
+// 3. GITHUB REST API SERVICE (LIVE DATA)
+// ==========================================
+const GITHUB_USERNAME = 'JDkinior';
+
+const LANGUAGE_COLORS = {
+  Dart: '#00B4AB',
+  JavaScript: '#F7DF1E',
+  TypeScript: '#3178C6',
+  HTML: '#E34F26',
+  CSS: '#1572B6',
+  Java: '#ED8B00',
+  'C#': '#239120',
+  Python: '#3776AB',
+  Shell: '#89e051',
+  Vue: '#41B883',
+  Other: '#10b981'
+};
+
+// Fallback data in case GitHub API rate limits are hit
+const FALLBACK_REPOS = [
+  {
+    name: "MediTime",
+    description: "Aplicación móvil desarrollada en Flutter/Dart para la gestión y recordatorio inteligente de recetas médicas y tratamientos.",
+    html_url: "https://github.com/JDkinior/MediTime",
+    language: "Dart",
+    stargazers_count: 2,
+    forks_count: 0,
+    topics: ["flutter", "dart", "healthcare", "mobile-app"],
+    updated_at: "2026-08-20T12:00:00Z",
+    featured: true
+  },
+  {
+    name: "Tabordic-Taller-2-DSS",
+    description: "Proyecto de desarrollo de software y arquitectura de sistemas con buenas prácticas de ingeniería.",
+    html_url: "https://github.com/JDkinior/Tabordic-Taller-2-DSS",
+    language: "JavaScript",
+    stargazers_count: 0,
+    forks_count: 0,
+    topics: ["javascript", "software-design", "clean-code"],
+    updated_at: "2026-07-15T12:00:00Z",
+    featured: false
+  },
+  {
+    name: "Tabordic-s",
+    description: "Componente web y maquetación interactiva con enfoque responsivo y accesible.",
+    html_url: "https://github.com/JDkinior/Tabordic-s",
+    language: "HTML",
+    stargazers_count: 0,
+    forks_count: 0,
+    topics: ["html5", "css3", "web"],
+    updated_at: "2026-06-10T12:00:00Z",
+    featured: false
+  },
+  {
+    name: "zenityOS",
+    description: "Sistema y utilidades de automatización con enfoque en rendimiento y desarrollo estructurado.",
+    html_url: "https://github.com/JDkinior/zenityOS",
+    language: "Shell",
+    stargazers_count: 0,
+    forks_count: 0,
+    topics: ["automation", "os", "devops"],
+    updated_at: "2026-05-18T12:00:00Z",
+    featured: false
+  }
+];
+
+async function loadGitHubData() {
+  const projectsContainer = document.getElementById('githubProjectsGrid');
+  const userStatsContainer = document.getElementById('githubUserStats');
+  const langsBreakdownContainer = document.getElementById('githubLangsBreakdown');
+  
+  try {
+    // 1. Fetch user general profile
+    const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
+    let userData = { public_repos: 21, followers: 0, following: 0 };
+    if (userRes.ok) {
+      userData = await userRes.json();
+    }
+
+    // 2. Fetch public repositories
+    const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
+    let repos = [];
+    if (reposRes.ok) {
+      repos = await reposRes.json();
+    } else {
+      console.warn('Using fallback repository data due to GitHub API limit');
+      repos = FALLBACK_REPOS;
+    }
+
+    // Calculate aggregate metrics
+    let totalStars = 0;
+    const languageCounts = {};
+
+    repos.forEach(repo => {
+      // Exclude forks or .github.io repo if desired
+      totalStars += repo.stargazers_count || 0;
+      if (repo.language) {
+        languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1;
+      }
+    });
+
+    // 3. Render Stats Cards
+    renderStats(userData.public_repos || repos.length, totalStars, userData.followers || 0);
+
+    // 4. Render Language Breakdown
+    renderLanguages(languageCounts);
+
+    // 5. Render Featured & Live Repositories
+    renderRepositories(repos);
+
+  } catch (error) {
+    console.error('Error loading GitHub data:', error);
+    renderStats(21, 2, 0);
+    renderLanguages({ Dart: 4, JavaScript: 8, HTML: 5, Java: 2, CSS: 2 });
+    renderRepositories(FALLBACK_REPOS);
+  }
+}
+
+function renderStats(reposCount, totalStars, followers) {
+  document.getElementById('statTotalRepos').textContent = reposCount;
+  document.getElementById('statTotalStars').textContent = totalStars;
+  document.getElementById('statTotalFollowers').textContent = followers;
+}
+
+function renderLanguages(langCounts) {
+  const total = Object.values(langCounts).reduce((a, b) => a + b, 0);
+  const container = document.getElementById('githubLangsBreakdown');
+  const barContainer = document.getElementById('langProgressBar');
+  if (!container || !barContainer) return;
+
+  container.innerHTML = '';
+  barContainer.innerHTML = '';
+
+  const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
+
+  sortedLangs.slice(0, 5).forEach(([lang, count]) => {
+    const percentage = ((count / total) * 100).toFixed(1);
+    const color = LANGUAGE_COLORS[lang] || '#10b981';
+
+    // Segment in top bar
+    const segment = document.createElement('div');
+    segment.style.width = `${percentage}%`;
+    segment.style.backgroundColor = color;
+    segment.title = `${lang}: ${percentage}%`;
+    segment.className = 'h-full transition-all duration-700';
+    barContainer.appendChild(segment);
+
+    // Legend item
+    const item = document.createElement('div');
+    item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-900/50 border border-emerald-950/60 text-xs';
+    item.innerHTML = `
+      <div class="flex items-center space-x-2.5">
+        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>
+        <span class="font-medium text-slate-200">${lang}</span>
+      </div>
+      <span class="font-mono text-emerald-400 font-semibold">${percentage}%</span>
+    `;
+    container.appendChild(item);
+  });
+}
+
+function renderRepositories(repos) {
+  const grid = document.getElementById('githubProjectsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+
+  // Sort: Put 'MediTime' first, then by stars and updated date
+  const sorted = [...repos].sort((a, b) => {
+    if (a.name.toLowerCase() === 'meditime') return -1;
+    if (b.name.toLowerCase() === 'meditime') return 1;
+    return (b.stargazers_count || 0) - (a.stargazers_count || 0);
+  });
+
+  // Take top 6 repositories
+  const displayRepos = sorted.slice(0, 6);
+
+  displayRepos.forEach(repo => {
+    const isFeatured = repo.name.toLowerCase() === 'meditime';
+    const langColor = LANGUAGE_COLORS[repo.language] || '#34d399';
+    const desc = repo.description || 'Proyecto de desarrollo de software desarrollado por JDkinior.';
+    
+    const card = document.createElement('div');
+    card.className = `glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6 ${
+      isFeatured ? 'border-emerald-500/50 md:col-span-2 shadow-lg shadow-emerald-500/10' : 'border-slate-800/80'
+    }`;
+
+    // Format topics
+    let topicsHtml = '';
+    if (repo.topics && repo.topics.length > 0) {
+      topicsHtml = repo.topics.slice(0, 4).map(t => 
+        `<span class="px-2.5 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-500/20 text-[11px] font-mono text-emerald-300">#${t}</span>`
+      ).join(' ');
+    }
+
+    card.innerHTML = `
+      <div class="space-y-4">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            ${isFeatured ? `
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center space-x-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>Proyecto Destacado</span>
+              </span>
+            ` : `
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-800 text-xs font-mono">
+                Public Repo
+              </span>
+            `}
+          </div>
+
+          <!-- Stars & Forks -->
+          <div class="flex items-center space-x-3 text-xs text-slate-400 font-mono">
+            <span class="flex items-center space-x-1"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i> <span>${repo.stargazers_count || 0}</span></span>
+            <span class="flex items-center space-x-1"><i data-lucide="git-fork" class="w-3.5 h-3.5 text-slate-400"></i> <span>${repo.forks_count || 0}</span></span>
+          </div>
+        </div>
+
+        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+          ${repo.name}
+        </h3>
+
+        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+          ${desc}
+        </p>
+
+        ${topicsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${topicsHtml}</div>` : ''}
+      </div>
+
+      <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+        <div class="flex items-center space-x-2 text-xs font-medium text-slate-300">
+          <span class="w-3 h-3 rounded-full" style="background-color: ${langColor}"></span>
+          <span>${repo.language || 'Software'}</span>
+        </div>
+
+        <a href="${repo.html_url}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all flex items-center space-x-1.5">
+          <span>Ver en GitHub</span>
+          <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    `;
+
+    grid.appendChild(card);
+  });
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+// ==========================================
+// 4. TERMINAL CODE ANIMATION (HERO)
+// ==========================================
+const terminalCodeSnippets = [
+  `const developer = {
+  name: "JDkinior",
+  role: "Full-Stack & Mobile Developer",
+  focus: ["Flutter", "Dart", "Node.js", "Java", "C#"],
+  status: "🟢 Available for Opportunities & Internships",
+  location: "Colombia",
+  passion: "Clean Architecture & High-Performance Apps"
+};`,
+  `// Building MediTime Mobile App...
+import 'package:flutter/material.dart';
+
+void main() => runApp(
+  MediTimeApp(theme: AppTheme.emerald)
+);`
+];
+
+function initTerminal() {
+  const terminalContent = document.getElementById('terminalCode');
+  if (!terminalContent) return;
+
+  let snippetIndex = 0;
+  terminalContent.textContent = terminalCodeSnippets[0];
+}
+
+// ==========================================
+// 5. UTILITIES (Copy Email, Filter, Menu)
+// ==========================================
 function copyEmail(email) {
   navigator.clipboard.writeText(email).then(() => {
     showToast(translations[currentLang].contact_toast);
@@ -205,17 +555,16 @@ function showToast(message) {
   }, 3500);
 }
 
-// Tech Filter logic
 function filterSkills(category) {
   const cards = document.querySelectorAll('.skill-card');
   const buttons = document.querySelectorAll('.filter-btn');
 
   buttons.forEach(btn => {
     if (btn.getAttribute('data-filter') === category) {
-      btn.classList.add('bg-sky-500/20', 'text-sky-400', 'border-sky-500/50');
+      btn.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
       btn.classList.remove('text-slate-400', 'border-slate-800');
     } else {
-      btn.classList.remove('bg-sky-500/20', 'text-sky-400', 'border-sky-500/50');
+      btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
       btn.classList.add('text-slate-400', 'border-slate-800');
     }
   });
@@ -230,26 +579,30 @@ function filterSkills(category) {
   });
 }
 
-// Mobile Menu Toggle
 function setupMobileMenu() {
   const toggleBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
-  const links = mobileMenu.querySelectorAll('a');
+  if (!toggleBtn || !mobileMenu) return;
 
   toggleBtn.addEventListener('click', () => {
     mobileMenu.classList.toggle('hidden');
   });
 
-  links.forEach(link => {
+  mobileMenu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
       mobileMenu.classList.add('hidden');
     });
   });
 }
 
-// Initialize on DOM Ready
+// ==========================================
+// 6. INITIALIZATION
+// ==========================================
 document.addEventListener('DOMContentLoaded', () => {
   setLanguage(currentLang);
+  initParticleCanvas();
+  initTerminal();
+  loadGitHubData();
   setupMobileMenu();
 
   const langBtn = document.getElementById('langToggle');
@@ -259,7 +612,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Lucide Icons init
   if (window.lucide) {
     window.lucide.createIcons();
   }
