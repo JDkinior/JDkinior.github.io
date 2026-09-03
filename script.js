@@ -192,7 +192,7 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. ORGANIC DYNAMIC TRIANGULATION (ASYMMETRIC SHAPES & LIVING MOTION)
+// 3. ORGANIC DYNAMIC TRIANGULATION (ASYMMETRIC LIVING MESH + AMBIENT PARTICLES)
 // ==========================================
 function initTriangleCanvas() {
   const canvas = document.getElementById('triangleCanvas');
@@ -236,14 +236,24 @@ function initTriangleCanvas() {
         const baseX = c * spacing + xOffset + jx;
         const baseY = y + jy;
 
+        // ~35% of vertices act as visible ambient floating particles
+        const isAmbient = Math.random() < 0.35;
+        const ambientBaseAlpha = isAmbient ? (0.16 + Math.random() * 0.16) : 0;
+
         const idx = vertices.length;
         vertices.push({
           baseX: baseX,
           baseY: baseY,
           x: baseX,
           y: baseY,
-          alpha: 0,
-          targetAlpha: 0,
+          isAmbient: isAmbient,
+          ambientBaseAlpha: ambientBaseAlpha,
+          twinkleSpeed: 0.0010 + Math.random() * 0.0016,
+          twinklePhase: Math.random() * Math.PI * 2,
+          radius: isAmbient ? (1.5 + Math.random() * 1.2) : 2.2,
+          mouseAlpha: 0,
+          targetMouseAlpha: 0,
+          pointAlpha: 0,
           // Organic floating drift parameters
           freqX: 0.0006 + Math.random() * 0.0009,
           freqY: 0.0006 + Math.random() * 0.0009,
@@ -335,7 +345,7 @@ function initTriangleCanvas() {
 
     const isDark = document.documentElement.classList.contains('dark');
 
-    // 1. Update vertex positions with continuous organic floating motion
+    // 1. Update vertex positions and visibility (both ambient & mouse)
     for (let i = 0; i < vertices.length; i++) {
       const v = vertices[i];
 
@@ -351,31 +361,41 @@ function initTriangleCanvas() {
 
       if (dist < interactionRadius) {
         const factor = 1 - dist / interactionRadius;
-        v.targetAlpha = Math.pow(factor, 1.2);
+        v.targetMouseAlpha = Math.pow(factor, 1.2);
         // Subtle organic deflection towards cursor
         const pull = factor * 11;
         v.x += (curBaseX + (dx / (dist || 1)) * pull - v.x) * 0.15;
         v.y += (curBaseY + (dy / (dist || 1)) * pull - v.y) * 0.15;
       } else {
         // Smoothly resets to floating base when away from cursor
-        v.targetAlpha = 0;
+        v.targetMouseAlpha = 0;
         v.x += (curBaseX - v.x) * 0.15;
         v.y += (curBaseY - v.y) * 0.15;
       }
 
-      // Smooth decay / delay
-      v.alpha += (v.targetAlpha - v.alpha) * 0.10;
+      // Smooth decay / delay for mouse interaction
+      v.mouseAlpha += (v.targetMouseAlpha - v.mouseAlpha) * 0.10;
+
+      // Ambient particle gentle breathing / twinkling at low intensity
+      let ambientAlpha = 0;
+      if (v.isAmbient) {
+        const twinkle = (Math.sin(time * v.twinkleSpeed + v.twinklePhase) + 1) * 0.5;
+        ambientAlpha = v.ambientBaseAlpha * (0.65 + 0.35 * twinkle);
+      }
+
+      // Point overall alpha (ambient when far, intense when hovered)
+      v.pointAlpha = Math.max(ambientAlpha, v.mouseAlpha);
     }
 
-    // 2. Draw Asymmetric Triangles (Surfaces)
+    // 2. Draw Asymmetric Triangles (Surfaces) - only where mouse is active!
     for (let i = 0; i < triangles.length; i++) {
       const [i1, i2, i3] = triangles[i];
       const v1 = vertices[i1];
       const v2 = vertices[i2];
       const v3 = vertices[i3];
 
-      const minAlpha = Math.min(v1.alpha, v2.alpha, v3.alpha);
-      if (minAlpha > 0.03) {
+      const minMouseAlpha = Math.min(v1.mouseAlpha, v2.mouseAlpha, v3.mouseAlpha);
+      if (minMouseAlpha > 0.03) {
         ctx.beginPath();
         ctx.moveTo(v1.x, v1.y);
         ctx.lineTo(v2.x, v2.y);
@@ -383,46 +403,56 @@ function initTriangleCanvas() {
         ctx.closePath();
 
         ctx.fillStyle = isDark
-          ? `rgba(16, 185, 129, ${minAlpha * 0.22})`
-          : `rgba(52, 211, 153, ${minAlpha * 0.18})`;
+          ? `rgba(16, 185, 129, ${minMouseAlpha * 0.22})`
+          : `rgba(52, 211, 153, ${minMouseAlpha * 0.18})`;
         ctx.fill();
       }
     }
 
-    // 3. Draw Connecting Edges
+    // 3. Draw Connecting Edges - only where mouse is active!
     for (let i = 0; i < edges.length; i++) {
       const [i1, i2] = edges[i];
       const v1 = vertices[i1];
       const v2 = vertices[i2];
 
-      const edgeAlpha = Math.min(v1.alpha, v2.alpha);
-      if (edgeAlpha > 0.02) {
+      const edgeMouseAlpha = Math.min(v1.mouseAlpha, v2.mouseAlpha);
+      if (edgeMouseAlpha > 0.02) {
         ctx.beginPath();
         ctx.moveTo(v1.x, v1.y);
         ctx.lineTo(v2.x, v2.y);
         ctx.strokeStyle = isDark
-          ? `rgba(52, 211, 153, ${edgeAlpha * 0.75})`
-          : `rgba(16, 185, 129, ${edgeAlpha * 0.70})`;
+          ? `rgba(52, 211, 153, ${edgeMouseAlpha * 0.75})`
+          : `rgba(16, 185, 129, ${edgeMouseAlpha * 0.70})`;
         ctx.lineWidth = 1;
         ctx.stroke();
       }
     }
 
-    // 4. Draw Points (Glowing Vertices)
+    // 4. Draw Points (Ambient floating particles + High-intensity active vertices)
     for (let i = 0; i < vertices.length; i++) {
       const v = vertices[i];
-      if (v.alpha > 0.03) {
+      if (v.pointAlpha > 0.02) {
         ctx.beginPath();
-        ctx.arc(v.x, v.y, 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = isDark
-          ? `rgba(110, 231, 183, ${v.alpha})`
-          : `rgba(5, 150, 105, ${v.alpha})`;
-        ctx.shadowColor = isDark
-          ? 'rgba(52, 211, 153, 0.8)'
-          : 'rgba(16, 185, 129, 0.6)';
-        ctx.shadowBlur = 6 * v.alpha;
-        ctx.fill();
-        ctx.shadowBlur = 0;
+        ctx.arc(v.x, v.y, v.radius, 0, Math.PI * 2);
+
+        if (v.mouseAlpha > 0.2) {
+          // Intense active state near cursor
+          ctx.fillStyle = isDark
+            ? `rgba(110, 231, 183, ${v.pointAlpha})`
+            : `rgba(5, 150, 105, ${v.pointAlpha})`;
+          ctx.shadowColor = isDark
+            ? 'rgba(52, 211, 153, 0.8)'
+            : 'rgba(16, 185, 129, 0.6)';
+          ctx.shadowBlur = 6 * v.mouseAlpha;
+          ctx.fill();
+          ctx.shadowBlur = 0;
+        } else {
+          // Subtle ambient floating particle state
+          ctx.fillStyle = isDark
+            ? `rgba(110, 231, 183, ${v.pointAlpha})`
+            : `rgba(16, 185, 129, ${v.pointAlpha})`;
+          ctx.fill();
+        }
       }
     }
 
