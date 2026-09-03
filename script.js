@@ -172,10 +172,7 @@ function setLanguage(lang) {
 // ==========================================
 // 2. THEME MANAGER (DARK / LIGHT MODE)
 // ==========================================
-let currentTheme = localStorage.getItem('jdkinior_theme');
-if (!currentTheme) {
-  currentTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-}
+let currentTheme = localStorage.getItem('jdkinior_theme') || 'dark';
 
 function applyTheme(theme) {
   currentTheme = theme;
@@ -187,23 +184,15 @@ function applyTheme(theme) {
   } else {
     html.classList.remove('dark');
   }
-
-  const themeIcons = document.querySelectorAll('.theme-icon');
-  themeIcons.forEach(icon => {
-    icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
-  });
-
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
 }
 
 function toggleTheme() {
-  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  applyTheme(isDark ? 'light' : 'dark');
 }
 
 // ==========================================
-// 3. INTERACTIVE HEXAGON CANVAS (MOUSE VIBRANT GLOW)
+// 3. INTERACTIVE HEXAGON CANVAS (VIBRANT & VISIBLE)
 // ==========================================
 function initHexagonCanvas() {
   const canvas = document.getElementById('hexCanvas');
@@ -211,7 +200,6 @@ function initHexagonCanvas() {
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const dpr = window.devicePixelRatio || 1;
   const hexRadius = window.innerWidth < 768 ? 26 : 34;
   const hexWidth = Math.sqrt(3) * hexRadius;
   const vertDist = 1.5 * hexRadius;
@@ -221,11 +209,8 @@ function initHexagonCanvas() {
   let mouseTrail = [];
 
   function resize() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = width * dpr;
-    canvas.height = height * dpr;
-    ctx.scale(dpr, dpr);
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
   }
 
   window.addEventListener('resize', resize);
@@ -235,7 +220,7 @@ function initHexagonCanvas() {
     mouseX = clientX;
     mouseY = clientY;
     mouseTrail.push({ x: mouseX, y: mouseY, age: 1.0 });
-    if (mouseTrail.length > 30) mouseTrail.shift();
+    if (mouseTrail.length > 25) mouseTrail.shift();
   }
 
   window.addEventListener('mousemove', (e) => {
@@ -243,7 +228,7 @@ function initHexagonCanvas() {
   });
 
   window.addEventListener('touchmove', (e) => {
-    if (e.touches.length > 0) {
+    if (e.touches && e.touches.length > 0) {
       updateMousePosition(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive: true });
@@ -269,12 +254,10 @@ function initHexagonCanvas() {
     ctx.clearRect(0, 0, width, height);
 
     const isDark = document.documentElement.classList.contains('dark');
-    // Clear visible base grid lines
-    const baseStroke = isDark ? 'rgba(52, 211, 153, 0.16)' : 'rgba(16, 185, 129, 0.15)';
 
-    // Update mouse trail decay
+    // Update trail decay
     for (let i = 0; i < mouseTrail.length; i++) {
-      mouseTrail[i].age -= 0.022;
+      mouseTrail[i].age -= 0.025;
     }
     mouseTrail = mouseTrail.filter(p => p.age > 0);
 
@@ -288,55 +271,45 @@ function initHexagonCanvas() {
       for (let c = 0; c < cols; c++) {
         const x = c * hexWidth + xOffset;
 
-        // Proximity to direct mouse
         const dx = mouseX - x;
         const dy = mouseY - y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        // Proximity to trail
         let maxTrailIntensity = 0;
         for (let i = 0; i < mouseTrail.length; i++) {
           const tdx = mouseTrail[i].x - x;
           const tdy = mouseTrail[i].y - y;
           const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-          if (tdist < 160) {
-            const intensity = (1 - tdist / 160) * mouseTrail[i].age;
+          if (tdist < 150) {
+            const intensity = (1 - tdist / 150) * mouseTrail[i].age;
             if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
           }
         }
 
-        // Ambient gentle wave across grid
-        const ambientWave = (Math.sin(time * 0.0014 + (x + y) * 0.005) + 1) * 0.5;
+        const ambientWave = (Math.sin(time * 0.0012 + (x + y) * 0.004) + 1) * 0.5;
 
         let glow = 0;
-        if (dist < 200) {
-          glow = Math.max(glow, (1 - dist / 200));
+        if (dist < 190) {
+          glow = Math.max(glow, (1 - dist / 190));
         }
         glow = Math.max(glow, maxTrailIntensity);
 
         drawHexagon(x, y, hexRadius - 1.5);
 
         if (glow > 0.02) {
-          // Vibrant Glowing State
           if (isDark) {
             ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.22})`;
             ctx.fill();
             ctx.strokeStyle = `rgba(52, 211, 153, ${0.25 + glow * 0.75})`;
-            ctx.shadowColor = 'rgba(52, 211, 153, 0.8)';
-            ctx.shadowBlur = 10 * glow;
           } else {
-            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.2})`;
+            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.18})`;
             ctx.fill();
             ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + glow * 0.75})`;
-            ctx.shadowColor = 'rgba(16, 185, 129, 0.7)';
-            ctx.shadowBlur = 8 * glow;
           }
-          ctx.lineWidth = 1.2 + glow * 1.6;
+          ctx.lineWidth = 1.2 + glow * 1.5;
           ctx.stroke();
-          ctx.shadowBlur = 0; // reset shadow
         } else {
-          // Ambient State
-          const ambientOpacity = isDark ? (0.12 + ambientWave * 0.08) : (0.10 + ambientWave * 0.07);
+          const ambientOpacity = isDark ? (0.12 + ambientWave * 0.08) : (0.10 + ambientWave * 0.08);
           ctx.strokeStyle = isDark 
             ? `rgba(52, 211, 153, ${ambientOpacity})`
             : `rgba(16, 185, 129, ${ambientOpacity})`;
@@ -359,7 +332,7 @@ function initScrollFeatures() {
   const progressBar = document.getElementById('scrollProgressBar');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const progressCircle = backToTopBtn ? backToTopBtn.querySelector('.progress-circle') : null;
-  const circumference = 2 * Math.PI * 23; // radius 23 in SVG
+  const circumference = 2 * Math.PI * 23;
 
   if (progressCircle) {
     progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
@@ -371,12 +344,10 @@ function initScrollFeatures() {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) : 0;
 
-    // 1. Reading progress bar
     if (progressBar) {
       progressBar.style.width = `${scrollPercent * 100}%`;
     }
 
-    // 2. Back to Top Button
     if (backToTopBtn) {
       if (scrollTop > 250) {
         backToTopBtn.classList.add('visible');
@@ -390,7 +361,6 @@ function initScrollFeatures() {
       }
     }
 
-    // 3. Highlight current section in Navbar
     const sections = document.querySelectorAll('section[id]');
     const navLinks = document.querySelectorAll('nav a[href^="#"]');
     let currentSectionId = '';
@@ -418,7 +388,6 @@ function initScrollFeatures() {
     });
   }
 
-  // IntersectionObserver for Scroll Reveal elements
   const revealElements = document.querySelectorAll('.reveal');
   const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {

@@ -5,41 +5,37 @@
   --font-mono: 'Fira Code', monospace;
   
   /* Light Theme Variables */
-  --bg-primary: #f8faf9;
-  --bg-surface: rgba(255, 255, 255, 0.82);
-  --bg-surface-elevated: rgba(255, 255, 255, 0.95);
-  --bg-nav: rgba(248, 250, 249, 0.88);
+  --bg-primary: #f6f9f7;
+  --bg-surface: rgba(255, 255, 255, 0.92);
+  --bg-surface-elevated: #ffffff;
+  --bg-nav: rgba(246, 249, 247, 0.92);
   --text-title: #0f172a;
   --text-body: #334155;
   --text-muted: #64748b;
-  --border-color: rgba(16, 185, 129, 0.22);
-  --border-hover: rgba(16, 185, 129, 0.55);
-  --glass-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
-  --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
-  --hex-stroke: rgba(16, 185, 129, 0.16);
-  --hex-glow: rgba(16, 185, 129, 0.35);
+  --border-color: rgba(16, 185, 129, 0.25);
+  --border-hover: rgba(16, 185, 129, 0.65);
+  --glass-shadow: 0 16px 36px -10px rgba(16, 185, 129, 0.15), 0 4px 12px -2px rgba(0, 0, 0, 0.05);
+  --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
   --badge-bg: rgba(16, 185, 129, 0.12);
   --badge-text: #047857;
-  --badge-border: rgba(16, 185, 129, 0.3);
-  --terminal-bg: rgba(241, 245, 243, 0.95);
-  --terminal-text: #065f46;
+  --badge-border: rgba(16, 185, 129, 0.35);
+  --terminal-bg: #0f172a;
+  --terminal-text: #34d399;
 }
 
 .dark {
   /* Dark Theme Variables */
   --bg-primary: #050a08;
-  --bg-surface: rgba(9, 20, 15, 0.74);
+  --bg-surface: rgba(9, 20, 15, 0.78);
   --bg-surface-elevated: rgba(12, 28, 20, 0.92);
   --bg-nav: rgba(5, 12, 9, 0.88);
   --text-title: #ffffff;
   --text-body: #cbd5e1;
   --text-muted: #94a3b8;
-  --border-color: rgba(52, 211, 153, 0.16);
-  --border-hover: rgba(52, 211, 153, 0.5);
-  --glass-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(16, 185, 129, 0.15);
+  --border-color: rgba(52, 211, 153, 0.18);
+  --border-hover: rgba(52, 211, 153, 0.55);
+  --glass-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(16, 185, 129, 0.18);
   --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
-  --hex-stroke: rgba(52, 211, 153, 0.18);
-  --hex-glow: rgba(52, 211, 153, 0.45);
   --badge-bg: rgba(16, 185, 129, 0.2);
   --badge-text: #6ee7b7;
   --badge-border: rgba(52, 211, 153, 0.3);
@@ -53,14 +49,19 @@
   box-sizing: border-box;
 }
 
-body {
+/* Specific theme body styling */
+html body {
   font-family: var(--font-sans);
-  background-color: var(--bg-primary);
-  color: var(--text-body);
+  background-color: var(--bg-primary) !important;
+  color: var(--text-body) !important;
   overflow-x: hidden;
   scroll-behavior: smooth;
   position: relative;
-  transition: background-color 0.4s ease, color 0.4s ease;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-title) !important;
 }
 
 code, .font-mono {
@@ -68,7 +69,7 @@ code, .font-mono {
 }
 
 /* ==========================================
-   SCROLL PROGRESS BAR
+   SCROLL READING PROGRESS BAR
    ========================================== */
 #scrollProgressBar {
   position: fixed;
@@ -89,8 +90,8 @@ code, .font-mono {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100%;
-  height: 100%;
+  width: 100vw;
+  height: 100vh;
   z-index: 1;
   pointer-events: none;
 }
@@ -102,7 +103,7 @@ code, .font-mono {
   left: 15%;
   width: 550px;
   height: 550px;
-  background: radial-gradient(circle, rgba(16, 185, 129, 0.18) 0%, rgba(16, 185, 129, 0) 70%);
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.15) 0%, rgba(16, 185, 129, 0) 70%);
   filter: blur(80px);
   z-index: 0;
   pointer-events: none;
@@ -115,7 +116,7 @@ code, .font-mono {
   right: 5%;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0) 70%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 70%);
   filter: blur(90px);
   z-index: 0;
   pointer-events: none;
@@ -128,7 +129,7 @@ code, .font-mono {
   left: 10%;
   width: 500px;
   height: 500px;
-  background: radial-gradient(circle, rgba(20, 184, 166, 0.12) 0%, rgba(20, 184, 166, 0) 70%);
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.1) 0%, rgba(20, 184, 166, 0) 70%);
   filter: blur(80px);
   z-index: 0;
   pointer-events: none;
@@ -144,28 +145,29 @@ code, .font-mono {
    GLASSMORPHISM 2.0 CARDS & SPOTLIGHT
    ========================================== */
 .glass-card {
-  background: var(--bg-surface);
+  background: var(--bg-surface) !important;
   backdrop-filter: blur(24px) saturate(180%);
   -webkit-backdrop-filter: blur(24px) saturate(180%);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--glass-shadow), var(--card-inset);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
-              border-color 0.35s ease, 
-              box-shadow 0.35s ease,
-              background-color 0.4s ease;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--glass-shadow), var(--card-inset) !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.3s ease, 
+              box-shadow 0.3s ease,
+              background-color 0.3s ease;
   position: relative;
   overflow: hidden;
 }
 
+/* Dynamic Spotlight Hover effect */
 .glass-card::after {
   content: '';
   position: absolute;
   top: var(--mouse-y, -1000px);
   left: var(--mouse-x, -1000px);
-  width: 400px;
-  height: 400px;
+  width: 350px;
+  height: 350px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0) 65%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.18) 0%, rgba(52, 211, 153, 0) 65%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -177,8 +179,8 @@ code, .font-mono {
 }
 
 .glass-card:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-6px);
+  border-color: var(--border-hover) !important;
+  transform: translateY(-5px);
 }
 
 .glass-card::before {
@@ -200,11 +202,11 @@ code, .font-mono {
 
 /* Glass Nav */
 .glass-nav {
-  background: var(--bg-nav);
+  background: var(--bg-nav) !important;
   backdrop-filter: blur(20px) saturate(180%);
   -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border-bottom: 1px solid var(--border-color);
-  transition: background-color 0.4s ease, border-color 0.4s ease;
+  border-bottom: 1px solid var(--border-color) !important;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 /* ==========================================
@@ -212,9 +214,9 @@ code, .font-mono {
    ========================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -248,7 +250,7 @@ code, .font-mono {
 
 /* Gradient Text */
 .text-gradient {
-  background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #059669 100%);
+  background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -263,16 +265,16 @@ code, .font-mono {
    TERMINAL WINDOW
    ========================================== */
 .terminal-window {
-  background: var(--terminal-bg);
-  border: 1px solid var(--border-color);
+  background: var(--terminal-bg) !important;
+  border: 1px solid var(--border-color) !important;
   border-radius: 18px;
-  box-shadow: var(--glass-shadow);
+  box-shadow: var(--glass-shadow) !important;
   overflow: hidden;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .terminal-header {
-  background: var(--bg-surface-elevated);
+  background: rgba(0, 0, 0, 0.25);
   border-bottom: 1px solid var(--border-color);
   padding: 12px 18px;
   display: flex;
@@ -299,7 +301,7 @@ code, .font-mono {
 }
 
 .terminal-body pre code {
-  color: var(--terminal-text);
+  color: var(--terminal-text) !important;
 }
 
 /* Interactive Cursor Blink */
@@ -323,7 +325,7 @@ code, .font-mono {
    ========================================== */
 .btn-emerald-glow {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-  color: #ffffff;
+  color: #ffffff !important;
   position: relative;
   overflow: hidden;
   transition: all 0.3s ease;
@@ -337,9 +339,9 @@ code, .font-mono {
 }
 
 .badge-emerald {
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  border: 1px solid var(--badge-border);
+  background: var(--badge-bg) !important;
+  color: var(--badge-text) !important;
+  border: 1px solid var(--badge-border) !important;
 }
 
 /* ==========================================
@@ -406,9 +408,9 @@ code, .font-mono {
 #toast {
   visibility: hidden;
   min-width: 280px;
-  background-color: var(--bg-surface-elevated);
-  border: 1px solid #10b981;
-  color: var(--text-title);
+  background-color: var(--bg-surface-elevated) !important;
+  border: 1px solid #10b981 !important;
+  color: var(--text-title) !important;
   text-align: center;
   border-radius: 9999px;
   padding: 14px 28px;
