@@ -192,7 +192,7 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. INTERACTIVE TRIANGLE MESH CANVAS (ANTIGRAVITY STYLE ROTATION & DELAY)
+// 3. INTERACTIVE TRIANGULATED CONSTELLATION (POINTS & CONNECTED TRIANGLES)
 // ==========================================
 function initTriangleCanvas() {
   const canvas = document.getElementById('triangleCanvas');
@@ -200,50 +200,36 @@ function initTriangleCanvas() {
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const spacing = window.innerWidth < 768 ? 44 : 54;
-  const side = window.innerWidth < 768 ? 32 : 40;
-  const r = side / Math.sqrt(3);
+  const particleCount = window.innerWidth < 768 ? 65 : 105;
+  const maxConnectionDist = window.innerWidth < 768 ? 120 : 155;
+  const interactionRadius = window.innerWidth < 768 ? 170 : 230;
 
-  let triangles = [];
+  let particles = [];
 
   let mouseX = -2000;
   let mouseY = -2000;
   let easedMouseX = -2000;
   let easedMouseY = -2000;
 
-  function initGrid() {
-    triangles = [];
-    const rowHeight = spacing * 0.866;
-    const cols = Math.ceil(width / spacing) + 2;
-    const rows = Math.ceil(height / rowHeight) + 2;
-
-    for (let row = -1; row < rows; row++) {
-      const y = row * rowHeight;
-      const xOffset = (row % 2 === 0) ? 0 : spacing / 2;
-
-      for (let col = -1; col < cols; col++) {
-        const x = col * spacing + xOffset;
-        const baseAngle = (row + col) % 2 === 0 ? 0 : Math.PI;
-
-        triangles.push({
-          cx: x,
-          cy: y,
-          baseAngle: baseAngle,
-          rotation: 0,
-          targetRotation: 0,
-          opacity: 0,
-          targetOpacity: 0,
-          scale: 0.3,
-          targetScale: 0.3
-        });
-      }
+  function initParticles() {
+    particles = [];
+    for (let i = 0; i < particleCount; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.65,
+        vy: (Math.random() - 0.5) * 0.65,
+        radius: Math.random() * 1.2 + 1.8,
+        alpha: 0,
+        targetAlpha: 0
+      });
     }
   }
 
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
-    initGrid();
+    initParticles();
   }
 
   window.addEventListener('resize', resize);
@@ -269,79 +255,125 @@ function initTriangleCanvas() {
     mouseY = -2000;
   });
 
-  const interactionRadius = window.innerWidth < 768 ? 160 : 220;
-
   function render() {
     ctx.clearRect(0, 0, width, height);
 
-    // Easing the mouse creates the smooth trailing delay
-    easedMouseX += (mouseX - easedMouseX) * 0.12;
-    easedMouseY += (mouseY - easedMouseY) * 0.12;
+    // Easing the mouse tracking creates that silky smooth trailing delay
+    easedMouseX += (mouseX - easedMouseX) * 0.11;
+    easedMouseY += (mouseY - easedMouseY) * 0.11;
 
     const isDark = document.documentElement.classList.contains('dark');
 
-    for (let i = 0; i < triangles.length; i++) {
-      const tri = triangles[i];
-      const dx = easedMouseX - tri.cx;
-      const dy = easedMouseY - tri.cy;
+    // 1. Update particles & determine target visibility near mouse
+    const activeParticles = [];
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+
+      // Natural drift
+      p.x += p.vx;
+      p.y += p.vy;
+
+      // Wrap around canvas edges
+      if (p.x < -20) p.x = width + 20;
+      if (p.x > width + 20) p.x = -20;
+      if (p.y < -20) p.y = height + 20;
+      if (p.y > height + 20) p.y = -20;
+
+      // Distance to eased mouse position
+      const dx = easedMouseX - p.x;
+      const dy = easedMouseY - p.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
       if (dist < interactionRadius) {
-        const factor = 1 - dist / interactionRadius;
-        tri.targetOpacity = Math.pow(factor, 1.2);
-        tri.targetScale = 0.5 + factor * 0.55;
-        // Rotating up to 270 degrees based on proximity
-        tri.targetRotation = factor * Math.PI * 1.5;
+        p.targetAlpha = Math.pow(1 - dist / interactionRadius, 1.2);
+        // Subtle magnetic drift toward mouse
+        p.x += dx * 0.006;
+        p.y += dy * 0.006;
       } else {
-        // Invisible outside the mouse interaction zone
-        tri.targetOpacity = 0;
-        tri.targetScale = 0.3;
-        tri.targetRotation = 0;
+        p.targetAlpha = 0; // completely invisible outside mouse area!
       }
 
-      // Smooth inertia and delay per triangle
-      tri.opacity += (tri.targetOpacity - tri.opacity) * 0.10;
-      tri.rotation += (tri.targetRotation - tri.rotation) * 0.08;
-      tri.scale += (tri.targetScale - tri.scale) * 0.10;
+      // Smooth delay / inertia transition
+      p.alpha += (p.targetAlpha - p.alpha) * 0.09;
 
-      // Only render visible triangles near the mouse
-      if (tri.opacity > 0.015) {
-        ctx.save();
-        ctx.translate(tri.cx, tri.cy);
-        ctx.rotate(tri.baseAngle + tri.rotation);
-        ctx.scale(tri.scale, tri.scale);
+      if (p.alpha > 0.02) {
+        activeParticles.push(p);
+      }
+    }
 
-        ctx.beginPath();
-        ctx.moveTo(0, -r);
-        ctx.lineTo(-side / 2, r / 2);
-        ctx.lineTo(side / 2, r / 2);
-        ctx.closePath();
+    // 2. Form and draw closed Triangles where 3 points connect
+    const numActive = activeParticles.length;
 
-        if (isDark) {
-          ctx.fillStyle = `rgba(16, 185, 129, ${tri.opacity * 0.30})`;
-          ctx.fill();
-          ctx.strokeStyle = `rgba(52, 211, 153, ${tri.opacity * 0.95})`;
-          ctx.lineWidth = 1.4;
-        } else {
-          ctx.fillStyle = `rgba(52, 211, 153, ${tri.opacity * 0.22})`;
-          ctx.fill();
-          ctx.strokeStyle = `rgba(16, 185, 129, ${tri.opacity * 0.90})`;
-          ctx.lineWidth = 1.4;
-        }
-        ctx.stroke();
+    for (let i = 0; i < numActive; i++) {
+      const p1 = activeParticles[i];
 
-        // Center glowing micro-dot
-        if (tri.opacity > 0.3) {
+      for (let j = i + 1; j < numActive; j++) {
+        const p2 = activeParticles[j];
+        const dx12 = p1.x - p2.x;
+        const dy12 = p1.y - p2.y;
+        const d12 = Math.sqrt(dx12 * dx12 + dy12 * dy12);
+
+        if (d12 < maxConnectionDist) {
+          // Draw connection line between p1 and p2
+          const lineAlpha = Math.min(p1.alpha, p2.alpha) * (1 - d12 / maxConnectionDist);
           ctx.beginPath();
-          ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
-          ctx.fillStyle = isDark 
-            ? `rgba(110, 231, 183, ${tri.opacity})` 
-            : `rgba(5, 150, 105, ${tri.opacity})`;
-          ctx.fill();
-        }
+          ctx.moveTo(p1.x, p1.y);
+          ctx.lineTo(p2.x, p2.y);
+          ctx.strokeStyle = isDark 
+            ? `rgba(52, 211, 153, ${lineAlpha * 0.65})` 
+            : `rgba(16, 185, 129, ${lineAlpha * 0.60})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
-        ctx.restore();
+          // Check for third point to form a closed Triangle
+          for (let k = j + 1; k < numActive; k++) {
+            const p3 = activeParticles[k];
+            const dx13 = p1.x - p3.x;
+            const dy13 = p1.y - p3.y;
+            const d13 = Math.sqrt(dx13 * dx13 + dy13 * dy13);
+
+            if (d13 < maxConnectionDist) {
+              const dx23 = p2.x - p3.x;
+              const dy23 = p2.y - p3.y;
+              const d23 = Math.sqrt(dx23 * dx23 + dy23 * dy23);
+
+              if (d23 < maxConnectionDist) {
+                // TRIANGLE FORMED! Fill with translucent emerald glow
+                const triAlpha = Math.min(p1.alpha, p2.alpha, p3.alpha);
+                if (triAlpha > 0.03) {
+                  ctx.beginPath();
+                  ctx.moveTo(p1.x, p1.y);
+                  ctx.lineTo(p2.x, p2.y);
+                  ctx.lineTo(p3.x, p3.y);
+                  ctx.closePath();
+
+                  ctx.fillStyle = isDark 
+                    ? `rgba(16, 185, 129, ${triAlpha * 0.22})` 
+                    : `rgba(52, 211, 153, ${triAlpha * 0.18})`;
+                  ctx.fill();
+                }
+              }
+            }
+          }
+        }
       }
+    }
+
+    // 3. Draw Points (Glowing Nodes)
+    for (let i = 0; i < numActive; i++) {
+      const p = activeParticles[i];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = isDark 
+        ? `rgba(110, 231, 183, ${p.alpha})` 
+        : `rgba(5, 150, 105, ${p.alpha})`;
+      ctx.shadowColor = isDark 
+        ? 'rgba(52, 211, 153, 0.8)' 
+        : 'rgba(16, 185, 129, 0.6)';
+      ctx.shadowBlur = 8 * p.alpha;
+      ctx.fill();
+      ctx.shadowBlur = 0;
     }
 
     requestAnimationFrame(render);
