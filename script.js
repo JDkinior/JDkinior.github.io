@@ -192,17 +192,16 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. INTERACTIVE HEXAGON CANVAS (VIBRANT & VISIBLE)
+// 3. INTERACTIVE TRIANGLE MESH CANVAS (VIBRANT & VISIBLE)
 // ==========================================
-function initHexagonCanvas() {
-  const canvas = document.getElementById('hexCanvas');
+function initTriangleCanvas() {
+  const canvas = document.getElementById('triangleCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const hexRadius = window.innerWidth < 768 ? 26 : 34;
-  const hexWidth = Math.sqrt(3) * hexRadius;
-  const vertDist = 1.5 * hexRadius;
+  const side = window.innerWidth < 768 ? 48 : 64;
+  const h = side * Math.sqrt(3) / 2;
 
   let mouseX = -2000;
   let mouseY = -2000;
@@ -238,83 +237,113 @@ function initHexagonCanvas() {
     mouseY = -2000;
   });
 
-  function drawHexagon(x, y, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const angle = (Math.PI / 3) * i - Math.PI / 6;
-      const hx = x + r * Math.cos(angle);
-      const hy = y + r * Math.sin(angle);
-      if (i === 0) ctx.moveTo(hx, hy);
-      else ctx.lineTo(hx, hy);
-    }
-    ctx.closePath();
-  }
-
   function render(time) {
     ctx.clearRect(0, 0, width, height);
 
     const isDark = document.documentElement.classList.contains('dark');
 
-    // Update trail decay
+    // Update mouse trail decay
     for (let i = 0; i < mouseTrail.length; i++) {
       mouseTrail[i].age -= 0.025;
     }
     mouseTrail = mouseTrail.filter(p => p.age > 0);
 
-    const cols = Math.ceil(width / hexWidth) + 1;
-    const rows = Math.ceil(height / vertDist) + 1;
+    const cols = Math.ceil(width / side) + 2;
+    const rows = Math.ceil(height / h) + 2;
 
-    for (let r = 0; r < rows; r++) {
-      const y = r * vertDist;
-      const xOffset = (r % 2 === 1) ? hexWidth / 2 : 0;
+    for (let r = -1; r < rows; r++) {
+      const y = r * h;
+      const nextY = (r + 1) * h;
 
-      for (let c = 0; c < cols; c++) {
-        const x = c * hexWidth + xOffset;
+      for (let c = -1; c < cols; c++) {
+        let t1, t2;
 
-        const dx = mouseX - x;
-        const dy = mouseY - y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-
-        let maxTrailIntensity = 0;
-        for (let i = 0; i < mouseTrail.length; i++) {
-          const tdx = mouseTrail[i].x - x;
-          const tdy = mouseTrail[i].y - y;
-          const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-          if (tdist < 150) {
-            const intensity = (1 - tdist / 150) * mouseTrail[i].age;
-            if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
-          }
-        }
-
-        const ambientWave = (Math.sin(time * 0.0012 + (x + y) * 0.004) + 1) * 0.5;
-
-        let glow = 0;
-        if (dist < 190) {
-          glow = Math.max(glow, (1 - dist / 190));
-        }
-        glow = Math.max(glow, maxTrailIntensity);
-
-        drawHexagon(x, y, hexRadius - 1.5);
-
-        if (glow > 0.02) {
-          if (isDark) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.22})`;
-            ctx.fill();
-            ctx.strokeStyle = `rgba(52, 211, 153, ${0.25 + glow * 0.75})`;
-          } else {
-            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.18})`;
-            ctx.fill();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + glow * 0.75})`;
-          }
-          ctx.lineWidth = 1.2 + glow * 1.5;
-          ctx.stroke();
+        if (r % 2 === 0) {
+          // Row r has offset 0, row r+1 has offset side/2
+          t1 = [
+            { x: c * side, y: y },
+            { x: (c + 1) * side, y: y },
+            { x: c * side + side / 2, y: nextY }
+          ];
+          t2 = [
+            { x: c * side + side / 2, y: nextY },
+            { x: (c + 1) * side + side / 2, y: nextY },
+            { x: (c + 1) * side, y: y }
+          ];
         } else {
-          const ambientOpacity = isDark ? (0.12 + ambientWave * 0.08) : (0.10 + ambientWave * 0.08);
-          ctx.strokeStyle = isDark 
-            ? `rgba(52, 211, 153, ${ambientOpacity})`
-            : `rgba(16, 185, 129, ${ambientOpacity})`;
-          ctx.lineWidth = 0.9;
-          ctx.stroke();
+          // Row r has offset side/2, row r+1 has offset 0
+          t1 = [
+            { x: c * side + side / 2, y: y },
+            { x: (c + 1) * side + side / 2, y: y },
+            { x: (c + 1) * side, y: nextY }
+          ];
+          t2 = [
+            { x: c * side, y: nextY },
+            { x: (c + 1) * side, y: nextY },
+            { x: c * side + side / 2, y: y }
+          ];
+        }
+
+        const cellTriangles = [t1, t2];
+
+        for (let i = 0; i < 2; i++) {
+          const tri = cellTriangles[i];
+          const cx = (tri[0].x + tri[1].x + tri[2].x) / 3;
+          const cy = (tri[0].y + tri[1].y + tri[2].y) / 3;
+
+          const dx = mouseX - cx;
+          const dy = mouseY - cy;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          let maxTrailIntensity = 0;
+          for (let j = 0; j < mouseTrail.length; j++) {
+            const tdx = mouseTrail[j].x - cx;
+            const tdy = mouseTrail[j].y - cy;
+            const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
+            if (tdist < 150) {
+              const intensity = (1 - tdist / 150) * mouseTrail[j].age;
+              if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
+            }
+          }
+
+          const ambientWave = (Math.sin(time * 0.0014 + (cx + cy) * 0.004) + 1) * 0.5;
+
+          let glow = 0;
+          if (dist < 190) {
+            glow = Math.max(glow, (1 - dist / 190));
+          }
+          glow = Math.max(glow, maxTrailIntensity);
+
+          ctx.beginPath();
+          ctx.moveTo(tri[0].x, tri[0].y);
+          ctx.lineTo(tri[1].x, tri[1].y);
+          ctx.lineTo(tri[2].x, tri[2].y);
+          ctx.closePath();
+
+          if (glow > 0.02) {
+            // Active Glow Triangle
+            if (isDark) {
+              ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.24})`;
+              ctx.fill();
+              ctx.strokeStyle = `rgba(52, 211, 153, ${0.28 + glow * 0.72})`;
+            } else {
+              ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.20})`;
+              ctx.fill();
+              ctx.strokeStyle = `rgba(16, 185, 129, ${0.28 + glow * 0.72})`;
+            }
+            ctx.lineWidth = 1.2 + glow * 1.5;
+            ctx.stroke();
+          } else {
+            // Ambient Triangle Mesh Line
+            const ambientOpacity = isDark 
+              ? (0.12 + ambientWave * 0.08) 
+              : (0.11 + ambientWave * 0.07);
+            ctx.strokeStyle = isDark 
+              ? `rgba(52, 211, 153, ${ambientOpacity})` 
+              : `rgba(16, 185, 129, ${ambientOpacity})`;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
         }
       }
     }
@@ -750,7 +779,7 @@ function setupMobileMenu() {
 document.addEventListener('DOMContentLoaded', () => {
   applyTheme(currentTheme);
   setLanguage(currentLang);
-  initHexagonCanvas();
+  initTriangleCanvas();
   initTerminal();
   initScrollFeatures();
   loadGitHubData();

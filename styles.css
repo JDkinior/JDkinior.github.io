@@ -84,9 +84,9 @@ code, .font-mono {
 }
 
 /* ==========================================
-   INTERACTIVE HEXAGON CANVAS
+   INTERACTIVE TRIANGLE MESH CANVAS
    ========================================== */
-#hexCanvas {
+#triangleCanvas {
   position: fixed;
   top: 0;
   left: 0;
