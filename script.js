@@ -192,7 +192,7 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. CLEAN PLANAR TRIANGLE LATTICE (NO CLUMPING, AUTO-RESETTING)
+// 3. ORGANIC DYNAMIC TRIANGULATION (ASYMMETRIC SHAPES & LIVING MOTION)
 // ==========================================
 function initTriangleCanvas() {
   const canvas = document.getElementById('triangleCanvas');
@@ -200,9 +200,9 @@ function initTriangleCanvas() {
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const spacing = window.innerWidth < 768 ? 52 : 66;
+  const spacing = window.innerWidth < 768 ? 52 : 68;
   const rowHeight = spacing * Math.sqrt(3) / 2;
-  const interactionRadius = window.innerWidth < 768 ? 160 : 210;
+  const interactionRadius = window.innerWidth < 768 ? 160 : 220;
 
   let vertices = [];
   let triangles = [];
@@ -230,15 +230,27 @@ function initTriangleCanvas() {
       const xOffset = (r % 2 !== 0) ? spacing / 2 : 0;
 
       for (let c = -1; c < cols; c++) {
-        const x = c * spacing + xOffset;
+        // Random organic jitter for natural asymmetric triangles
+        const jx = (Math.random() - 0.5) * (spacing * 0.50);
+        const jy = (Math.random() - 0.5) * (rowHeight * 0.50);
+        const baseX = c * spacing + xOffset + jx;
+        const baseY = y + jy;
+
         const idx = vertices.length;
         vertices.push({
-          baseX: x,
-          baseY: y,
-          x: x,
-          y: y,
+          baseX: baseX,
+          baseY: baseY,
+          x: baseX,
+          y: baseY,
           alpha: 0,
-          targetAlpha: 0
+          targetAlpha: 0,
+          // Organic floating drift parameters
+          freqX: 0.0006 + Math.random() * 0.0009,
+          freqY: 0.0006 + Math.random() * 0.0009,
+          phaseX: Math.random() * Math.PI * 2,
+          phaseY: Math.random() * Math.PI * 2,
+          ampX: 7 + Math.random() * 9,
+          ampY: 7 + Math.random() * 9
         });
         grid[r][c] = idx;
       }
@@ -314,7 +326,7 @@ function initTriangleCanvas() {
     mouseY = -2000;
   });
 
-  function render() {
+  function render(time) {
     ctx.clearRect(0, 0, width, height);
 
     // Easing creates the smooth trailing delay
@@ -323,32 +335,39 @@ function initTriangleCanvas() {
 
     const isDark = document.documentElement.classList.contains('dark');
 
-    // 1. Update vertex alpha and elastic position (Fixed lattice: never clumps!)
+    // 1. Update vertex positions with continuous organic floating motion
     for (let i = 0; i < vertices.length; i++) {
       const v = vertices[i];
-      const dx = easedMouseX - v.baseX;
-      const dy = easedMouseY - v.baseY;
+
+      // Smooth harmonic undulation
+      const floatX = Math.sin(time * v.freqX + v.phaseX) * v.ampX;
+      const floatY = Math.cos(time * v.freqY + v.phaseY) * v.ampY;
+      const curBaseX = v.baseX + floatX;
+      const curBaseY = v.baseY + floatY;
+
+      const dx = easedMouseX - curBaseX;
+      const dy = easedMouseY - curBaseY;
       const dist = Math.sqrt(dx * dx + dy * dy);
 
       if (dist < interactionRadius) {
         const factor = 1 - dist / interactionRadius;
         v.targetAlpha = Math.pow(factor, 1.2);
-        // Gentle spring deflection (max 10px, never clumps together!)
-        const pull = factor * 10;
-        v.x += (v.baseX + (dx / (dist || 1)) * pull - v.x) * 0.15;
-        v.y += (v.baseY + (dy / (dist || 1)) * pull - v.y) * 0.15;
+        // Subtle organic deflection towards cursor
+        const pull = factor * 11;
+        v.x += (curBaseX + (dx / (dist || 1)) * pull - v.x) * 0.15;
+        v.y += (curBaseY + (dy / (dist || 1)) * pull - v.y) * 0.15;
       } else {
-        // Auto-resets smoothly when away from mouse or mouse left
+        // Smoothly resets to floating base when away from cursor
         v.targetAlpha = 0;
-        v.x += (v.baseX - v.x) * 0.15;
-        v.y += (v.baseY - v.y) * 0.15;
+        v.x += (curBaseX - v.x) * 0.15;
+        v.y += (curBaseY - v.y) * 0.15;
       }
 
       // Smooth decay / delay
       v.alpha += (v.targetAlpha - v.alpha) * 0.10;
     }
 
-    // 2. Draw Triangles (Clean planar facets, no overlapping blobs)
+    // 2. Draw Asymmetric Triangles (Surfaces)
     for (let i = 0; i < triangles.length; i++) {
       const [i1, i2, i3] = triangles[i];
       const v1 = vertices[i1];
@@ -370,7 +389,7 @@ function initTriangleCanvas() {
       }
     }
 
-    // 3. Draw Connecting Edges (Connect once per neighbor)
+    // 3. Draw Connecting Edges
     for (let i = 0; i < edges.length; i++) {
       const [i1, i2] = edges[i];
       const v1 = vertices[i1];
