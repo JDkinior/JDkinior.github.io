@@ -45,8 +45,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   
-  <!-- Custom Stylesheet with Cache-Buster v4.0 -->
-  <link rel="stylesheet" href="styles.css?v=4.0" />
+  <!-- Custom Stylesheet with Cache-Buster v4.1 -->
+  <link rel="stylesheet" href="styles.css?v=4.1" />
 </head>
 <body class="antialiased relative selection:bg-emerald-500/30 selection:text-emerald-400">
 
@@ -131,11 +131,11 @@
     </div>
   </header>
 
-  <!-- MAIN CONTAINER (Fixed vertical spacing: Starts gracefully right under navbar without giant empty gap) -->
-  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-24 space-y-24 md:space-y-28">
+  <!-- MAIN CONTAINER WITH GENEROUS SECTION PACING -->
+  <main class="relative z-10 max-w-6xl mx-auto px-6 space-y-36 md:space-y-48 lg:space-y-64">
 
-    <!-- HERO SECTION -->
-    <section id="hero" class="pt-4 pb-10">
+    <!-- HERO SECTION (Dedicated Full Viewport) -->
+    <section id="hero" class="min-h-[calc(100vh-5rem)] flex items-center justify-center pt-28 pb-16">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
@@ -211,7 +211,7 @@
     </section>
 
     <!-- ABOUT SECTION -->
-    <section id="about" class="space-y-10">
+    <section id="about" class="scroll-mt-28 py-10 md:py-16 space-y-10">
       <div class="space-y-3 reveal">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="about_badge">Perfil & Filosofía</span>
         <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="about_title">Sobre Mí & Enfoque Técnico</h2>
@@ -283,7 +283,7 @@
     </section>
 
     <!-- SKILLS SECTION -->
-    <section id="skills" class="space-y-10">
+    <section id="skills" class="scroll-mt-28 py-10 md:py-16 space-y-10">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
         <div class="space-y-3">
           <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="skills_badge">Stack Tecnológico</span>
@@ -387,7 +387,7 @@
     </section>
 
     <!-- LIVE GITHUB PROJECTS SECTION -->
-    <section id="projects" class="space-y-10">
+    <section id="projects" class="scroll-mt-28 py-10 md:py-16 space-y-10">
       <div class="space-y-3 reveal">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="projects_badge">Repositorios en Vivo</span>
         <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="projects_title">Proyectos Destacados en GitHub</h2>
@@ -405,7 +405,7 @@
     </section>
 
     <!-- GITHUB METRICS & TOP LANGUAGES -->
-    <section id="github" class="space-y-10">
+    <section id="github" class="scroll-mt-28 py-10 md:py-16 space-y-10">
       <div class="space-y-3 reveal">
         <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="github_badge">Métricas en Tiempo Real</span>
         <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="github_title">Estadísticas & Top Lenguajes</h2>
@@ -480,7 +480,7 @@
     </section>
 
     <!-- CONTACT SECTION -->
-    <section id="contact" class="space-y-12">
+    <section id="contact" class="scroll-mt-28 py-10 md:py-16 space-y-12">
       <div class="glass-card rounded-3xl p-8 sm:p-14 relative overflow-hidden border-emerald-500/40 reveal">
         
         <div class="max-w-2xl space-y-6">
@@ -521,7 +521,7 @@
   </main>
 
   <!-- FOOTER -->
-  <footer class="mt-36 border-t border-emerald-500/15 py-12 text-center text-xs opacity-75 relative z-10">
+  <footer class="mt-40 md:mt-56 border-t border-emerald-500/15 py-14 text-center text-xs opacity-75 relative z-10">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
       <div class="font-mono text-gradient font-bold text-base">
         &lt;JDkinior /&gt;
@@ -547,7 +547,7 @@
     <i data-lucide="arrow-up" class="w-5 h-5 text-emerald-500"></i>
   </button>
 
-  <!-- App Script with Cache-Buster v4.0 -->
-  <script src="script.js?v=4.0"></script>
+  <!-- App Script with Cache-Buster v4.1 -->
+  <script src="script.js?v=4.1"></script>
 </body>
 </html>
