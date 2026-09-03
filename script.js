@@ -192,7 +192,7 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. INTERACTIVE TRIANGLE MESH CANVAS (VIBRANT & VISIBLE)
+// 3. INTERACTIVE TRIANGLE MESH CANVAS (ANTIGRAVITY STYLE ROTATION & DELAY)
 // ==========================================
 function initTriangleCanvas() {
   const canvas = document.getElementById('triangleCanvas');
@@ -200,35 +200,67 @@ function initTriangleCanvas() {
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const side = window.innerWidth < 768 ? 48 : 64;
-  const h = side * Math.sqrt(3) / 2;
+  const spacing = window.innerWidth < 768 ? 44 : 54;
+  const side = window.innerWidth < 768 ? 32 : 40;
+  const r = side / Math.sqrt(3);
+
+  let triangles = [];
 
   let mouseX = -2000;
   let mouseY = -2000;
-  let mouseTrail = [];
+  let easedMouseX = -2000;
+  let easedMouseY = -2000;
+
+  function initGrid() {
+    triangles = [];
+    const rowHeight = spacing * 0.866;
+    const cols = Math.ceil(width / spacing) + 2;
+    const rows = Math.ceil(height / rowHeight) + 2;
+
+    for (let row = -1; row < rows; row++) {
+      const y = row * rowHeight;
+      const xOffset = (row % 2 === 0) ? 0 : spacing / 2;
+
+      for (let col = -1; col < cols; col++) {
+        const x = col * spacing + xOffset;
+        const baseAngle = (row + col) % 2 === 0 ? 0 : Math.PI;
+
+        triangles.push({
+          cx: x,
+          cy: y,
+          baseAngle: baseAngle,
+          rotation: 0,
+          targetRotation: 0,
+          opacity: 0,
+          targetOpacity: 0,
+          scale: 0.3,
+          targetScale: 0.3
+        });
+      }
+    }
+  }
 
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
+    initGrid();
   }
 
   window.addEventListener('resize', resize);
   resize();
 
-  function updateMousePosition(clientX, clientY) {
-    mouseX = clientX;
-    mouseY = clientY;
-    mouseTrail.push({ x: mouseX, y: mouseY, age: 1.0 });
-    if (mouseTrail.length > 25) mouseTrail.shift();
+  function updateMouse(x, y) {
+    mouseX = x;
+    mouseY = y;
   }
 
   window.addEventListener('mousemove', (e) => {
-    updateMousePosition(e.clientX, e.clientY);
+    updateMouse(e.clientX, e.clientY);
   });
 
   window.addEventListener('touchmove', (e) => {
     if (e.touches && e.touches.length > 0) {
-      updateMousePosition(e.touches[0].clientX, e.touches[0].clientY);
+      updateMouse(e.touches[0].clientX, e.touches[0].clientY);
     }
   }, { passive: true });
 
@@ -237,114 +269,78 @@ function initTriangleCanvas() {
     mouseY = -2000;
   });
 
-  function render(time) {
+  const interactionRadius = window.innerWidth < 768 ? 160 : 220;
+
+  function render() {
     ctx.clearRect(0, 0, width, height);
+
+    // Easing the mouse creates the smooth trailing delay
+    easedMouseX += (mouseX - easedMouseX) * 0.12;
+    easedMouseY += (mouseY - easedMouseY) * 0.12;
 
     const isDark = document.documentElement.classList.contains('dark');
 
-    // Update mouse trail decay
-    for (let i = 0; i < mouseTrail.length; i++) {
-      mouseTrail[i].age -= 0.025;
-    }
-    mouseTrail = mouseTrail.filter(p => p.age > 0);
+    for (let i = 0; i < triangles.length; i++) {
+      const tri = triangles[i];
+      const dx = easedMouseX - tri.cx;
+      const dy = easedMouseY - tri.cy;
+      const dist = Math.sqrt(dx * dx + dy * dy);
 
-    const cols = Math.ceil(width / side) + 2;
-    const rows = Math.ceil(height / h) + 2;
+      if (dist < interactionRadius) {
+        const factor = 1 - dist / interactionRadius;
+        tri.targetOpacity = Math.pow(factor, 1.2);
+        tri.targetScale = 0.5 + factor * 0.55;
+        // Rotating up to 270 degrees based on proximity
+        tri.targetRotation = factor * Math.PI * 1.5;
+      } else {
+        // Invisible outside the mouse interaction zone
+        tri.targetOpacity = 0;
+        tri.targetScale = 0.3;
+        tri.targetRotation = 0;
+      }
 
-    for (let r = -1; r < rows; r++) {
-      const y = r * h;
-      const nextY = (r + 1) * h;
+      // Smooth inertia and delay per triangle
+      tri.opacity += (tri.targetOpacity - tri.opacity) * 0.10;
+      tri.rotation += (tri.targetRotation - tri.rotation) * 0.08;
+      tri.scale += (tri.targetScale - tri.scale) * 0.10;
 
-      for (let c = -1; c < cols; c++) {
-        let t1, t2;
+      // Only render visible triangles near the mouse
+      if (tri.opacity > 0.015) {
+        ctx.save();
+        ctx.translate(tri.cx, tri.cy);
+        ctx.rotate(tri.baseAngle + tri.rotation);
+        ctx.scale(tri.scale, tri.scale);
 
-        if (r % 2 === 0) {
-          // Row r has offset 0, row r+1 has offset side/2
-          t1 = [
-            { x: c * side, y: y },
-            { x: (c + 1) * side, y: y },
-            { x: c * side + side / 2, y: nextY }
-          ];
-          t2 = [
-            { x: c * side + side / 2, y: nextY },
-            { x: (c + 1) * side + side / 2, y: nextY },
-            { x: (c + 1) * side, y: y }
-          ];
+        ctx.beginPath();
+        ctx.moveTo(0, -r);
+        ctx.lineTo(-side / 2, r / 2);
+        ctx.lineTo(side / 2, r / 2);
+        ctx.closePath();
+
+        if (isDark) {
+          ctx.fillStyle = `rgba(16, 185, 129, ${tri.opacity * 0.30})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(52, 211, 153, ${tri.opacity * 0.95})`;
+          ctx.lineWidth = 1.4;
         } else {
-          // Row r has offset side/2, row r+1 has offset 0
-          t1 = [
-            { x: c * side + side / 2, y: y },
-            { x: (c + 1) * side + side / 2, y: y },
-            { x: (c + 1) * side, y: nextY }
-          ];
-          t2 = [
-            { x: c * side, y: nextY },
-            { x: (c + 1) * side, y: nextY },
-            { x: c * side + side / 2, y: y }
-          ];
+          ctx.fillStyle = `rgba(52, 211, 153, ${tri.opacity * 0.22})`;
+          ctx.fill();
+          ctx.strokeStyle = `rgba(16, 185, 129, ${tri.opacity * 0.90})`;
+          ctx.lineWidth = 1.4;
         }
+        ctx.stroke();
 
-        const cellTriangles = [t1, t2];
-
-        for (let i = 0; i < 2; i++) {
-          const tri = cellTriangles[i];
-          const cx = (tri[0].x + tri[1].x + tri[2].x) / 3;
-          const cy = (tri[0].y + tri[1].y + tri[2].y) / 3;
-
-          const dx = mouseX - cx;
-          const dy = mouseY - cy;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-
-          let maxTrailIntensity = 0;
-          for (let j = 0; j < mouseTrail.length; j++) {
-            const tdx = mouseTrail[j].x - cx;
-            const tdy = mouseTrail[j].y - cy;
-            const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-            if (tdist < 150) {
-              const intensity = (1 - tdist / 150) * mouseTrail[j].age;
-              if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
-            }
-          }
-
-          const ambientWave = (Math.sin(time * 0.0014 + (cx + cy) * 0.004) + 1) * 0.5;
-
-          let glow = 0;
-          if (dist < 190) {
-            glow = Math.max(glow, (1 - dist / 190));
-          }
-          glow = Math.max(glow, maxTrailIntensity);
-
+        // Center glowing micro-dot
+        if (tri.opacity > 0.3) {
           ctx.beginPath();
-          ctx.moveTo(tri[0].x, tri[0].y);
-          ctx.lineTo(tri[1].x, tri[1].y);
-          ctx.lineTo(tri[2].x, tri[2].y);
-          ctx.closePath();
-
-          if (glow > 0.02) {
-            // Active Glow Triangle
-            if (isDark) {
-              ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.24})`;
-              ctx.fill();
-              ctx.strokeStyle = `rgba(52, 211, 153, ${0.28 + glow * 0.72})`;
-            } else {
-              ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.20})`;
-              ctx.fill();
-              ctx.strokeStyle = `rgba(16, 185, 129, ${0.28 + glow * 0.72})`;
-            }
-            ctx.lineWidth = 1.2 + glow * 1.5;
-            ctx.stroke();
-          } else {
-            // Ambient Triangle Mesh Line
-            const ambientOpacity = isDark 
-              ? (0.12 + ambientWave * 0.08) 
-              : (0.11 + ambientWave * 0.07);
-            ctx.strokeStyle = isDark 
-              ? `rgba(52, 211, 153, ${ambientOpacity})` 
-              : `rgba(16, 185, 129, ${ambientOpacity})`;
-            ctx.lineWidth = 0.85;
-            ctx.stroke();
-          }
+          ctx.arc(0, 0, 1.6, 0, Math.PI * 2);
+          ctx.fillStyle = isDark 
+            ? `rgba(110, 231, 183, ${tri.opacity})` 
+            : `rgba(5, 150, 105, ${tri.opacity})`;
+          ctx.fill();
         }
+
+        ctx.restore();
       }
     }
 
