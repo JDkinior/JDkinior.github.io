@@ -6,9 +6,9 @@
   
   /* Light Theme Variables */
   --bg-primary: #f8faf9;
-  --bg-surface: rgba(255, 255, 255, 0.78);
-  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
-  --bg-nav: rgba(248, 250, 249, 0.85);
+  --bg-surface: rgba(255, 255, 255, 0.82);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.95);
+  --bg-nav: rgba(248, 250, 249, 0.88);
   --text-title: #0f172a;
   --text-body: #334155;
   --text-muted: #64748b;
@@ -16,8 +16,8 @@
   --border-hover: rgba(16, 185, 129, 0.55);
   --glass-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
   --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
-  --hex-stroke: rgba(16, 185, 129, 0.08);
-  --hex-glow: rgba(16, 185, 129, 0.28);
+  --hex-stroke: rgba(16, 185, 129, 0.16);
+  --hex-glow: rgba(16, 185, 129, 0.35);
   --badge-bg: rgba(16, 185, 129, 0.12);
   --badge-text: #047857;
   --badge-border: rgba(16, 185, 129, 0.3);
@@ -28,18 +28,18 @@
 .dark {
   /* Dark Theme Variables */
   --bg-primary: #050a08;
-  --bg-surface: rgba(9, 20, 15, 0.72);
-  --bg-surface-elevated: rgba(12, 28, 20, 0.88);
-  --bg-nav: rgba(5, 12, 9, 0.85);
+  --bg-surface: rgba(9, 20, 15, 0.74);
+  --bg-surface-elevated: rgba(12, 28, 20, 0.92);
+  --bg-nav: rgba(5, 12, 9, 0.88);
   --text-title: #ffffff;
   --text-body: #cbd5e1;
   --text-muted: #94a3b8;
-  --border-color: rgba(52, 211, 153, 0.14);
-  --border-hover: rgba(52, 211, 153, 0.45);
+  --border-color: rgba(52, 211, 153, 0.16);
+  --border-hover: rgba(52, 211, 153, 0.5);
   --glass-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(16, 185, 129, 0.15);
   --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
-  --hex-stroke: rgba(52, 211, 153, 0.07);
-  --hex-glow: rgba(52, 211, 153, 0.38);
+  --hex-stroke: rgba(52, 211, 153, 0.18);
+  --hex-glow: rgba(52, 211, 153, 0.45);
   --badge-bg: rgba(16, 185, 129, 0.2);
   --badge-text: #6ee7b7;
   --badge-border: rgba(52, 211, 153, 0.3);
@@ -157,7 +157,6 @@ code, .font-mono {
   overflow: hidden;
 }
 
-/* Dynamic Spotlight Hover effect */
 .glass-card::after {
   content: '';
   position: absolute;
@@ -166,7 +165,7 @@ code, .font-mono {
   width: 400px;
   height: 400px;
   transform: translate(-50%, -50%);
-  background: radial-gradient(circle, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 65%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.14) 0%, rgba(52, 211, 153, 0) 65%);
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s ease;
@@ -182,7 +181,6 @@ code, .font-mono {
   transform: translateY(-6px);
 }
 
-/* Top Bevel Highlight line */
 .glass-card::before {
   content: '';
   position: absolute;
@@ -214,9 +212,9 @@ code, .font-mono {
    ========================================== */
 .reveal {
   opacity: 0;
-  transform: translateY(35px);
-  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
-              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
@@ -225,7 +223,6 @@ code, .font-mono {
   transform: translateY(0);
 }
 
-/* Stagger delay helpers */
 .delay-100 { transition-delay: 100ms; }
 .delay-200 { transition-delay: 200ms; }
 .delay-300 { transition-delay: 300ms; }
@@ -349,40 +346,42 @@ code, .font-mono {
    BACK TO TOP BUTTON
    ========================================== */
 #backToTopBtn {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--border-color);
-  box-shadow: var(--glass-shadow);
-  color: var(--text-title);
-  display: flex;
+  position: fixed !important;
+  bottom: 30px !important;
+  right: 30px !important;
+  width: 50px !important;
+  height: 50px !important;
+  border-radius: 50% !important;
+  background: var(--bg-surface-elevated) !important;
+  border: 1px solid var(--border-color) !important;
+  box-shadow: var(--glass-shadow) !important;
+  color: var(--text-title) !important;
+  display: none; /* hidden until scrolled */
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  z-index: 900;
+  z-index: 999 !important;
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transform: translateY(20px);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
 }
 
 #backToTopBtn.visible {
-  opacity: 1;
-  visibility: visible;
-  transform: translateY(0);
+  display: flex !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transform: translateY(0) !important;
 }
 
 #backToTopBtn:hover {
-  border-color: var(--border-hover);
-  transform: translateY(-4px);
-  box-shadow: 0 12px 25px -5px rgba(16, 185, 129, 0.3);
+  border-color: var(--border-hover) !important;
+  transform: translateY(-4px) !important;
+  box-shadow: 0 12px 25px -5px rgba(16, 185, 129, 0.3) !important;
 }
 
-/* SVG Circular Progress inside Back to Top */
 #backToTopBtn svg.progress-ring {
   position: absolute;
   top: 0;

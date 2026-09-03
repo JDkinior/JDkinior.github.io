@@ -188,7 +188,6 @@ function applyTheme(theme) {
     html.classList.remove('dark');
   }
 
-  // Update Theme Toggle Buttons Icon
   const themeIcons = document.querySelectorAll('.theme-icon');
   themeIcons.forEach(icon => {
     icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
@@ -204,7 +203,7 @@ function toggleTheme() {
 }
 
 // ==========================================
-// 3. INTERACTIVE HEXAGON CANVAS (MOUSE REACTIVE)
+// 3. INTERACTIVE HEXAGON CANVAS (MOUSE VIBRANT GLOW)
 // ==========================================
 function initHexagonCanvas() {
   const canvas = document.getElementById('hexCanvas');
@@ -212,33 +211,46 @@ function initHexagonCanvas() {
   const ctx = canvas.getContext('2d');
 
   let width, height;
-  const hexRadius = window.innerWidth < 768 ? 26 : 32;
+  const dpr = window.devicePixelRatio || 1;
+  const hexRadius = window.innerWidth < 768 ? 26 : 34;
   const hexWidth = Math.sqrt(3) * hexRadius;
-  const hexHeight = 2 * hexRadius;
   const vertDist = 1.5 * hexRadius;
 
-  let mouseX = -1000;
-  let mouseY = -1000;
-  let mouseTrail = []; // stores points {x, y, age}
+  let mouseX = -2000;
+  let mouseY = -2000;
+  let mouseTrail = [];
 
   function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width * dpr;
+    canvas.height = height * dpr;
+    ctx.scale(dpr, dpr);
   }
 
   window.addEventListener('resize', resize);
   resize();
 
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
+  function updateMousePosition(clientX, clientY) {
+    mouseX = clientX;
+    mouseY = clientY;
     mouseTrail.push({ x: mouseX, y: mouseY, age: 1.0 });
-    if (mouseTrail.length > 25) mouseTrail.shift();
+    if (mouseTrail.length > 30) mouseTrail.shift();
+  }
+
+  window.addEventListener('mousemove', (e) => {
+    updateMousePosition(e.clientX, e.clientY);
   });
 
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length > 0) {
+      updateMousePosition(e.touches[0].clientX, e.touches[0].clientY);
+    }
+  }, { passive: true });
+
   window.addEventListener('mouseleave', () => {
-    mouseX = -1000;
-    mouseY = -1000;
+    mouseX = -2000;
+    mouseY = -2000;
   });
 
   function drawHexagon(x, y, r) {
@@ -253,16 +265,16 @@ function initHexagonCanvas() {
     ctx.closePath();
   }
 
-  let animationFrameId;
   function render(time) {
     ctx.clearRect(0, 0, width, height);
 
     const isDark = document.documentElement.classList.contains('dark');
-    const baseStroke = isDark ? 'rgba(52, 211, 153, 0.06)' : 'rgba(16, 185, 129, 0.08)';
+    // Clear visible base grid lines
+    const baseStroke = isDark ? 'rgba(52, 211, 153, 0.16)' : 'rgba(16, 185, 129, 0.15)';
 
     // Update mouse trail decay
     for (let i = 0; i < mouseTrail.length; i++) {
-      mouseTrail[i].age -= 0.025;
+      mouseTrail[i].age -= 0.022;
     }
     mouseTrail = mouseTrail.filter(p => p.age > 0);
 
@@ -276,63 +288,68 @@ function initHexagonCanvas() {
       for (let c = 0; c < cols; c++) {
         const x = c * hexWidth + xOffset;
 
-        // Calculate proximity to mouse
+        // Proximity to direct mouse
         const dx = mouseX - x;
         const dy = mouseY - y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        // Check trail proximity
+        // Proximity to trail
         let maxTrailIntensity = 0;
         for (let i = 0; i < mouseTrail.length; i++) {
           const tdx = mouseTrail[i].x - x;
           const tdy = mouseTrail[i].y - y;
           const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-          if (tdist < 140) {
-            const intensity = (1 - tdist / 140) * mouseTrail[i].age;
+          if (tdist < 160) {
+            const intensity = (1 - tdist / 160) * mouseTrail[i].age;
             if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
           }
         }
 
-        // Ambient gentle wave
-        const ambientWave = Math.sin(time * 0.0012 + (x + y) * 0.004) * 0.03;
+        // Ambient gentle wave across grid
+        const ambientWave = (Math.sin(time * 0.0014 + (x + y) * 0.005) + 1) * 0.5;
 
         let glow = 0;
-        if (dist < 180) {
-          glow = Math.max(glow, (1 - dist / 180) * 0.9);
+        if (dist < 200) {
+          glow = Math.max(glow, (1 - dist / 200));
         }
-        glow = Math.max(glow, maxTrailIntensity * 0.95);
+        glow = Math.max(glow, maxTrailIntensity);
 
         drawHexagon(x, y, hexRadius - 1.5);
 
-        if (glow > 0.01) {
+        if (glow > 0.02) {
+          // Vibrant Glowing State
           if (isDark) {
-            ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.16})`;
+            ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.22})`;
             ctx.fill();
-            ctx.strokeStyle = `rgba(52, 211, 153, ${0.1 + glow * 0.75})`;
+            ctx.strokeStyle = `rgba(52, 211, 153, ${0.25 + glow * 0.75})`;
+            ctx.shadowColor = 'rgba(52, 211, 153, 0.8)';
+            ctx.shadowBlur = 10 * glow;
           } else {
-            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.14})`;
+            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.2})`;
             ctx.fill();
-            ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 + glow * 0.7})`;
+            ctx.strokeStyle = `rgba(16, 185, 129, ${0.25 + glow * 0.75})`;
+            ctx.shadowColor = 'rgba(16, 185, 129, 0.7)';
+            ctx.shadowBlur = 8 * glow;
           }
-          ctx.lineWidth = 1 + glow * 1.5;
+          ctx.lineWidth = 1.2 + glow * 1.6;
+          ctx.stroke();
+          ctx.shadowBlur = 0; // reset shadow
         } else {
-          ctx.strokeStyle = baseStroke;
-          ctx.lineWidth = 0.7;
-          if (ambientWave > 0.015) {
-            ctx.strokeStyle = isDark 
-              ? `rgba(52, 211, 153, ${ambientWave})`
-              : `rgba(16, 185, 129, ${ambientWave})`;
-          }
+          // Ambient State
+          const ambientOpacity = isDark ? (0.12 + ambientWave * 0.08) : (0.10 + ambientWave * 0.07);
+          ctx.strokeStyle = isDark 
+            ? `rgba(52, 211, 153, ${ambientOpacity})`
+            : `rgba(16, 185, 129, ${ambientOpacity})`;
+          ctx.lineWidth = 0.9;
+          ctx.stroke();
         }
-
-        ctx.stroke();
       }
     }
 
-    animationFrameId = requestAnimationFrame(render);
+    requestAnimationFrame(render);
   }
 
-  animationFrameId = requestAnimationFrame(render);
+  requestAnimationFrame(render);
 }
 
 // ==========================================
@@ -349,7 +366,6 @@ function initScrollFeatures() {
     progressCircle.style.strokeDashoffset = `${circumference}`;
   }
 
-  // Scroll event for progress bar, back-to-top, and active navbar section
   window.addEventListener('scroll', () => {
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -362,7 +378,7 @@ function initScrollFeatures() {
 
     // 2. Back to Top Button
     if (backToTopBtn) {
-      if (scrollTop > 350) {
+      if (scrollTop > 250) {
         backToTopBtn.classList.add('visible');
       } else {
         backToTopBtn.classList.remove('visible');
@@ -380,7 +396,7 @@ function initScrollFeatures() {
     let currentSectionId = '';
 
     sections.forEach(section => {
-      const sectionTop = section.offsetTop - 120;
+      const sectionTop = section.offsetTop - 140;
       const sectionHeight = section.offsetHeight;
       if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
         currentSectionId = section.getAttribute('id');
@@ -390,7 +406,6 @@ function initScrollFeatures() {
     navLinks.forEach(link => {
       if (link.getAttribute('href') === `#${currentSectionId}`) {
         link.classList.add('text-emerald-500', 'font-semibold');
-        link.classList.remove('text-slate-400', 'text-slate-600');
       } else {
         link.classList.remove('text-emerald-500', 'font-semibold');
       }
@@ -405,22 +420,20 @@ function initScrollFeatures() {
 
   // IntersectionObserver for Scroll Reveal elements
   const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries, observer) => {
+  const revealObserver = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         entry.target.classList.add('active');
-        // keep active
       }
     });
   }, {
     root: null,
-    threshold: 0.12,
-    rootMargin: '0px 0px -40px 0px'
+    threshold: 0.08,
+    rootMargin: '0px 0px -20px 0px'
   });
 
   revealElements.forEach(el => revealObserver.observe(el));
 
-  // Dynamic 3D Card Tilt & Spotlight Effect on Mouse Hover
   initCardInteractions();
 }
 
@@ -436,13 +449,12 @@ function initCardInteractions() {
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
 
-      // Subtle 3D perspective tilt
       const centerX = rect.width / 2;
       const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -5;
-      const rotateY = ((x - centerX) / centerX) * 5;
+      const rotateX = ((y - centerY) / centerY) * -4;
+      const rotateY = ((x - centerX) / centerX) * 4;
 
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
     });
 
     card.addEventListener('mouseleave', () => {
@@ -682,7 +694,6 @@ function renderRepositories(repos) {
     window.lucide.createIcons();
   }
 
-  // Re-bind 3D tilt to new cards
   initCardInteractions();
 }
 
@@ -776,7 +787,6 @@ document.addEventListener('DOMContentLoaded', () => {
   loadGitHubData();
   setupMobileMenu();
 
-  // Language toggle listener
   const langBtn = document.getElementById('langToggle');
   if (langBtn) {
     langBtn.addEventListener('click', () => {
@@ -784,7 +794,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Theme toggle listener
   const themeBtns = document.querySelectorAll('.theme-toggle-btn');
   themeBtns.forEach(btn => {
     btn.addEventListener('click', toggleTheme);

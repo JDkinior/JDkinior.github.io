@@ -45,8 +45,8 @@
   <script src="https://unpkg.com/lucide@latest"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
   
-  <!-- Custom Stylesheet -->
-  <link rel="stylesheet" href="styles.css" />
+  <!-- Custom Stylesheet with Cache-Buster v3.2 -->
+  <link rel="stylesheet" href="styles.css?v=3.2" />
 </head>
 <body class="antialiased relative selection:bg-emerald-500/30 selection:text-emerald-400">
 
@@ -63,14 +63,6 @@
 
   <!-- TOAST NOTIFICATION ALERT -->
   <div id="toast"></div>
-
-  <!-- BACK TO TOP BUTTON WITH CIRCULAR SCROLL PROGRESS -->
-  <button id="backToTopBtn" aria-label="Volver arriba">
-    <svg class="progress-ring" width="50" height="50">
-      <circle class="progress-circle" cx="25" cy="25" r="23"></circle>
-    </svg>
-    <i data-lucide="arrow-up" class="w-5 h-5 text-emerald-500"></i>
-  </button>
 
   <!-- NAVIGATION BAR -->
   <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
@@ -136,15 +128,15 @@
   </header>
 
   <!-- MAIN CONTAINER -->
-  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-32 space-y-36">
+  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-24 space-y-28 md:space-y-32">
 
     <!-- HERO SECTION -->
-    <section id="hero" class="min-h-[85vh] flex flex-col justify-center pt-8">
+    <section id="hero" class="min-h-[calc(100vh-6.5rem)] flex flex-col justify-center py-6">
       
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
         
         <!-- Left Column: Pitch & CTA -->
-        <div class="lg:col-span-7 space-y-7 reveal">
+        <div class="lg:col-span-7 space-y-6">
           
           <!-- Status Badge -->
           <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card text-xs font-medium badge-emerald shadow-sm">
@@ -163,7 +155,7 @@
           </p>
 
           <!-- Description -->
-          <p class="text-base max-w-xl leading-relaxed opacity-75" data-i18n="hero_desc">
+          <p class="text-base max-w-xl leading-relaxed opacity-80" data-i18n="hero_desc">
             Especializado en construir aplicaciones móviles fluidas con Flutter y backends escalables con Node.js, Java y C#. Enfocado en código limpio, arquitecturas modernas y soluciones innovadoras.
           </p>
 
@@ -188,7 +180,7 @@
         </div>
 
         <!-- Right Column: Interactive Animated Code Terminal -->
-        <div class="lg:col-span-5 reveal delay-200">
+        <div class="lg:col-span-5">
           <div class="terminal-window">
             
             <div class="terminal-header">
@@ -537,7 +529,15 @@
     </div>
   </footer>
 
-  <!-- App Script -->
-  <script src="script.js"></script>
+  <!-- BACK TO TOP BUTTON WITH CIRCULAR SCROLL PROGRESS (Placed at end of DOM) -->
+  <button id="backToTopBtn" aria-label="Volver arriba">
+    <svg class="progress-ring" width="50" height="50">
+      <circle class="progress-circle" cx="25" cy="25" r="23"></circle>
+    </svg>
+    <i data-lucide="arrow-up" class="w-5 h-5 text-emerald-500"></i>
+  </button>
+
+  <!-- App Script with Cache-Buster v3.2 -->
+  <script src="script.js?v=3.2"></script>
 </body>
 </html>
