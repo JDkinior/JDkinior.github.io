@@ -3,8 +3,48 @@
 :root {
   --font-sans: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'Fira Code', monospace;
-  --color-emerald-glow: rgba(16, 185, 129, 0.25);
-  --color-mint-glow: rgba(52, 211, 153, 0.35);
+  
+  /* Light Theme Variables */
+  --bg-primary: #f8faf9;
+  --bg-surface: rgba(255, 255, 255, 0.78);
+  --bg-surface-elevated: rgba(255, 255, 255, 0.92);
+  --bg-nav: rgba(248, 250, 249, 0.85);
+  --text-title: #0f172a;
+  --text-body: #334155;
+  --text-muted: #64748b;
+  --border-color: rgba(16, 185, 129, 0.22);
+  --border-hover: rgba(16, 185, 129, 0.55);
+  --glass-shadow: 0 16px 36px -12px rgba(16, 185, 129, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+  --hex-stroke: rgba(16, 185, 129, 0.08);
+  --hex-glow: rgba(16, 185, 129, 0.28);
+  --badge-bg: rgba(16, 185, 129, 0.12);
+  --badge-text: #047857;
+  --badge-border: rgba(16, 185, 129, 0.3);
+  --terminal-bg: rgba(241, 245, 243, 0.95);
+  --terminal-text: #065f46;
+}
+
+.dark {
+  /* Dark Theme Variables */
+  --bg-primary: #050a08;
+  --bg-surface: rgba(9, 20, 15, 0.72);
+  --bg-surface-elevated: rgba(12, 28, 20, 0.88);
+  --bg-nav: rgba(5, 12, 9, 0.85);
+  --text-title: #ffffff;
+  --text-body: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-color: rgba(52, 211, 153, 0.14);
+  --border-hover: rgba(52, 211, 153, 0.45);
+  --glass-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px rgba(16, 185, 129, 0.15);
+  --card-inset: inset 0 1px 1px 0 rgba(255, 255, 255, 0.08);
+  --hex-stroke: rgba(52, 211, 153, 0.07);
+  --hex-glow: rgba(52, 211, 153, 0.38);
+  --badge-bg: rgba(16, 185, 129, 0.2);
+  --badge-text: #6ee7b7;
+  --badge-border: rgba(52, 211, 153, 0.3);
+  --terminal-bg: rgba(6, 14, 10, 0.95);
+  --terminal-text: #34d399;
 }
 
 * {
@@ -15,19 +55,37 @@
 
 body {
   font-family: var(--font-sans);
-  background-color: #050a08;
-  color: #e2e8f0;
+  background-color: var(--bg-primary);
+  color: var(--text-body);
   overflow-x: hidden;
   scroll-behavior: smooth;
   position: relative;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
 
 code, .font-mono {
   font-family: var(--font-mono);
 }
 
-/* Background Canvas */
-#particlesCanvas {
+/* ==========================================
+   SCROLL PROGRESS BAR
+   ========================================== */
+#scrollProgressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981 0%, #34d399 50%, #6ee7b7 100%);
+  z-index: 1000;
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.8);
+  transition: width 0.1s linear;
+}
+
+/* ==========================================
+   INTERACTIVE HEXAGON CANVAS
+   ========================================== */
+#hexCanvas {
   position: fixed;
   top: 0;
   left: 0;
@@ -35,7 +93,6 @@ code, .font-mono {
   height: 100%;
   z-index: 1;
   pointer-events: none;
-  opacity: 0.75;
 }
 
 /* Background Glowing Emerald Orbs */
@@ -83,17 +140,49 @@ code, .font-mono {
   100% { transform: translate(-20px, 60px) scale(1.12); }
 }
 
-/* Glassmorphism Emerald Cards */
+/* ==========================================
+   GLASSMORPHISM 2.0 CARDS & SPOTLIGHT
+   ========================================== */
 .glass-card {
-  background: rgba(9, 20, 15, 0.7);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(52, 211, 153, 0.12);
-  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--bg-surface);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow), var(--card-inset);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.35s ease, 
+              box-shadow 0.35s ease,
+              background-color 0.4s ease;
   position: relative;
   overflow: hidden;
 }
 
+/* Dynamic Spotlight Hover effect */
+.glass-card::after {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -1000px);
+  left: var(--mouse-x, -1000px);
+  width: 400px;
+  height: 400px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(52, 211, 153, 0.12) 0%, rgba(52, 211, 153, 0) 65%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.glass-card:hover::after {
+  opacity: 1;
+}
+
+.glass-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-6px);
+}
+
+/* Top Bevel Highlight line */
 .glass-card::before {
   content: '';
   position: absolute;
@@ -101,15 +190,10 @@ code, .font-mono {
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.3), transparent);
+  background: linear-gradient(90deg, transparent, var(--border-hover), transparent);
   opacity: 0;
   transition: opacity 0.3s ease;
-}
-
-.glass-card:hover {
-  border-color: rgba(52, 211, 153, 0.4);
-  transform: translateY(-5px);
-  box-shadow: 0 16px 35px -10px rgba(16, 185, 129, 0.2);
+  z-index: 3;
 }
 
 .glass-card:hover::before {
@@ -118,11 +202,34 @@ code, .font-mono {
 
 /* Glass Nav */
 .glass-nav {
-  background: rgba(5, 12, 9, 0.82);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-bottom: 1px solid rgba(52, 211, 153, 0.1);
+  background: var(--bg-nav);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid var(--border-color);
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
+
+/* ==========================================
+   SCROLL REVEAL ANIMATIONS
+   ========================================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), 
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delay helpers */
+.delay-100 { transition-delay: 100ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
 
 /* Custom Emerald Scrollbar */
 ::-webkit-scrollbar {
@@ -130,11 +237,11 @@ code, .font-mono {
 }
 
 ::-webkit-scrollbar-track {
-  background: #050a08;
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0f291e;
+  background: rgba(16, 185, 129, 0.3);
   border-radius: 4px;
 }
 
@@ -144,37 +251,32 @@ code, .font-mono {
 
 /* Gradient Text */
 .text-gradient {
-  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 35%, #10b981 70%, #059669 100%);
+  background: linear-gradient(135deg, #10b981 0%, #34d399 50%, #059669 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.text-gradient-subtle {
-  background: linear-gradient(135deg, #ffffff 0%, #cbd5e1 50%, #94a3b8 100%);
+.dark .text-gradient {
+  background: linear-gradient(135deg, #6ee7b7 0%, #34d399 40%, #10b981 80%, #059669 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-/* Grid Pattern Background */
-.bg-grid {
-  background-size: 32px 32px;
-  background-image: 
-    linear-gradient(to right, rgba(52, 211, 153, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(52, 211, 153, 0.04) 1px, transparent 1px);
-}
-
-/* Terminal Card in Hero */
+/* ==========================================
+   TERMINAL WINDOW
+   ========================================== */
 .terminal-window {
-  background: rgba(6, 14, 10, 0.92);
-  border: 1px solid rgba(52, 211, 153, 0.2);
+  background: var(--terminal-bg);
+  border: 1px solid var(--border-color);
   border-radius: 18px;
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 30px rgba(16, 185, 129, 0.12);
+  box-shadow: var(--glass-shadow);
   overflow: hidden;
+  transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
 .terminal-header {
-  background: rgba(10, 24, 18, 0.85);
-  border-bottom: 1px solid rgba(52, 211, 153, 0.1);
+  background: var(--bg-surface-elevated);
+  border-bottom: 1px solid var(--border-color);
   padding: 12px 18px;
   display: flex;
   align-items: center;
@@ -199,6 +301,10 @@ code, .font-mono {
   line-height: 1.7;
 }
 
+.terminal-body pre code {
+  color: var(--terminal-text);
+}
+
 /* Interactive Cursor Blink */
 .cursor-blink {
   display: inline-block;
@@ -215,7 +321,9 @@ code, .font-mono {
   50% { opacity: 0; }
 }
 
-/* Glowing Button */
+/* ==========================================
+   BUTTONS & BADGES
+   ========================================== */
 .btn-emerald-glow {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: #ffffff;
@@ -231,23 +339,87 @@ code, .font-mono {
   box-shadow: 0 12px 30px -4px rgba(16, 185, 129, 0.6);
 }
 
+.badge-emerald {
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+}
+
+/* ==========================================
+   BACK TO TOP BUTTON
+   ========================================== */
+#backToTopBtn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: var(--bg-surface-elevated);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--glass-shadow);
+  color: var(--text-title);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#backToTopBtn.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+#backToTopBtn:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px -5px rgba(16, 185, 129, 0.3);
+}
+
+/* SVG Circular Progress inside Back to Top */
+#backToTopBtn svg.progress-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+#backToTopBtn circle.progress-circle {
+  stroke: #10b981;
+  stroke-width: 3;
+  fill: transparent;
+  stroke-dasharray: 145;
+  stroke-dashoffset: 145;
+  transition: stroke-dashoffset 0.1s linear;
+}
+
 /* Toast Notification */
 #toast {
   visibility: hidden;
   min-width: 280px;
-  background-color: #064e3b;
+  background-color: var(--bg-surface-elevated);
   border: 1px solid #10b981;
-  color: #ecfdf5;
+  color: var(--text-title);
   text-align: center;
   border-radius: 9999px;
   padding: 14px 28px;
   position: fixed;
-  z-index: 999;
+  z-index: 1000;
   left: 50%;
   bottom: 30px;
   transform: translateX(-50%) translateY(20px);
   opacity: 0;
-  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.3);
+  box-shadow: 0 15px 35px rgba(16, 185, 129, 0.25);
   transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
   font-weight: 500;
   font-size: 14px;
@@ -261,10 +433,10 @@ code, .font-mono {
 
 /* Skeleton loader for GitHub API */
 .skeleton-loader {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 25%, rgba(16, 185, 129, 0.12) 50%, rgba(16, 185, 129, 0.05) 75%);
+  background: linear-gradient(90deg, rgba(16, 185, 129, 0.05) 25%, rgba(16, 185, 129, 0.15) 50%, rgba(16, 185, 129, 0.05) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.8s infinite;
-  border-radius: 12px;
+  border-radius: 16px;
 }
 
 @keyframes shimmer {
@@ -278,5 +450,5 @@ code, .font-mono {
   border-radius: 9999px;
   display: flex;
   overflow: hidden;
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(16, 185, 129, 0.1);
 }

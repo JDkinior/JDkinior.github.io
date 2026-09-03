@@ -148,12 +148,10 @@ const translations = {
 
 let currentLang = localStorage.getItem('jdkinior_lang') || 'es';
 
-// Language Switcher Function
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('jdkinior_lang', lang);
   
-  // Update data-i18n elements
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (translations[lang] && translations[lang][key]) {
@@ -161,104 +159,300 @@ function setLanguage(lang) {
     }
   });
 
-  // Update button label
   const langToggleText = document.getElementById('langToggleText');
   if (langToggleText) {
     langToggleText.textContent = lang === 'es' ? 'EN 🇺🇸' : 'ES 🇪🇸';
   }
 
-  // Refresh icons
   if (window.lucide) {
     window.lucide.createIcons();
   }
 }
 
 // ==========================================
-// 2. INTERACTIVE PARTICLES CANVAS (EMERALD)
+// 2. THEME MANAGER (DARK / LIGHT MODE)
 // ==========================================
-function initParticleCanvas() {
-  const canvas = document.getElementById('particlesCanvas');
+let currentTheme = localStorage.getItem('jdkinior_theme');
+if (!currentTheme) {
+  currentTheme = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+}
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  localStorage.setItem('jdkinior_theme', theme);
+  const html = document.documentElement;
+
+  if (theme === 'dark') {
+    html.classList.add('dark');
+  } else {
+    html.classList.remove('dark');
+  }
+
+  // Update Theme Toggle Buttons Icon
+  const themeIcons = document.querySelectorAll('.theme-icon');
+  themeIcons.forEach(icon => {
+    icon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+  });
+
+  if (window.lucide) {
+    window.lucide.createIcons();
+  }
+}
+
+function toggleTheme() {
+  applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+}
+
+// ==========================================
+// 3. INTERACTIVE HEXAGON CANVAS (MOUSE REACTIVE)
+// ==========================================
+function initHexagonCanvas() {
+  const canvas = document.getElementById('hexCanvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  
+
   let width, height;
-  let particles = [];
-  const particleCount = window.innerWidth < 768 ? 35 : 70;
-  
+  const hexRadius = window.innerWidth < 768 ? 26 : 32;
+  const hexWidth = Math.sqrt(3) * hexRadius;
+  const hexHeight = 2 * hexRadius;
+  const vertDist = 1.5 * hexRadius;
+
+  let mouseX = -1000;
+  let mouseY = -1000;
+  let mouseTrail = []; // stores points {x, y, age}
+
   function resize() {
     width = canvas.width = window.innerWidth;
     height = canvas.height = window.innerHeight;
   }
-  
+
   window.addEventListener('resize', resize);
   resize();
 
-  class Particle {
-    constructor() {
-      this.x = Math.random() * width;
-      this.y = Math.random() * height;
-      this.vx = (Math.random() - 0.5) * 0.4;
-      this.vy = (Math.random() - 0.5) * 0.4;
-      this.radius = Math.random() * 1.8 + 0.8;
-      this.alpha = Math.random() * 0.5 + 0.2;
-    }
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    mouseTrail.push({ x: mouseX, y: mouseY, age: 1.0 });
+    if (mouseTrail.length > 25) mouseTrail.shift();
+  });
 
-    update() {
-      this.x += this.vx;
-      this.y += this.vy;
+  window.addEventListener('mouseleave', () => {
+    mouseX = -1000;
+    mouseY = -1000;
+  });
 
-      if (this.x < 0) this.x = width;
-      if (this.x > width) this.x = 0;
-      if (this.y < 0) this.y = height;
-      if (this.y > height) this.y = 0;
+  function drawHexagon(x, y, r) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const angle = (Math.PI / 3) * i - Math.PI / 6;
+      const hx = x + r * Math.cos(angle);
+      const hy = y + r * Math.sin(angle);
+      if (i === 0) ctx.moveTo(hx, hy);
+      else ctx.lineTo(hx, hy);
     }
-
-    draw() {
-      ctx.beginPath();
-      ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(52, 211, 153, ${this.alpha})`;
-      ctx.fill();
-    }
+    ctx.closePath();
   }
 
-  for (let i = 0; i < particleCount; i++) {
-    particles.push(new Particle());
-  }
-
-  function animate() {
+  let animationFrameId;
+  function render(time) {
     ctx.clearRect(0, 0, width, height);
 
-    // Draw connecting lines
-    for (let i = 0; i < particles.length; i++) {
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x;
-        const dy = particles[i].y - particles[j].y;
+    const isDark = document.documentElement.classList.contains('dark');
+    const baseStroke = isDark ? 'rgba(52, 211, 153, 0.06)' : 'rgba(16, 185, 129, 0.08)';
+
+    // Update mouse trail decay
+    for (let i = 0; i < mouseTrail.length; i++) {
+      mouseTrail[i].age -= 0.025;
+    }
+    mouseTrail = mouseTrail.filter(p => p.age > 0);
+
+    const cols = Math.ceil(width / hexWidth) + 1;
+    const rows = Math.ceil(height / vertDist) + 1;
+
+    for (let r = 0; r < rows; r++) {
+      const y = r * vertDist;
+      const xOffset = (r % 2 === 1) ? hexWidth / 2 : 0;
+
+      for (let c = 0; c < cols; c++) {
+        const x = c * hexWidth + xOffset;
+
+        // Calculate proximity to mouse
+        const dx = mouseX - x;
+        const dy = mouseY - y;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        if (dist < 120) {
-          ctx.beginPath();
-          ctx.moveTo(particles[i].x, particles[i].y);
-          ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 * (1 - dist / 120)})`;
-          ctx.lineWidth = 0.7;
-          ctx.stroke();
+        // Check trail proximity
+        let maxTrailIntensity = 0;
+        for (let i = 0; i < mouseTrail.length; i++) {
+          const tdx = mouseTrail[i].x - x;
+          const tdy = mouseTrail[i].y - y;
+          const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
+          if (tdist < 140) {
+            const intensity = (1 - tdist / 140) * mouseTrail[i].age;
+            if (intensity > maxTrailIntensity) maxTrailIntensity = intensity;
+          }
         }
+
+        // Ambient gentle wave
+        const ambientWave = Math.sin(time * 0.0012 + (x + y) * 0.004) * 0.03;
+
+        let glow = 0;
+        if (dist < 180) {
+          glow = Math.max(glow, (1 - dist / 180) * 0.9);
+        }
+        glow = Math.max(glow, maxTrailIntensity * 0.95);
+
+        drawHexagon(x, y, hexRadius - 1.5);
+
+        if (glow > 0.01) {
+          if (isDark) {
+            ctx.fillStyle = `rgba(16, 185, 129, ${glow * 0.16})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(52, 211, 153, ${0.1 + glow * 0.75})`;
+          } else {
+            ctx.fillStyle = `rgba(52, 211, 153, ${glow * 0.14})`;
+            ctx.fill();
+            ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 + glow * 0.7})`;
+          }
+          ctx.lineWidth = 1 + glow * 1.5;
+        } else {
+          ctx.strokeStyle = baseStroke;
+          ctx.lineWidth = 0.7;
+          if (ambientWave > 0.015) {
+            ctx.strokeStyle = isDark 
+              ? `rgba(52, 211, 153, ${ambientWave})`
+              : `rgba(16, 185, 129, ${ambientWave})`;
+          }
+        }
+
+        ctx.stroke();
       }
     }
 
-    particles.forEach(p => {
-      p.update();
-      p.draw();
-    });
-
-    requestAnimationFrame(animate);
+    animationFrameId = requestAnimationFrame(render);
   }
 
-  animate();
+  animationFrameId = requestAnimationFrame(render);
 }
 
 // ==========================================
-// 3. GITHUB REST API SERVICE (LIVE DATA)
+// 4. SCROLL PROGRESS & REVEAL ANIMATIONS
+// ==========================================
+function initScrollFeatures() {
+  const progressBar = document.getElementById('scrollProgressBar');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const progressCircle = backToTopBtn ? backToTopBtn.querySelector('.progress-circle') : null;
+  const circumference = 2 * Math.PI * 23; // radius 23 in SVG
+
+  if (progressCircle) {
+    progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+    progressCircle.style.strokeDashoffset = `${circumference}`;
+  }
+
+  // Scroll event for progress bar, back-to-top, and active navbar section
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) : 0;
+
+    // 1. Reading progress bar
+    if (progressBar) {
+      progressBar.style.width = `${scrollPercent * 100}%`;
+    }
+
+    // 2. Back to Top Button
+    if (backToTopBtn) {
+      if (scrollTop > 350) {
+        backToTopBtn.classList.add('visible');
+      } else {
+        backToTopBtn.classList.remove('visible');
+      }
+
+      if (progressCircle) {
+        const offset = circumference - scrollPercent * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+      }
+    }
+
+    // 3. Highlight current section in Navbar
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav a[href^="#"]');
+    let currentSectionId = '';
+
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 120;
+      const sectionHeight = section.offsetHeight;
+      if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
+        currentSectionId = section.getAttribute('id');
+      }
+    });
+
+    navLinks.forEach(link => {
+      if (link.getAttribute('href') === `#${currentSectionId}`) {
+        link.classList.add('text-emerald-500', 'font-semibold');
+        link.classList.remove('text-slate-400', 'text-slate-600');
+      } else {
+        link.classList.remove('text-emerald-500', 'font-semibold');
+      }
+    });
+  });
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // IntersectionObserver for Scroll Reveal elements
+  const revealElements = document.querySelectorAll('.reveal');
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        // keep active
+      }
+    });
+  }, {
+    root: null,
+    threshold: 0.12,
+    rootMargin: '0px 0px -40px 0px'
+  });
+
+  revealElements.forEach(el => revealObserver.observe(el));
+
+  // Dynamic 3D Card Tilt & Spotlight Effect on Mouse Hover
+  initCardInteractions();
+}
+
+function initCardInteractions() {
+  const cards = document.querySelectorAll('.glass-card');
+
+  cards.forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+
+      // Subtle 3D perspective tilt
+      const centerX = rect.width / 2;
+      const centerY = rect.height / 2;
+      const rotateX = ((y - centerY) / centerY) * -5;
+      const rotateY = ((x - centerX) / centerX) * 5;
+
+      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+    });
+  });
+}
+
+// ==========================================
+// 5. GITHUB REST API SERVICE (REAL DATA)
 // ==========================================
 const GITHUB_USERNAME = 'JDkinior';
 
@@ -276,7 +470,6 @@ const LANGUAGE_COLORS = {
   Other: '#10b981'
 };
 
-// Fallback data in case GitHub API rate limits are hit
 const FALLBACK_REPOS = [
   {
     name: "MediTime",
@@ -325,47 +518,33 @@ const FALLBACK_REPOS = [
 ];
 
 async function loadGitHubData() {
-  const projectsContainer = document.getElementById('githubProjectsGrid');
-  const userStatsContainer = document.getElementById('githubUserStats');
-  const langsBreakdownContainer = document.getElementById('githubLangsBreakdown');
-  
   try {
-    // 1. Fetch user general profile
     const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
     let userData = { public_repos: 21, followers: 0, following: 0 };
     if (userRes.ok) {
       userData = await userRes.json();
     }
 
-    // 2. Fetch public repositories
     const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
     let repos = [];
     if (reposRes.ok) {
       repos = await reposRes.json();
     } else {
-      console.warn('Using fallback repository data due to GitHub API limit');
       repos = FALLBACK_REPOS;
     }
 
-    // Calculate aggregate metrics
     let totalStars = 0;
     const languageCounts = {};
 
     repos.forEach(repo => {
-      // Exclude forks or .github.io repo if desired
       totalStars += repo.stargazers_count || 0;
       if (repo.language) {
         languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1;
       }
     });
 
-    // 3. Render Stats Cards
     renderStats(userData.public_repos || repos.length, totalStars, userData.followers || 0);
-
-    // 4. Render Language Breakdown
     renderLanguages(languageCounts);
-
-    // 5. Render Featured & Live Repositories
     renderRepositories(repos);
 
   } catch (error) {
@@ -377,9 +556,12 @@ async function loadGitHubData() {
 }
 
 function renderStats(reposCount, totalStars, followers) {
-  document.getElementById('statTotalRepos').textContent = reposCount;
-  document.getElementById('statTotalStars').textContent = totalStars;
-  document.getElementById('statTotalFollowers').textContent = followers;
+  const r = document.getElementById('statTotalRepos');
+  const s = document.getElementById('statTotalStars');
+  const f = document.getElementById('statTotalFollowers');
+  if (r) r.textContent = reposCount;
+  if (s) s.textContent = totalStars;
+  if (f) f.textContent = followers;
 }
 
 function renderLanguages(langCounts) {
@@ -397,7 +579,6 @@ function renderLanguages(langCounts) {
     const percentage = ((count / total) * 100).toFixed(1);
     const color = LANGUAGE_COLORS[lang] || '#10b981';
 
-    // Segment in top bar
     const segment = document.createElement('div');
     segment.style.width = `${percentage}%`;
     segment.style.backgroundColor = color;
@@ -405,15 +586,14 @@ function renderLanguages(langCounts) {
     segment.className = 'h-full transition-all duration-700';
     barContainer.appendChild(segment);
 
-    // Legend item
     const item = document.createElement('div');
-    item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-900/50 border border-emerald-950/60 text-xs';
+    item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-500/5 border border-emerald-500/20 text-xs';
     item.innerHTML = `
       <div class="flex items-center space-x-2.5">
         <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>
-        <span class="font-medium text-slate-200">${lang}</span>
+        <span class="font-medium">${lang}</span>
       </div>
-      <span class="font-mono text-emerald-400 font-semibold">${percentage}%</span>
+      <span class="font-mono text-emerald-500 font-semibold">${percentage}%</span>
     `;
     container.appendChild(item);
   });
@@ -424,14 +604,12 @@ function renderRepositories(repos) {
   if (!grid) return;
   grid.innerHTML = '';
 
-  // Sort: Put 'MediTime' first, then by stars and updated date
   const sorted = [...repos].sort((a, b) => {
     if (a.name.toLowerCase() === 'meditime') return -1;
     if (b.name.toLowerCase() === 'meditime') return 1;
     return (b.stargazers_count || 0) - (a.stargazers_count || 0);
   });
 
-  // Take top 6 repositories
   const displayRepos = sorted.slice(0, 6);
 
   displayRepos.forEach(repo => {
@@ -441,14 +619,13 @@ function renderRepositories(repos) {
     
     const card = document.createElement('div');
     card.className = `glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6 ${
-      isFeatured ? 'border-emerald-500/50 md:col-span-2 shadow-lg shadow-emerald-500/10' : 'border-slate-800/80'
+      isFeatured ? 'border-emerald-500/50 md:col-span-2 shadow-lg' : ''
     }`;
 
-    // Format topics
     let topicsHtml = '';
     if (repo.topics && repo.topics.length > 0) {
       topicsHtml = repo.topics.slice(0, 4).map(t => 
-        `<span class="px-2.5 py-0.5 rounded-md bg-emerald-950/60 border border-emerald-500/20 text-[11px] font-mono text-emerald-300">#${t}</span>`
+        `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-600 dark:text-emerald-300">#${t}</span>`
       ).join(' ');
     }
 
@@ -457,42 +634,41 @@ function renderRepositories(repos) {
         <div class="flex items-center justify-between">
           <div class="flex items-center space-x-2">
             ${isFeatured ? `
-              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-semibold flex items-center space-x-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span class="px-3 py-1 rounded-full badge-emerald text-xs font-semibold flex items-center space-x-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-500"></i>
                 <span>Proyecto Destacado</span>
               </span>
             ` : `
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-900 text-slate-400 border border-slate-800 text-xs font-mono">
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-xs font-mono">
                 Public Repo
               </span>
             `}
           </div>
 
-          <!-- Stars & Forks -->
           <div class="flex items-center space-x-3 text-xs text-slate-400 font-mono">
             <span class="flex items-center space-x-1"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i> <span>${repo.stargazers_count || 0}</span></span>
-            <span class="flex items-center space-x-1"><i data-lucide="git-fork" class="w-3.5 h-3.5 text-slate-400"></i> <span>${repo.forks_count || 0}</span></span>
+            <span class="flex items-center space-x-1"><i data-lucide="git-fork" class="w-3.5 h-3.5"></i> <span>${repo.forks_count || 0}</span></span>
           </div>
         </div>
 
-        <h3 class="text-xl sm:text-2xl font-bold text-white group-hover:text-emerald-300 transition-colors">
+        <h3 class="text-xl sm:text-2xl font-bold transition-colors">
           ${repo.name}
         </h3>
 
-        <p class="text-slate-400 text-xs sm:text-sm leading-relaxed">
+        <p class="text-xs sm:text-sm leading-relaxed opacity-85">
           ${desc}
         </p>
 
         ${topicsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${topicsHtml}</div>` : ''}
       </div>
 
-      <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
-        <div class="flex items-center space-x-2 text-xs font-medium text-slate-300">
+      <div class="pt-4 border-t border-slate-500/15 flex items-center justify-between">
+        <div class="flex items-center space-x-2 text-xs font-medium">
           <span class="w-3 h-3 rounded-full" style="background-color: ${langColor}"></span>
           <span>${repo.language || 'Software'}</span>
         </div>
 
-        <a href="${repo.html_url}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-950/80 hover:bg-emerald-500 hover:text-slate-950 text-emerald-300 border border-emerald-500/30 text-xs font-semibold transition-all flex items-center space-x-1.5">
+        <a href="${repo.html_url}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-white border border-emerald-500/30 text-xs font-semibold transition-all flex items-center space-x-1.5">
           <span>Ver en GitHub</span>
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
@@ -505,38 +681,31 @@ function renderRepositories(repos) {
   if (window.lucide) {
     window.lucide.createIcons();
   }
+
+  // Re-bind 3D tilt to new cards
+  initCardInteractions();
 }
 
 // ==========================================
-// 4. TERMINAL CODE ANIMATION (HERO)
+// 6. TERMINAL CODE ANIMATION (HERO)
 // ==========================================
-const terminalCodeSnippets = [
-  `const developer = {
+const terminalCodeSnippet = `const developer = {
   name: "JDkinior",
   role: "Full-Stack & Mobile Developer",
   focus: ["Flutter", "Dart", "Node.js", "Java", "C#"],
   status: "🟢 Available for Opportunities & Internships",
   location: "Colombia",
   passion: "Clean Architecture & High-Performance Apps"
-};`,
-  `// Building MediTime Mobile App...
-import 'package:flutter/material.dart';
-
-void main() => runApp(
-  MediTimeApp(theme: AppTheme.emerald)
-);`
-];
+};`;
 
 function initTerminal() {
   const terminalContent = document.getElementById('terminalCode');
   if (!terminalContent) return;
-
-  let snippetIndex = 0;
-  terminalContent.textContent = terminalCodeSnippets[0];
+  terminalContent.textContent = terminalCodeSnippet;
 }
 
 // ==========================================
-// 5. UTILITIES (Copy Email, Filter, Menu)
+// 7. UTILITIES
 // ==========================================
 function copyEmail(email) {
   navigator.clipboard.writeText(email).then(() => {
@@ -561,11 +730,11 @@ function filterSkills(category) {
 
   buttons.forEach(btn => {
     if (btn.getAttribute('data-filter') === category) {
-      btn.classList.add('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
-      btn.classList.remove('text-slate-400', 'border-slate-800');
+      btn.classList.add('bg-emerald-500/20', 'text-emerald-500', 'border-emerald-500/50');
+      btn.classList.remove('opacity-70', 'border-transparent');
     } else {
-      btn.classList.remove('bg-emerald-500/20', 'text-emerald-400', 'border-emerald-500/50');
-      btn.classList.add('text-slate-400', 'border-slate-800');
+      btn.classList.remove('bg-emerald-500/20', 'text-emerald-500', 'border-emerald-500/50');
+      btn.classList.add('opacity-70', 'border-transparent');
     }
   });
 
@@ -596,21 +765,30 @@ function setupMobileMenu() {
 }
 
 // ==========================================
-// 6. INITIALIZATION
+// 8. INITIALIZATION
 // ==========================================
 document.addEventListener('DOMContentLoaded', () => {
+  applyTheme(currentTheme);
   setLanguage(currentLang);
-  initParticleCanvas();
+  initHexagonCanvas();
   initTerminal();
+  initScrollFeatures();
   loadGitHubData();
   setupMobileMenu();
 
+  // Language toggle listener
   const langBtn = document.getElementById('langToggle');
   if (langBtn) {
     langBtn.addEventListener('click', () => {
       setLanguage(currentLang === 'es' ? 'en' : 'es');
     });
   }
+
+  // Theme toggle listener
+  const themeBtns = document.querySelectorAll('.theme-toggle-btn');
+  themeBtns.forEach(btn => {
+    btn.addEventListener('click', toggleTheme);
+  });
 
   if (window.lucide) {
     window.lucide.createIcons();
