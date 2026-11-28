@@ -63,7 +63,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <link rel="stylesheet" href="styles.css?v=14.0" />
+  <link rel="stylesheet" href="styles.css?v=14.6" />
 </head>
 <body data-chapter="hero" class="antialiased relative">
 
@@ -117,9 +117,9 @@
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden accent-text"></i>
         </button>
 
-        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-xl accent-box text-xs font-semibold accent-text flex items-center space-x-1.5 cursor-pointer">
-          <i data-lucide="globe" class="w-3.5 h-3.5"></i>
-          <span id="langToggleText">EN 🇺🇸</span>
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-xl accent-box text-xs font-semibold accent-text flex items-center space-x-1.5 cursor-pointer" aria-label="Cambiar idioma a inglés">
+          <i data-lucide="globe" class="w-3.5 h-3.5" aria-hidden="true"></i>
+          <span id="langToggleText">EN</span>
         </button>
 
         <a href="assets/cv/CV_Jorge_Delgado_Tech_ATS.pdf" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-2 rounded-xl btn-emerald-glow text-xs font-semibold flex items-center space-x-1.5">
@@ -133,8 +133,8 @@
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
           <i data-lucide="moon" class="w-4 h-4 block dark:hidden accent-text"></i>
         </button>
-        <button id="mobileLangToggle" type="button" class="p-2 rounded-lg accent-border text-xs accent-text" aria-label="Cambiar idioma">
-          <i data-lucide="globe" class="w-4 h-4"></i>
+        <button id="mobileLangToggle" type="button" class="p-2 rounded-lg accent-border text-xs accent-text" aria-label="Cambiar idioma a inglés">
+          <i data-lucide="globe" class="w-4 h-4" aria-hidden="true"></i>
         </button>
         <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg accent-border" aria-label="Abrir menú" aria-expanded="false">
           <i data-lucide="menu" class="w-5 h-5"></i>
@@ -203,12 +203,12 @@
         </div>
 
         <div class="lg:col-span-5 space-y-4 hero-anim">
-          <div class="glass-card p-4 rounded-3xl flex items-center space-x-4">
+          <div id="heroProfileCard" class="glass-card p-4 rounded-3xl flex items-center space-x-4">
             <div class="profile-cutout-frame">
               <img src="assets/img/jorge-profile-nobg.png" alt="Jorge Eliecer Delgado Cortés" class="profile-cutout-img lightbox-trigger" data-caption="Jorge Eliecer Delgado Cortés — Ingeniero de Sistemas en Formación" />
             </div>
             <div class="space-y-1">
-              <div class="text-sm font-bold">Jorge Eliecer Delgado Cortés</div>
+              <div id="heroProfileName" class="text-sm font-bold">Jorge Eliecer Delgado Cortés</div>
               <div class="text-xs accent-text font-mono">Ubaté, Cundinamarca · Colombia</div>
               <div class="text-[11px] opacity-75" data-i18n="hero_location_sub">Remoto &amp; Presencial · Inglés A2–B1</div>
             </div>
@@ -221,10 +221,11 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                 <span class="w-2.5 h-2.5 rounded-full accent-dot-bg"></span>
               </div>
-              <span class="text-xs font-mono opacity-85 accent-text">developer.config.dart</span>
+              <span class="text-xs font-mono opacity-85 accent-text">developer.config.js</span>
               <div class="w-6"></div>
             </div>
-            <div class="terminal-body min-h-[168px]">
+            <div class="terminal-body terminal-code-stack min-h-[168px]">
+              <pre id="terminalCodeSpace" class="invisible text-xs font-mono whitespace-pre-wrap" aria-hidden="true"></pre>
               <pre class="text-xs font-mono whitespace-pre-wrap"><code id="terminalCode"></code><span class="cursor-blink" aria-hidden="true"></span></pre>
             </div>
           </div>
@@ -358,8 +359,8 @@
           <span class="text-[11px] font-mono opacity-70" data-i18n="click_zoom">Clic en la pantalla para ampliar</span>
         </div>
 
-        <div class="lg:col-span-7 space-y-5">
-          <p class="text-sm sm:text-base leading-relaxed opacity-90" data-i18n="med_desc">
+        <div class="showcase-details lg:col-span-7 space-y-5 rounded-2xl p-4 sm:p-5">
+          <p class="text-sm sm:text-base leading-relaxed" data-i18n="med_desc">
             Aplicación móvil multiplataforma (proyecto de grado) desarrollada en <strong>Flutter &amp; Dart</strong> con <strong>Clean Architecture</strong>, Provider y Result Pattern. Gestiona recetas médicas y adherencia terapéutica con alarmas nativas persistentes offline, modo Cuidador &amp; Mascotas, geolocalización MapLibre GL, síntesis de voz (TTS) y exportación de reportes clínicos en PDF.
           </p>
 
@@ -369,7 +370,7 @@
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
                 <span data-i18n="med_ai_title">IA Integrada en Producción</span>
               </div>
-              <p class="text-xs opacity-85" data-i18n="med_ai_desc">
+              <p class="text-xs" data-i18n="med_ai_desc">
                 Chatbot médico bilingüe conectado a <strong>Groq API (Llama 3.1)</strong> con streaming SSE + micro-consejos clínicos con caché en disco de 12h.
               </p>
             </div>
@@ -378,7 +379,7 @@
                 <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
                 <span data-i18n="med_alarm_title">Alarmas Offline &amp; Multiperfil</span>
               </div>
-              <p class="text-xs opacity-85" data-i18n="med_alarm_desc">
+              <p class="text-xs" data-i18n="med_alarm_desc">
                 Notificaciones nativas persistentes incluso tras reinicio, modo Cuidador y gestión para dependientes y mascotas.
               </p>
             </div>
@@ -415,8 +416,8 @@
       </div>
 
       <div class="glass-card showcase-shell rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
-        <div class="lg:col-span-5 space-y-4 order-2 lg:order-1">
-          <p class="text-sm leading-relaxed opacity-90" data-i18n="limbo_desc">
+        <div class="showcase-details lg:col-span-5 space-y-4 order-2 lg:order-1 rounded-2xl p-4 sm:p-5">
+          <p class="text-sm leading-relaxed" data-i18n="limbo_desc">
             Videojuego 3D multiplataforma (<strong>Windows y Android</strong>) con mecánicas cooperativas de doble plano (<strong>Vivo y Fantasma</strong>), grietas dimensionales, hordas de espectros enemigos y escenarios flotantes en <strong>Godot Engine 4</strong> con física <strong>Jolt Physics 3D</strong>.
           </p>
           <div class="p-4 rounded-2xl accent-box space-y-1.5">
@@ -424,7 +425,7 @@
               <i data-lucide="network" class="w-3.5 h-3.5"></i>
               <span data-i18n="limbo_net_title">Multijugador P2P &amp; Epic Online Services</span>
             </div>
-            <p class="text-xs opacity-85" data-i18n="limbo_net_desc">
+            <p class="text-xs" data-i18n="limbo_net_desc">
               Integración completa de lobbies, sesiones, autenticación, logros, estadísticas y red P2P mediante <strong>EOS (Epic Online Services)</strong>.
             </p>
           </div>
@@ -466,7 +467,7 @@
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         <!-- Real Invesoft Screenshots + AI Quick Audit -->
-        <article class="lg:col-span-7 glass-card showcase-shell rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5 stagger-item">
+        <article class="showcase-details lg:col-span-7 rounded-3xl p-4 sm:p-5 flex flex-col justify-between space-y-5 stagger-item">
           <div class="space-y-4">
             <div class="rounded-2xl overflow-hidden accent-border bg-black/40 aspect-video relative">
               <img id="invesoftMainShot" src="assets/img/invesoft-dashboard.png" alt="Invesoft Panel Empresarial Laravel 12" class="w-full h-full object-cover object-top lightbox-trigger" data-caption="Invesoft — Panel principal en tiempo real con métricas de inventario, flujo de mercancía y alertas críticas" />
@@ -488,7 +489,7 @@
             </div>
 
             <h3 class="text-xl font-bold">Invesoft — Control de Inventarios &amp; Asistente IA</h3>
-            <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="invesoft_desc">
+            <p class="text-xs sm:text-sm leading-relaxed" data-i18n="invesoft_desc">
               Plataforma empresarial en <strong>Laravel 12 (PHP 8.2)</strong> con RBAC, verificación de correo, <em>SecurityHeaders</em>, observadores automáticos de auditoría y exportación en CSV/Excel/PDF. Integra <strong>Auditoría Rápida con IA (GroqService + Llama 3.1/3.3)</strong> que analiza el historial de 30 días, detecta quiebres de stock y genera planes de compra aprobables por el usuario.
             </p>
           </div>
@@ -502,13 +503,13 @@
         </article>
 
         <!-- Gestión de Parches + CSRF -->
-        <article class="lg:col-span-5 glass-card showcase-shell rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 stagger-item">
+        <article class="showcase-details lg:col-span-5 rounded-3xl p-4 sm:p-5 flex flex-col justify-between space-y-6 stagger-item">
           <div class="space-y-4">
             <div class="w-11 h-11 rounded-2xl accent-icon-box flex items-center justify-center">
               <i data-lucide="shield-alert" class="w-6 h-6"></i>
             </div>
             <h3 class="text-xl font-bold" data-i18n="patch_title">Gestión de Parches &amp; Seguridad CSRF</h3>
-            <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="patch_desc">
+            <p class="text-xs sm:text-sm leading-relaxed" data-i18n="patch_desc">
               Suite de seguridad aplicativa desarrollada en Laravel: <strong>Gestión de Parches</strong> con inventario de sistemas (SystemController), métricas en vivo (/dashboard-chart-data) y rutas autenticadas/verificadas, junto con laboratorios de mitigación <strong>CSRF / OWASP</strong>.
             </p>
 
@@ -517,7 +518,7 @@
                 <i data-lucide="bot" class="w-3.5 h-3.5"></i>
                 <span data-i18n="invesoft_ai_box_title">Motor IA en Auditoría Rápida</span>
               </div>
-              <p class="text-xs opacity-85" data-i18n="invesoft_ai_box_desc">
+              <p class="text-xs" data-i18n="invesoft_ai_box_desc">
                 Botones rápidos de <em>Plan IA completo, Diagnóstico, Críticos, Ajustar mínimos, Revisar órdenes y Anomalías</em> con límite diario de consultas y aprobación explícita antes de ejecutar cambios.
               </p>
             </div>
@@ -559,9 +560,9 @@
             </video>
           </div>
         </div>
-        <div class="lg:col-span-6 space-y-4">
+        <div class="showcase-details lg:col-span-6 space-y-4 rounded-2xl p-4 sm:p-5">
           <h3 class="text-xl font-bold" data-i18n="dl_title">ConvDAE (MNIST), ML &amp; Simulación FlexSim</h3>
-          <p class="text-sm leading-relaxed opacity-85" data-i18n="dl_desc">
+          <p class="text-sm leading-relaxed" data-i18n="dl_desc">
             Autoencoder convolucional de eliminación de ruido (ConvDAE sobre MNIST) logrando <strong>+11,08 dB en PSNR</strong> y <strong>+112 % en SSIM</strong>; modelos de clasificación, clustering K-Means/PCA, detección con YOLO y simulación de procesos operativos en FlexSim.
           </p>
           <div class="flex flex-wrap gap-2">
@@ -759,6 +760,6 @@
     <i data-lucide="arrow-up" class="w-4 h-4 accent-text"></i>
   </button>
 
-  <script type="module" src="script.js?v=19.0"></script>
+  <script type="module" src="script.js?v=19.9"></script>
 </body>
 </html>

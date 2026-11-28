@@ -1,4 +1,4 @@
-import { initScene3D } from './scene3d.js?v=19.0';
+import { initScene3D } from './scene3d.js?v=19.4';
 
 const hasTouchPointer = window.matchMedia('(pointer: coarse)').matches;
 
@@ -554,8 +554,12 @@ function setLanguage(lang) {
 
   const langToggleText = document.getElementById('langToggleText');
   if (langToggleText) {
-    langToggleText.textContent = lang === 'es' ? 'EN 🇺🇸' : 'ES 🇪🇸';
+    langToggleText.textContent = lang === 'es' ? 'EN' : 'ES';
   }
+  const languageLabel = lang === 'es' ? 'Cambiar idioma a inglés' : 'Switch language to Spanish';
+  document.querySelectorAll('#langToggle, #mobileLangToggle').forEach(button => {
+    button.setAttribute('aria-label', languageLabel);
+  });
   if (selectedSkillKey) renderSkillDetail(selectedSkillKey);
   if (cachedRepos.length) renderRepositories(cachedRepos);
   if (window.lucide) window.lucide.createIcons();
@@ -666,7 +670,7 @@ function renderRepositories(repos) {
         <h4 class="text-base font-bold break-words">${repo.name}</h4>
         <p class="text-xs leading-relaxed opacity-80">${repo.description || 'Proyecto de ingeniería de software.'}</p>
       </div>
-      <div class="pt-3 border-t accent-border flex items-center justify-between text-xs">
+      <div class="repo-card-footer pt-3 flex items-center justify-between text-xs">
         <span class="flex items-center space-x-2 font-medium">
           <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${langColor}"></span>
           <span>${repo.language || 'Software'}</span>
@@ -738,55 +742,55 @@ function initBrandTypewriterLoop() {
 
 function initTerminalTyping() {
   const el = document.getElementById('terminalCode');
-  if (!el) return;
+  const space = document.getElementById('terminalCodeSpace');
+  const profile = document.getElementById('heroProfileCard');
+  const profileName = document.getElementById('heroProfileName');
+  if (!el || !space || !profile || !profileName) return;
 
+  const developer = {
+    name: 'Jorge Eliecer Delgado Cortés',
+    degree: 'Ing. Sistemas y Computación',
+    cloud: 'AWS Technical Essentials 2026',
+    stack: ['Flutter', 'Laravel 12', 'Godot 4', 'Python'],
+    ai: ['Groq LLM', 'ConvDAE', 'Agents & MCP']
+  };
   const lines = [
     'const developer = {',
-    '  name: "Jorge Delgado (JDkinior)",',
-    '  degree: "Ing. Sistemas y Computación",',
-    '  cloud: "AWS Technical Essentials 2026",',
-    '  stack: ["Flutter", "Laravel 12", "Godot 4", "Python"],',
-    '  ai: ["Groq LLM", "ConvDAE", "Agents & MCP"]',
-    '};'
+    Object.entries(developer).map(([key, value]) => {
+      const literal = Array.isArray(value)
+        ? `[${value.map(item => JSON.stringify(item)).join(', ')}]`
+        : JSON.stringify(value);
+      return `  ${key}: ${literal}`;
+    }).join(',\n'),
+    '};',
+    'renderProfile(developer);'
   ];
+  const source = lines.join('\n');
+  space.textContent = source;
 
-  if (hasTouchPointer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    el.textContent = lines.join('\n');
+  function renderProfile({ name }) {
+    profileName.textContent = name;
+    profile.classList.replace('profile-pending', 'profile-ready');
+  }
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = source;
+    renderProfile(developer);
     return;
   }
 
-  let lineIdx = 0;
-  let charIdx = 0;
-  let completedLines = [];
-
+  profile.classList.add('profile-pending');
+  let typedLength = 0;
   function typeNext() {
-    if (lineIdx >= lines.length) {
-      setTimeout(() => {
-        lineIdx = 0;
-        charIdx = 0;
-        completedLines = [];
-        el.textContent = '';
-        typeNext();
-      }, 4200);
-      return;
-    }
-
-    const currentLine = lines[lineIdx];
-    charIdx += 2;
-    const partial = currentLine.slice(0, charIdx);
-    el.textContent = [...completedLines, partial].join('\n');
-
-    if (charIdx >= currentLine.length) {
-      completedLines.push(currentLine);
-      lineIdx++;
-      charIdx = 0;
-      setTimeout(typeNext, 220);
+    typedLength += 2;
+    el.textContent = source.slice(0, typedLength);
+    if (typedLength >= source.length) {
+      renderProfile(developer);
     } else {
-      setTimeout(typeNext, 28);
+      setTimeout(typeNext, 22);
     }
   }
 
-  el.textContent = '';
   typeNext();
 }
 
@@ -800,6 +804,11 @@ function initCustomCursor() {
   let mouseX = -100, mouseY = -100;
   let ringX = -100, ringY = -100;
   let visible = false;
+  let ringFrame = null;
+
+  function queueRingUpdate() {
+    if (visible && ringFrame === null) ringFrame = requestAnimationFrame(updateRing);
+  }
 
   window.addEventListener('pointermove', (e) => {
     mouseX = e.clientX;
@@ -813,10 +822,17 @@ function initCustomCursor() {
 
     const interactive = e.target.closest('a, button, .glass-card, .lightbox-trigger, video');
     ring.classList.toggle('is-hover', Boolean(interactive));
+    queueRingUpdate();
   }, { passive: true });
 
-  window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
-  window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+  window.addEventListener('pointerdown', () => {
+    ring.classList.add('is-down');
+    queueRingUpdate();
+  });
+  window.addEventListener('pointerup', () => {
+    ring.classList.remove('is-down');
+    queueRingUpdate();
+  });
   document.addEventListener('mouseleave', () => {
     visible = false;
     dot.style.opacity = '0';
@@ -824,13 +840,18 @@ function initCustomCursor() {
   });
 
   function updateRing() {
+    ringFrame = null;
     ringX += (mouseX - ringX) * 0.16;
     ringY += (mouseY - ringY) * 0.16;
+    const settled = Math.abs(mouseX - ringX) < 0.05 && Math.abs(mouseY - ringY) < 0.05;
+    if (settled) {
+      ringX = mouseX;
+      ringY = mouseY;
+    }
     const size = ring.classList.contains('is-hover') ? 25 : (ring.classList.contains('is-down') ? 12 : 17);
     ring.style.transform = `translate3d(${ringX - size}px, ${ringY - size}px, 0)`;
-    requestAnimationFrame(updateRing);
+    if (!settled) queueRingUpdate();
   }
-  requestAnimationFrame(updateRing);
 }
 
 function initCardTiltAndSpotlight() {
@@ -888,13 +909,29 @@ function initScrollAutoplayVideos() {
 }
 
 function initMedDueCarousel() {
-  const imgs = document.querySelectorAll('#showcase-mediduo .carousel-img');
+  const stage = document.querySelector('#showcase-mediduo .phone-stage');
+  if (!stage) return;
+  const imgs = stage.querySelectorAll('.carousel-img');
   const dots = document.querySelectorAll('#medDots button');
   const prev = document.getElementById('medPrevBtn');
   const next = document.getElementById('medNextBtn');
   if (!imgs.length) return;
 
   let idx = 0;
+  let timer;
+  let inView = false;
+  let hovering = false;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function scheduleAdvance() {
+    clearTimeout(timer);
+    if (imgs.length < 2 || !inView || hovering || document.hidden || reducedMotion.matches) return;
+    timer = setTimeout(() => {
+      if (!document.getElementById('lightbox')?.classList.contains('open')) show(idx + 1);
+      else scheduleAdvance();
+    }, 5000);
+  }
+
   function show(i) {
     idx = (i + imgs.length) % imgs.length;
     imgs.forEach((img, k) => img.classList.toggle('active', k === idx));
@@ -902,11 +939,29 @@ function initMedDueCarousel() {
       d.classList.toggle('accent-dot-bg', k === idx);
       d.classList.toggle('accent-dot-muted', k !== idx);
     });
+    scheduleAdvance();
   }
 
   if (prev) prev.addEventListener('click', () => show(idx - 1));
   if (next) next.addEventListener('click', () => show(idx + 1));
   dots.forEach(d => d.addEventListener('click', () => show(Number(d.dataset.slide))));
+
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.intersectionRatio >= 0.25;
+    scheduleAdvance();
+  }, { threshold: 0.25 });
+  observer.observe(stage);
+  stage.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'touch') return;
+    hovering = true;
+    scheduleAdvance();
+  });
+  stage.addEventListener('pointerleave', () => {
+    hovering = false;
+    scheduleAdvance();
+  });
+  document.addEventListener('visibilitychange', scheduleAdvance);
+  reducedMotion.addEventListener('change', scheduleAdvance);
 }
 
 function initInvesoftGallery() {
@@ -1098,11 +1153,12 @@ function initScrollytelling(scene3d) {
     });
 
     if (!hasTouchPointer) {
+      gsap.set('.stagger-item', { y: 26, scale: 0.96, opacity: 0 });
       ScrollTrigger.batch('.stagger-item', {
-        start: 'top 88%',
+        start: 'top bottom',
         once: true,
         onEnter: (batch) => {
-          gsap.fromTo(batch, { y: 26, scale: 0.96, opacity: 0 }, {
+          gsap.to(batch, {
             y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity'
           });
         }
@@ -1185,7 +1241,10 @@ function initScrollytelling(scene3d) {
     progressCircle.style.strokeDashoffset = `${circumference}`;
   }
 
+  let progressFrame = null;
+
   function onScrollUpdate() {
+    progressFrame = null;
     const scrollTop = window.scrollY || document.documentElement.scrollTop;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
@@ -1199,7 +1258,12 @@ function initScrollytelling(scene3d) {
     }
   }
 
-  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  function queueScrollUpdate() {
+    if (progressFrame === null) progressFrame = requestAnimationFrame(onScrollUpdate);
+  }
+
+  window.addEventListener('scroll', queueScrollUpdate, { passive: true });
+  window.addEventListener('resize', queueScrollUpdate, { passive: true });
   onScrollUpdate();
 
   if (backToTopBtn) {

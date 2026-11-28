@@ -33,6 +33,8 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   let height = canvas.clientHeight;
   const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
   camera.position.set(0, 0, 7.6);
+  camera.lookAt(0, 0, 0);
+  camera.updateMatrixWorld();
 
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.5 : 2));
   renderer.setSize(width, height, false);
@@ -97,12 +99,13 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     }
 
     // C) 3D Double-Helix DNA Strand (for MediDuo Medical Section)
+    const dnaHeight = 6.5;
     const strandCount = Math.floor(n * 0.74);
     const rungCount = n - strandCount;
     for (let i = 0; i < strandCount; i++) {
       const i3 = i * 3;
       const t = (i / strandCount) * Math.PI * 5.2 - Math.PI * 2.6;
-      const y = (i / strandCount - 0.5) * 4.4;
+      const y = (i / strandCount - 0.5) * dnaHeight;
       const strandOffset = i % 2 === 0 ? 0 : Math.PI;
       const radius = 1.15 + (rand() - 0.5) * 0.12;
       shapes.dna[i3] = Math.cos(t + strandOffset) * radius;
@@ -115,7 +118,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
       const rIdx = j % numRungs;
       const frac = rIdx / (numRungs - 1);
       const t = frac * Math.PI * 5.2 - Math.PI * 2.6;
-      const y = (frac - 0.5) * 4.2;
+      const y = (frac - 0.5) * dnaHeight * (4.2 / 4.4);
       const lerpAmt = (Math.floor(j / numRungs) / Math.max(1, Math.floor(rungCount / numRungs))) * 2 - 1;
       shapes.dna[idx] = Math.cos(t) * 1.12 * lerpAmt;
       shapes.dna[idx + 1] = y;
@@ -235,7 +238,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   const currentPositions = new Float32Array(shapes.sphere);
 
   const geo = new THREE.BufferGeometry();
-  const posAttr = new THREE.BufferAttribute(currentPositions, 3);
+  const posAttr = new THREE.BufferAttribute(currentPositions, 3).setUsage(THREE.DynamicDrawUsage);
   geo.setAttribute('position', posAttr);
 
   const mat = new THREE.PointsMaterial({
@@ -261,7 +264,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   }
   const bgBasePos = new Float32Array(bgPos);
   const bgGeo = new THREE.BufferGeometry();
-  const bgPosAttr = new THREE.BufferAttribute(bgPos, 3);
+  const bgPosAttr = new THREE.BufferAttribute(bgPos, 3).setUsage(THREE.DynamicDrawUsage);
   bgGeo.setAttribute('position', bgPosAttr);
   const bgMat = new THREE.PointsMaterial({
     color: 0x6ee7b7,
@@ -282,8 +285,8 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     const tailPositions = new Float32Array(TAIL_POINTS * 3);
     const tailColors = new Float32Array(TAIL_POINTS * 3);
     const tailGeo = new THREE.BufferGeometry();
-    const tailPosAttr = new THREE.BufferAttribute(tailPositions, 3);
-    const tailColAttr = new THREE.BufferAttribute(tailColors, 3);
+    const tailPosAttr = new THREE.BufferAttribute(tailPositions, 3).setUsage(THREE.DynamicDrawUsage);
+    const tailColAttr = new THREE.BufferAttribute(tailColors, 3).setUsage(THREE.DynamicDrawUsage);
     tailGeo.setAttribute('position', tailPosAttr);
     tailGeo.setAttribute('color', tailColAttr);
 
@@ -299,7 +302,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
 
     const headPositions = new Float32Array(3);
     const headGeo = new THREE.BufferGeometry();
-    const headPosAttr = new THREE.BufferAttribute(headPositions, 3);
+    const headPosAttr = new THREE.BufferAttribute(headPositions, 3).setUsage(THREE.DynamicDrawUsage);
     headGeo.setAttribute('position', headPosAttr);
 
     const headMat = new THREE.PointsMaterial({
@@ -389,9 +392,9 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   const CHAPTER_CONFIG = {
     hero: { shape: 'sphere', x: 2.35, y: 0.15, z: -0.2, color: 0x34d399, rotSpeed: 0.24 },
     about: { shape: 'cloud', x: -2.45, y: 0.25, z: -0.45, color: 0x2dd4bf, rotSpeed: 0.18 },
-    'showcase-mediduo': { shape: 'dna', x: -2.55, y: 0.25, z: 0.15, color: 0x38bdf8, rotSpeed: 0.42 },
-    'showcase-limbo': { shape: 'gamepad', x: 2.55, y: 0.3, z: 0.2, color: 0xfbbf24, rotSpeed: 0.28 },
-    'showcase-security': { shape: 'shield', x: -2.45, y: 0.35, z: 0.1, color: 0x818cf8, rotSpeed: 0.22 },
+    'showcase-mediduo': { shape: 'dna', x: 2.55, mobileX: 0.5, y: 0, z: 0.15, color: 0x38bdf8, rotSpeed: 0.42 },
+    'showcase-limbo': { shape: 'gamepad', x: -2.55, mobileX: -0.5, y: 0.3, z: 0.2, color: 0xfbbf24, rotSpeed: 0.28 },
+    'showcase-security': { shape: 'shield', x: 2.45, mobileX: 0.5, y: 0.35, z: 0.1, color: 0x818cf8, rotSpeed: 0.22 },
     'ai-workflow': { shape: 'neural', x: 0, y: 0.45, z: -0.6, color: 0xc084fc, rotSpeed: 0.26 },
     skills: { shape: 'torus', x: 0, y: 0.15, z: -1.4, color: 0x2dd4bf, rotSpeed: 0.2 },
     projects: { shape: 'cloud', x: 0, y: 0.1, z: -1.8, color: 0x22d3ee, rotSpeed: 0.15 },
@@ -428,7 +431,6 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   });
 
   function renderOnce() {
-    camera.lookAt(0, 0, 0);
     renderer.render(scene, camera);
   }
 
@@ -469,6 +471,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
 
   let prevTime = 0;
   let spinAngle = 0;
+  let starsDisplaced = false;
 
   function tick(timeSec) {
     if (isHidden) return;
@@ -479,9 +482,9 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     const cfg = CHAPTER_CONFIG[activeChapter] || CHAPTER_CONFIG.hero;
     const targetArr = shapes[cfg.shape] || shapes.sphere;
 
-    // Responsive X offset so mobile keeps 3D centered subtly behind cards
+    // Use smaller horizontal offsets on narrow screens.
     const mobile = width < 768;
-    targetGroupPos.set(mobile ? 0 : cfg.x, cfg.y, mobile ? cfg.z - 1.2 : cfg.z);
+    targetGroupPos.set(mobile ? (cfg.mobileX ?? 0) : cfg.x, cfg.y, mobile ? cfg.z - 1.2 : cfg.z);
     masterGroup.position.lerp(targetGroupPos, 0.055);
 
     // Smooth color transition
@@ -552,26 +555,35 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     bgStars.position.x = -smoothPointer.x * 0.4;
     bgStars.position.y = -smoothPointer.y * 0.28;
 
-    const bgArr = bgPosAttr.array;
-    for (let i = 0; i < bgCount; i++) {
-      const i3 = i * 3;
-      let tx = bgBasePos[i3];
-      let ty = bgBasePos[i3 + 1];
-      if (pointerActive) {
-        const dx = bgArr[i3] - bgPointerWorld.x;
-        const dy = bgArr[i3 + 1] - bgPointerWorld.y;
-        const dSq = dx * dx + dy * dy;
-        if (dSq < 4.5 && dSq > 0.0001) {
-          const dist = Math.sqrt(dSq);
-          const push = (2.12 - dist) * 0.45;
-          tx += (dx / dist) * push;
-          ty += (dy / dist) * push;
+    if (pointerActive || starsDisplaced) {
+      let stillDisplaced = false;
+      const bgArr = bgPosAttr.array;
+      for (let i = 0; i < bgCount; i++) {
+        const i3 = i * 3;
+        let tx = bgBasePos[i3];
+        let ty = bgBasePos[i3 + 1];
+        if (pointerActive) {
+          const dx = bgArr[i3] - bgPointerWorld.x;
+          const dy = bgArr[i3 + 1] - bgPointerWorld.y;
+          const dSq = dx * dx + dy * dy;
+          if (dSq < 4.5 && dSq > 0.0001) {
+            const dist = Math.sqrt(dSq);
+            const push = (2.12 - dist) * 0.45;
+            tx += (dx / dist) * push;
+            ty += (dy / dist) * push;
+          }
+        }
+        bgArr[i3] += (tx - bgArr[i3]) * 0.06;
+        bgArr[i3 + 1] += (ty - bgArr[i3 + 1]) * 0.06;
+        if (Math.abs(bgArr[i3] - bgBasePos[i3]) > 0.0001 ||
+            Math.abs(bgArr[i3 + 1] - bgBasePos[i3 + 1]) > 0.0001) {
+          stillDisplaced = true;
         }
       }
-      bgArr[i3] += (tx - bgArr[i3]) * 0.06;
-      bgArr[i3 + 1] += (ty - bgArr[i3 + 1]) * 0.06;
+      if (!stillDisplaced && !pointerActive) bgArr.set(bgBasePos);
+      starsDisplaced = stillDisplaced;
+      bgPosAttr.needsUpdate = true;
     }
-    bgPosAttr.needsUpdate = true;
 
     // Update occasional background shooting comets
     for (let c = 0; c < comets.length; c++) {
@@ -627,8 +639,7 @@ export function initScene3D(canvasId = 'webgl-canvas') {
       comet.tailColAttr.needsUpdate = true;
     }
 
-    camera.lookAt(0, 0, 0);
-    renderer.render(scene, camera);
+    renderOnce();
   }
 
   setTheme(isDarkTheme);

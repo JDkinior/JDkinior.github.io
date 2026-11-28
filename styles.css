@@ -478,6 +478,11 @@ a.btn-press:active {
   transition: border-color 450ms var(--ease-out);
 }
 
+.repo-card-footer {
+  border-top: 1px solid rgba(var(--accent-rgb), 0.26);
+  transition: border-color 450ms var(--ease-out);
+}
+
 .accent-dot-bg {
   background-color: var(--accent);
   transition: background-color 450ms var(--ease-out);
@@ -597,6 +602,12 @@ a.btn-press:active {
   display: none;
 }
 
+.showcase-details {
+  color: var(--text-title);
+  background-color: var(--bg-primary);
+  background-color: color-mix(in srgb, var(--bg-primary) 88%, transparent);
+}
+
 @media (pointer: coarse) {
   .glass-nav,
   .glass-card {
@@ -676,6 +687,29 @@ a.btn-press:active {
   line-height: 1.7;
   color: var(--accent-bright);
   transition: color 450ms var(--ease-out);
+}
+
+.terminal-code-stack {
+  display: grid;
+}
+
+.terminal-code-stack > pre {
+  grid-area: 1 / 1;
+}
+
+#heroProfileCard.profile-pending {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #heroProfileCard.profile-ready {
+    animation: reveal-profile 450ms var(--ease-out) both;
+  }
+
+  @keyframes reveal-profile {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
 }
 
 .cursor-blink {
