@@ -1231,7 +1231,9 @@ function initScrollytelling(scene3d) {
   });
 
   const progressBar = document.getElementById('scrollProgressBar');
+  const siteHeader = document.querySelector('header.glass-nav');
   const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
+  const supportsScrollDrivenNav = CSS.supports('(animation-timeline: scroll()) and (animation-range: 0% 100%)');
   const backToTopBtn = document.getElementById('backToTopBtn');
   const progressCircle = backToTopBtn ? backToTopBtn.querySelector('.progress-circle') : null;
   const circumference = 2 * Math.PI * 21;
@@ -1249,6 +1251,9 @@ function initScrollytelling(scene3d) {
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
     const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
 
+    if (siteHeader && (!supportsScrollDrivenNav || prefersReducedMotion)) {
+      siteHeader.classList.toggle('is-scrolled', scrollTop > 8);
+    }
     if (progressBar && !supportsScrollTimeline && !prefersReducedMotion) {
       progressBar.style.transform = `scaleX(${pct})`;
     }
@@ -1307,17 +1312,20 @@ document.addEventListener('DOMContentLoaded', () => {
   if (langBtn) langBtn.addEventListener('click', toggleLang);
   if (mobileLangBtn) mobileLangBtn.addEventListener('click', toggleLang);
 
+  const siteHeader = document.querySelector('header.glass-nav');
   const mobileMenuBtn = document.getElementById('mobileMenuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       const isHidden = mobileMenu.classList.toggle('hidden');
       mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      if (siteHeader) siteHeader.classList.toggle('is-menu-open', !isHidden);
     });
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
         mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (siteHeader) siteHeader.classList.remove('is-menu-open');
       });
     });
   }
