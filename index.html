@@ -1,16 +1,20 @@
 <!DOCTYPE html>
-<html lang="es" class="scroll-smooth dark">
+<html lang="es" class="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JDkinior | Full-Stack & Mobile Software Developer</title>
-  <meta name="description" content="Portafolio profesional de JDkinior - Desarrollador Full-Stack & Móvil (Flutter, Dart, Node.js, Java, C#) y Estudiante de Ingeniería de Software." />
-  
-  <!-- Prevent FOUC (Flash of Unstyled Content) for Dark/Light Theme -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f8f6" />
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050a08" />
+  <meta name="color-scheme" content="dark light" />
+  <title>Jorge Delgado (JDkinior) | Ingeniería de Sistemas, Móvil, Cloud &amp; IA</title>
+  <meta name="description" content="Portafolio 3D Scrollytelling de Jorge Eliecer Delgado Cortés (JDkinior). Ingeniería en Sistemas y Computación, AWS Technical Essentials, Flutter/Dart, Laravel, Godot 4, Seguridad e Inteligencia Artificial." />
+
+  <!-- Prevent FOUC -->
   <script>
     (function() {
       const savedTheme = localStorage.getItem('jdkinior_theme');
-      if (savedTheme === 'light' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches)) {
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      if (savedTheme === 'light' || (!savedTheme && prefersLight)) {
         document.documentElement.classList.remove('dark');
       } else {
         document.documentElement.classList.add('dark');
@@ -18,7 +22,16 @@
     })();
   </script>
 
-  <!-- Tailwind CSS CDN -->
+  <!-- Three.js Importmap -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -33,521 +46,724 @@
               700: '#047857',
               800: '#065f46',
               900: '#064e3b',
-              950: '#022c22',
+              950: '#022c22'
             }
           }
         }
       }
-    }
+    };
   </script>
 
-  <!-- Lucide Icons & Devicon Fonts -->
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Icons & Devicon -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
-  
-  <!-- Custom Stylesheet with Cache-Buster v4.1 -->
-  <link rel="stylesheet" href="styles.css?v=4.1" />
+
+  <!-- Scrollytelling Stack: GSAP + ScrollTrigger + Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css?v=13.0" />
 </head>
-<body class="antialiased relative selection:bg-emerald-500/30 selection:text-emerald-400">
+<body data-chapter="hero" class="antialiased relative">
 
-  <!-- SCROLL READING PROGRESS BAR -->
-  <div id="scrollProgressBar"></div>
+  <!-- CUSTOM INTERACTIVE MOUSE FOLLOWER -->
+  <div id="cursorRing" aria-hidden="true"></div>
+  <div id="cursorDot" aria-hidden="true"></div>
 
-  <!-- INTERACTIVE TRIANGLE MESH CANVAS -->
-  <canvas id="triangleCanvas"></canvas>
+  <!-- SCROLL PROGRESS BAR -->
+  <div id="scrollProgressBar" aria-hidden="true"></div>
 
-  <!-- GLOWING RADIAL ORBS -->
-  <div class="glow-orb-1"></div>
-  <div class="glow-orb-2"></div>
-  <div class="glow-orb-3"></div>
+  <!-- 3D WEBGL MORPHING CANVAS -->
+  <div class="ambient-backdrop" aria-hidden="true"></div>
+  <canvas id="webgl-canvas" aria-hidden="true"></canvas>
 
-  <!-- TOAST NOTIFICATION ALERT -->
-  <div id="toast"></div>
+  <!-- TOAST -->
+  <div id="toast" role="status" aria-live="polite"></div>
 
-  <!-- NAVIGATION BAR -->
-  <header class="fixed top-0 left-0 w-full z-50 glass-nav transition-all duration-300">
-    <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
-      
-      <!-- Logo Brand -->
-      <a href="#" class="flex items-center space-x-2 group">
-        <span class="text-2xl font-bold font-mono text-gradient">&lt;JDkinior /&gt;</span>
+  <!-- DESKTOP CHAPTER RAIL -->
+  <nav id="chapterRail" class="chapter-rail" aria-label="Navegación por capítulos">
+    <a href="#hero" data-chapter="hero" class="chapter-dot is-active"><span class="dot-label" data-i18n="rail_hero">01 Intro</span><span class="dot-indicator"></span></a>
+    <a href="#about" data-chapter="about" class="chapter-dot"><span class="dot-label" data-i18n="rail_about">02 Trayectoria</span><span class="dot-indicator"></span></a>
+    <a href="#showcase-mediduo" data-chapter="showcase-mediduo" class="chapter-dot"><span class="dot-label">03 MedDue</span><span class="dot-indicator"></span></a>
+    <a href="#showcase-limbo" data-chapter="showcase-limbo" class="chapter-dot"><span class="dot-label">04 Limbo 3D</span><span class="dot-indicator"></span></a>
+    <a href="#showcase-security" data-chapter="showcase-security" class="chapter-dot"><span class="dot-label" data-i18n="rail_sec">05 Seguridad</span><span class="dot-indicator"></span></a>
+    <a href="#ai-workflow" data-chapter="ai-workflow" class="chapter-dot"><span class="dot-label" data-i18n="rail_ai">06 IA &amp; ML</span><span class="dot-indicator"></span></a>
+    <a href="#skills" data-chapter="skills" class="chapter-dot"><span class="dot-label" data-i18n="rail_skills">07 Stack</span><span class="dot-indicator"></span></a>
+    <a href="#projects" data-chapter="projects" class="chapter-dot"><span class="dot-label" data-i18n="rail_projects">08 Repos</span><span class="dot-indicator"></span></a>
+    <a href="#contact" data-chapter="contact" class="chapter-dot"><span class="dot-label" data-i18n="rail_contact">09 Contacto</span><span class="dot-indicator"></span></a>
+  </nav>
+
+  <!-- NAVBAR -->
+  <header class="fixed top-0 left-0 w-full z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-5 sm:px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#hero" class="flex items-center space-x-1 shrink-0 font-mono text-xl sm:text-2xl font-bold text-gradient">
+        <span>&lt;</span><span id="brandTypewriter" class="inline-block min-w-[8ch]">JDkinior</span><span class="cursor-blink" aria-hidden="true"></span><span>/&gt;</span>
       </a>
 
-      <!-- Desktop Nav Menu -->
-      <nav class="hidden md:flex items-center space-x-7 text-sm font-medium">
-        <a href="#about" class="hover:text-emerald-500 transition-colors" data-i18n="nav_about">Sobre Mí</a>
-        <a href="#skills" class="hover:text-emerald-500 transition-colors" data-i18n="nav_skills">Habilidades</a>
-        <a href="#projects" class="hover:text-emerald-500 transition-colors" data-i18n="nav_projects">Proyectos en Vivo</a>
-        <a href="#github" class="hover:text-emerald-500 transition-colors" data-i18n="nav_github">Métricas GitHub</a>
-        <a href="#contact" class="hover:text-emerald-500 transition-colors" data-i18n="nav_contact">Contacto</a>
+      <nav class="hidden lg:flex items-center space-x-5 text-sm font-medium">
+        <a href="#about" class="nav-link accent-hover" data-i18n="nav_about">Trayectoria</a>
+        <a href="#showcase-mediduo" class="nav-link accent-hover">MedDue</a>
+        <a href="#showcase-limbo" class="nav-link accent-hover">Limbo 3D</a>
+        <a href="#showcase-security" class="nav-link accent-hover" data-i18n="nav_sec">Invesoft &amp; Parches</a>
+        <a href="#ai-workflow" class="nav-link accent-hover" data-i18n="nav_ai">IA &amp; ML</a>
+        <a href="#projects" class="nav-link accent-hover" data-i18n="nav_projects">Repositorios</a>
+        <a href="#contact" class="nav-link accent-hover" data-i18n="nav_contact">Contacto</a>
       </nav>
 
-      <!-- Action Buttons (Theme Toggle, Language Switcher, GitHub) -->
-      <div class="hidden md:flex items-center space-x-3">
-        
-        <!-- Light/Dark Mode Switcher with Dual Icons for 100% CSS Reliability -->
-        <button class="theme-toggle-btn p-2 rounded-xl border border-emerald-500/20 bg-emerald-500/5 hover:border-emerald-500/50 hover:bg-emerald-500/15 transition-all flex items-center justify-center cursor-pointer" aria-label="Cambiar tema claro/oscuro">
+      <div class="hidden md:flex items-center space-x-2.5">
+        <button type="button" class="theme-toggle-btn p-2 rounded-xl accent-box cursor-pointer" aria-label="Cambiar tema claro/oscuro">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-emerald-600"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden accent-text"></i>
         </button>
 
-        <!-- Bilingual Switcher -->
-        <button id="langToggle" class="px-3.5 py-1.5 rounded-xl border border-emerald-500/20 bg-emerald-500/5 hover:border-emerald-500/50 hover:bg-emerald-500/15 text-xs font-semibold text-emerald-500 transition-all flex items-center space-x-1.5 shadow-sm cursor-pointer">
+        <button id="langToggle" type="button" class="px-3 py-1.5 rounded-xl accent-box text-xs font-semibold accent-text flex items-center space-x-1.5 cursor-pointer">
           <i data-lucide="globe" class="w-3.5 h-3.5"></i>
           <span id="langToggleText">EN 🇺🇸</span>
         </button>
 
-        <!-- GitHub Profile CTA -->
-        <a href="https://github.com/JDkinior" target="_blank" class="px-4 py-2 rounded-xl btn-emerald-glow text-white text-xs font-semibold transition-all flex items-center space-x-2">
-          <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-          </svg>
-          <span>GitHub</span>
+        <a href="assets/cv/CV_Jorge_Delgado_Tech_ATS.pdf" target="_blank" rel="noopener noreferrer" class="btn-press px-4 py-2 rounded-xl btn-emerald-glow text-xs font-semibold flex items-center space-x-1.5">
+          <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+          <span data-i18n="nav_cv">CV PDF</span>
         </a>
       </div>
 
-      <!-- Mobile Controls (Theme, Lang, Hamburger) -->
       <div class="flex items-center space-x-2 md:hidden">
-        <button class="theme-toggle-btn p-2 rounded-lg border border-emerald-500/20">
+        <button type="button" class="theme-toggle-btn p-2 rounded-lg accent-border" aria-label="Cambiar tema">
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
-          <i data-lucide="moon" class="w-4 h-4 block dark:hidden text-emerald-600"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden accent-text"></i>
         </button>
-        <button id="mobileLangToggle" onclick="document.getElementById('langToggle').click()" class="p-2 rounded-lg border border-emerald-500/20 text-xs text-emerald-500">
+        <button id="mobileLangToggle" type="button" class="p-2 rounded-lg accent-border text-xs accent-text" aria-label="Cambiar idioma">
           <i data-lucide="globe" class="w-4 h-4"></i>
         </button>
-        <button id="mobileMenuBtn" class="p-2 rounded-lg border border-emerald-500/20 hover:text-emerald-500 focus:outline-none">
-          <i data-lucide="menu" class="w-6 h-6"></i>
+        <button id="mobileMenuBtn" type="button" class="p-2 rounded-lg accent-border" aria-label="Abrir menú" aria-expanded="false">
+          <i data-lucide="menu" class="w-5 h-5"></i>
         </button>
       </div>
     </div>
 
-    <!-- Mobile Dropdown -->
-    <div id="mobileMenu" class="hidden md:hidden glass-nav border-t border-emerald-500/20 px-6 py-4 space-y-3">
-      <a href="#about" class="block hover:text-emerald-500 py-1" data-i18n="nav_about">Sobre Mí</a>
-      <a href="#skills" class="block hover:text-emerald-500 py-1" data-i18n="nav_skills">Habilidades</a>
-      <a href="#projects" class="block hover:text-emerald-500 py-1" data-i18n="nav_projects">Proyectos en Vivo</a>
-      <a href="#github" class="block hover:text-emerald-500 py-1" data-i18n="nav_github">Métricas GitHub</a>
-      <a href="#contact" class="block hover:text-emerald-500 py-1" data-i18n="nav_contact">Contacto</a>
+    <div id="mobileMenu" class="hidden md:hidden glass-nav border-t accent-border px-6 py-4 space-y-2.5">
+      <a href="#about" class="block accent-hover py-1 text-sm font-medium" data-i18n="nav_about">Trayectoria</a>
+      <a href="#showcase-mediduo" class="block accent-hover py-1 text-sm font-medium">MedDue (Flutter)</a>
+      <a href="#showcase-limbo" class="block accent-hover py-1 text-sm font-medium">Proyecto Limbo (Godot 4)</a>
+      <a href="#showcase-security" class="block accent-hover py-1 text-sm font-medium" data-i18n="nav_sec">Invesoft &amp; Parches</a>
+      <a href="#ai-workflow" class="block accent-hover py-1 text-sm font-medium" data-i18n="nav_ai">IA &amp; ML</a>
+      <a href="#projects" class="block accent-hover py-1 text-sm font-medium" data-i18n="nav_projects">Repositorios</a>
+      <a href="#contact" class="block accent-hover py-1 text-sm font-medium" data-i18n="nav_contact">Contacto</a>
     </div>
   </header>
 
-  <!-- MAIN CONTAINER WITH GENEROUS SECTION PACING -->
-  <main class="relative z-10 max-w-6xl mx-auto px-6 space-y-36 md:space-y-48 lg:space-y-64">
+  <main class="relative z-10 max-w-6xl mx-auto px-5 sm:px-6 space-y-36 md:space-y-48">
 
-    <!-- HERO SECTION (Dedicated Full Viewport) -->
-    <section id="hero" class="min-h-[calc(100vh-5rem)] flex items-center justify-center pt-28 pb-16">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        <!-- Left Column: Pitch & CTA -->
+    <!-- 01. HERO -->
+    <section id="hero" class="hero-section flex flex-col justify-center pt-28 pb-12">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-5">
-          
-          <!-- Status Badge -->
-          <div class="inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card text-xs font-medium badge-emerald shadow-sm">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span data-i18n="hero_badge">Disponible para Pasantías & Oportunidades</span>
+          <div class="hero-anim inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card text-xs font-medium badge-emerald">
+            <span class="w-2 h-2 rounded-full accent-dot-bg"></span>
+            <span data-i18n="hero_badge">Disponible · Ing. de Sistemas y Computación · AWS Certified</span>
           </div>
 
-          <!-- Hero Greeting -->
-          <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight leading-tight">
-            <span data-i18n="hero_greeting">Hola, soy</span> <span class="text-gradient">JDkinior</span>
+          <h1 class="hero-anim text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">
+            Jorge Eliecer <span class="text-gradient">Delgado Cortés</span>
           </h1>
 
-          <!-- Role Subtitle -->
-          <p class="text-xl sm:text-2xl font-semibold opacity-90" data-i18n="hero_role">
-            Desarrollador Full-Stack & Móvil | Estudiante de Ing. de Software
+          <p class="hero-anim text-base sm:text-xl font-semibold opacity-95" data-i18n="hero_role">
+            Desarrollador Móvil (Flutter), Web (Laravel/Node), Cloud (AWS) &amp; Deep Learning
           </p>
 
-          <!-- Description -->
-          <p class="text-base max-w-xl leading-relaxed opacity-80" data-i18n="hero_desc">
-            Especializado en construir aplicaciones móviles fluidas con Flutter y backends escalables con Node.js, Java y C#. Enfocado en código limpio, arquitecturas modernas y soluciones innovadoras.
+          <p class="hero-anim text-sm sm:text-base max-w-xl leading-relaxed opacity-85" data-i18n="hero_desc">
+            Culminé el plan de estudios de <strong>Ingeniería de Sistemas y Computación</strong> (Universidad de Cundinamarca, Ubaté) e iniciaré mi <strong>Especialización en Inteligencia Artificial</strong> en 2027. Certificado en <strong>AWS Technical Essentials</strong>, construyo apps móviles en Flutter/Firebase, sistemas seguros en Laravel 12, videojuegos 3D en Godot 4 y modelos de Deep Learning.
           </p>
 
-          <!-- Action Buttons -->
-          <div class="pt-3 flex flex-wrap gap-4 items-center">
-            <a href="#projects" class="px-7 py-3.5 rounded-2xl btn-emerald-glow text-white font-semibold text-sm transition-all flex items-center space-x-2">
+          <div class="hero-anim pt-1 flex flex-wrap gap-3 items-center">
+            <a href="#showcase-mediduo" class="btn-press px-6 py-3 rounded-2xl btn-emerald-glow font-semibold text-sm flex items-center space-x-2">
               <span data-i18n="hero_btn_projects">Explorar Proyectos</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-
-            <a href="#contact" class="px-6 py-3.5 rounded-2xl glass-card hover:border-emerald-500/50 font-semibold text-sm transition-all flex items-center space-x-2">
-              <i data-lucide="mail" class="w-4 h-4 text-emerald-500"></i>
-              <span data-i18n="hero_btn_contact">Contáctame</span>
+            <a href="assets/cv/CV_Jorge_Delgado_Tech_ATS.pdf" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
+              <i data-lucide="file-text" class="w-4 h-4 accent-text"></i>
+              <span>CV Tech (ATS)</span>
             </a>
-
-            <a href="https://github.com/JDkinior" target="_blank" class="px-5 py-3.5 rounded-2xl glass-card hover:text-emerald-500 transition-all flex items-center space-x-2">
-              <svg class="w-4 h-4 fill-current shrink-0 text-emerald-500" viewBox="0 0 24 24" aria-hidden="true">
-                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-              </svg>
-              <span data-i18n="hero_btn_github">GitHub</span>
+            <a href="assets/cv/CV_Jorge_Delgado_Empresas_Locales.pdf" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
+              <i data-lucide="briefcase" class="w-4 h-4 accent-text"></i>
+              <span data-i18n="hero_btn_cv_local">CV Local</span>
             </a>
           </div>
 
+          <div class="hero-anim grid grid-cols-3 gap-3 pt-2 max-w-lg">
+            <div class="glass-card p-3.5 rounded-2xl text-center">
+              <div class="text-xl sm:text-2xl font-extrabold font-mono accent-text count-up" data-target="20" data-suffix="+">20+</div>
+              <div class="text-[11px] opacity-80" data-i18n="kpi_repos">Repos GitHub</div>
+            </div>
+            <div class="glass-card p-3.5 rounded-2xl text-center">
+              <div class="text-xl sm:text-2xl font-extrabold font-mono accent-text">AWS</div>
+              <div class="text-[11px] opacity-80">Essentials 2026</div>
+            </div>
+            <div class="glass-card p-3.5 rounded-2xl text-center">
+              <div class="text-xl sm:text-2xl font-extrabold font-mono accent-text count-up" data-target="6" data-suffix="">6</div>
+              <div class="text-[11px] opacity-80" data-i18n="kpi_areas">Áreas Tech</div>
+            </div>
+          </div>
         </div>
 
-        <!-- Right Column: Interactive Animated Code Terminal -->
-        <div class="lg:col-span-5">
+        <div class="lg:col-span-5 space-y-4 hero-anim">
+          <div class="glass-card p-4 rounded-3xl flex items-center space-x-4">
+            <div class="profile-cutout-frame">
+              <img src="assets/img/jorge-profile-nobg.png" alt="Jorge Eliecer Delgado Cortés" class="profile-cutout-img lightbox-trigger" data-caption="Jorge Eliecer Delgado Cortés — Ingeniero de Sistemas en Formación" />
+            </div>
+            <div class="space-y-1">
+              <div class="text-sm font-bold">Jorge Eliecer Delgado Cortés</div>
+              <div class="text-xs accent-text font-mono">Ubaté, Cundinamarca · Colombia</div>
+              <div class="text-[11px] opacity-75" data-i18n="hero_location_sub">Remoto &amp; Presencial · Inglés A2–B1</div>
+            </div>
+          </div>
+
           <div class="terminal-window">
-            
             <div class="terminal-header">
-              <div class="terminal-dots">
-                <span class="terminal-dot bg-rose-500"></span>
-                <span class="terminal-dot bg-amber-500"></span>
-                <span class="terminal-dot bg-emerald-500"></span>
+              <div class="flex gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full accent-dot-bg"></span>
               </div>
-              <span class="text-xs font-mono font-medium opacity-80 text-emerald-400">developer.config.dart</span>
-              <div class="w-10"></div>
+              <span class="text-xs font-mono opacity-85 accent-text">developer.config.dart</span>
+              <div class="w-6"></div>
             </div>
-
-            <div class="terminal-body">
-              <pre class="text-xs font-mono whitespace-pre-wrap"><code id="terminalCode"></code><span class="cursor-blink"></span></pre>
+            <div class="terminal-body min-h-[168px]">
+              <pre class="text-xs font-mono whitespace-pre-wrap"><code id="terminalCode"></code><span class="cursor-blink" aria-hidden="true"></span></pre>
             </div>
-
           </div>
         </div>
-
-      </div>
-
-    </section>
-
-    <!-- ABOUT SECTION -->
-    <section id="about" class="scroll-mt-28 py-10 md:py-16 space-y-10">
-      <div class="space-y-3 reveal">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="about_badge">Perfil & Filosofía</span>
-        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="about_title">Sobre Mí & Enfoque Técnico</h2>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-        
-        <!-- Left Card -->
-        <div class="lg:col-span-5 glass-card p-8 rounded-3xl space-y-6 reveal">
-          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-500">
-            <i data-lucide="code-2" class="w-7 h-7"></i>
-          </div>
-          <div class="space-y-4 text-sm sm:text-base leading-relaxed opacity-90">
-            <p data-i18n="about_p1">
-              Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con un fuerte enfoque en el desarrollo de productos digitales ágiles, robustos y escalables.
-            </p>
-            <p data-i18n="about_p2">
-              Me apasiona el ecosistema de <strong>Flutter & Dart</strong> para soluciones móviles, así como el diseño de arquitecturas de backend eficientes y bases de datos optimizadas.
-            </p>
-          </div>
-        </div>
-
-        <!-- Right 4 Core Pillars -->
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          
-          <div class="glass-card p-6 rounded-2xl space-y-3 reveal delay-100">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-              <i data-lucide="smartphone" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-semibold" data-i18n="about_card1_title">Desarrollo Móvil Multiplataforma</h3>
-            <p class="text-xs opacity-75 leading-relaxed" data-i18n="about_card1_desc">
-              Interfaces reactivas, fluidas y con excelente experiencia de usuario en Android e iOS con Flutter.
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-3 reveal delay-200">
-            <div class="w-10 h-10 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center">
-              <i data-lucide="server" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-semibold" data-i18n="about_card2_title">Arquitectura & Backend</h3>
-            <p class="text-xs opacity-75 leading-relaxed" data-i18n="about_card2_desc">
-              Diseño de APIs RESTful seguras, patrones de diseño limpios y microservicios con Node.js, Java y C#.
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-3 reveal delay-300">
-            <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-              <i data-lucide="database" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-semibold" data-i18n="about_card3_title">Bases de Datos & Cloud</h3>
-            <p class="text-xs opacity-75 leading-relaxed" data-i18n="about_card3_desc">
-              Modelado eficiente relacional (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).
-            </p>
-          </div>
-
-          <div class="glass-card p-6 rounded-2xl space-y-3 reveal delay-400">
-            <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-500 flex items-center justify-center">
-              <i data-lucide="git-branch" class="w-5 h-5"></i>
-            </div>
-            <h3 class="text-base font-semibold" data-i18n="about_card4_title">DevOps & Metodologías</h3>
-            <p class="text-xs opacity-75 leading-relaxed" data-i18n="about_card4_desc">
-              Control de versiones Git, contenedores Docker, CI/CD y mentalidad de mejora continua.
-            </p>
-          </div>
-
-        </div>
-
       </div>
     </section>
 
-    <!-- SKILLS SECTION -->
-    <section id="skills" class="scroll-mt-28 py-10 md:py-16 space-y-10">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 reveal">
-        <div class="space-y-3">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="skills_badge">Stack Tecnológico</span>
-          <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="skills_title">Habilidades & Tecnologías</h2>
-        </div>
-
-        <!-- Category Filters -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterSkills('all')" data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold bg-emerald-500/20 text-emerald-500 border border-emerald-500/50 transition-all cursor-pointer" data-i18n="filter_all">Todos</button>
-          <button onclick="filterSkills('mobile')" data-filter="mobile" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold opacity-70 border border-transparent hover:border-emerald-500/30 transition-all cursor-pointer" data-i18n="filter_mobile">Móvil</button>
-          <button onclick="filterSkills('backend')" data-filter="backend" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold opacity-70 border border-transparent hover:border-emerald-500/30 transition-all cursor-pointer" data-i18n="filter_backend">Backend & Web</button>
-          <button onclick="filterSkills('db')" data-filter="db" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold opacity-70 border border-transparent hover:border-emerald-500/30 transition-all cursor-pointer" data-i18n="filter_db">Bases de Datos</button>
-          <button onclick="filterSkills('tools')" data-filter="tools" class="filter-btn px-4 py-2 rounded-xl text-xs font-semibold opacity-70 border border-transparent hover:border-emerald-500/30 transition-all cursor-pointer" data-i18n="filter_tools">Herramientas</button>
-        </div>
+    <!-- 02. ÁREAS, FORMACIÓN, AWS & TRAYECTORIA -->
+    <section id="about" class="scroll-mt-24 py-10 space-y-10">
+      <div class="space-y-3 stagger-item">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="about_badge">02 / Formación, AWS &amp; Áreas</span>
+        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="about_title">Trayectoria Académica, Cloud &amp; Dominios Técnicos</h2>
       </div>
 
-      <!-- Skills Badges Grid -->
-      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 reveal">
-        
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="mobile">
-          <i class="devicon-flutter-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Flutter</span>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <article class="glass-card p-7 rounded-3xl space-y-3 stagger-item">
+          <span class="px-3 py-1 rounded-full badge-emerald text-[11px] font-semibold" data-i18n="edu_tag">Educación Superior</span>
+          <h3 class="text-xl font-bold" data-i18n="edu_title">Ingeniería de Sistemas y Computación</h3>
+          <p class="text-xs font-mono accent-text">Universidad de Cundinamarca · Seccional Ubaté</p>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="edu_desc">
+            Plan de estudios culminado (9.º semestre aprobado). Opción de grado: <strong>Especialización en Inteligencia Artificial</strong> (inicio 2027-I; grado estimado mediados de 2027).
+          </p>
+        </article>
 
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="mobile">
-          <i class="devicon-dart-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Dart</span>
-        </div>
+        <article class="glass-card p-7 rounded-3xl space-y-3 stagger-item">
+          <span class="px-3 py-1 rounded-full badge-emerald text-[11px] font-semibold" data-i18n="aws_tag">Certificación Cloud</span>
+          <h3 class="text-xl font-bold">AWS Technical Essentials</h3>
+          <p class="text-xs font-mono accent-text">Amazon Web Services (AWS) · Noviembre 2026</p>
+          <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="aws_desc">
+            Arquitectura en la nube AWS: cómputo (EC2), almacenamiento (S3), redes (VPC), seguridad y gestión de identidades (IAM).
+          </p>
+          <a href="assets/cv/Certificado_AWS_Technical_Essentials.pdf" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 text-xs font-semibold accent-text hover:underline pt-1">
+            <span data-i18n="aws_btn">Ver Certificado PDF</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </article>
+      </div>
 
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
-          <i class="devicon-nodejs-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Node.js</span>
-        </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain1_title">Móvil Multiplataforma</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain1_desc">Flutter &amp; Dart, Clean Architecture, Firebase Auth/Firestore, alarmas offline, MapLibre GL, TTS y PDF (MedDue).</p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="server" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain2_title">Web &amp; Backend Empresarial</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain2_desc">Laravel 12, PHP 8.2, Node.js, TypeScript, Java y C#/.NET con RBAC, auditoría y APIs RESTful (Invesoft, PlataformaDK).</p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="brain-circuit" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain3_title">IA, Deep Learning &amp; Datos</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain3_desc">ConvDAE (TensorFlow/Keras), YOLO, K-Means, PCA, clasificación supervisada y chatbots LLM vía Groq/SSE.</p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="shield-check" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain4_title">Ciberseguridad Aplicativa</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain4_desc">Mitigación CSRF/OWASP, verificación de correo, control de roles RBAC, logs de auditoría y gestión de parches.</p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="gamepad-2" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain5_title">Videojuegos &amp; 3D</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain5_desc">Godot Engine 4, GDScript, Jolt Physics 3D, Epic Online Services P2P, Blender y WebGL/Three.js (Proyecto Limbo).</p>
+        </article>
+        <article class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <div class="w-10 h-10 rounded-xl accent-icon-box flex items-center justify-center"><i data-lucide="cloud" class="w-5 h-5"></i></div>
+          <h3 class="text-base font-bold" data-i18n="domain6_title">Cloud, Redes &amp; Simulación</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="domain6_desc">AWS, Firebase, Supabase, MySQL, PostgreSQL, Cisco Packet Tracer, FlexSim, Linux Debian y Docker.</p>
+        </article>
+      </div>
 
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
-          <i class="devicon-javascript-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">JavaScript</span>
+      <!-- Fixed Timeline Alignment -->
+      <div class="glass-card p-7 sm:p-9 rounded-3xl space-y-6 stagger-item">
+        <h3 class="text-xl font-bold" data-i18n="exp_title">Experiencia Operativa &amp; Logística (+3 años)</h3>
+        <div class="timeline-track space-y-6">
+          <div class="timeline-item stagger-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="text-sm font-bold">Montegrill — Mesero y Domiciliario · Logística</h4>
+              <span class="text-xs font-mono accent-text">Nov 2024 – Sep 2026</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1" data-i18n="exp1_desc">Atención al cliente en alta demanda, gestión de pedidos y coordinación logística optimizando rutas y tiempos.</p>
+          </div>
+          <div class="timeline-item stagger-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="text-sm font-bold">Flores Sunshine Bouquet — Operario de Producción</h4>
+              <span class="text-xs font-mono accent-text">Dic 2025 – Feb 2026</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1" data-i18n="exp2_desc">Control de inventario de insumos y producto terminado bajo estándares de calidad y metas diarias.</p>
+          </div>
+          <div class="timeline-item stagger-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <h4 class="text-sm font-bold">Baviera Grill Food &amp; Baviera — Servicio al Cliente</h4>
+              <span class="text-xs font-mono accent-text">Feb 2023 – Dic 2024</span>
+            </div>
+            <p class="text-xs opacity-80 mt-1" data-i18n="exp3_desc">Toma y control de pedidos en alto volumen, resolución ágil de incidencias bajo presión y trabajo en equipo.</p>
+          </div>
         </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
-          <i class="devicon-typescript-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">TypeScript</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
-          <i class="devicon-java-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Java</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="backend">
-          <i class="devicon-csharp-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">C# / .NET</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
-          <i class="devicon-postgresql-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">PostgreSQL</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
-          <i class="devicon-mysql-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">MySQL</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db mobile">
-          <i class="devicon-firebase-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Firebase</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="db">
-          <i class="devicon-mongodb-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">MongoDB</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-docker-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Docker</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-git-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Git</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-github-original text-4xl text-emerald-500"></i>
-          <span class="text-xs font-semibold">GitHub</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-postman-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">Postman</span>
-        </div>
-
-        <div class="skill-card glass-card p-5 rounded-2xl flex flex-col items-center justify-center text-center space-y-3" data-category="tools">
-          <i class="devicon-vscode-plain colored text-4xl"></i>
-          <span class="text-xs font-semibold">VS Code</span>
-        </div>
-
       </div>
     </section>
 
-    <!-- LIVE GITHUB PROJECTS SECTION -->
-    <section id="projects" class="scroll-mt-28 py-10 md:py-16 space-y-10">
-      <div class="space-y-3 reveal">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="projects_badge">Repositorios en Vivo</span>
-        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="projects_title">Proyectos Destacados en GitHub</h2>
-        <p class="text-sm max-w-xl opacity-75" data-i18n="projects_desc">
-          Conectado en tiempo real a la API de GitHub para mostrar repositorios públicos actualizados.
-        </p>
+    <!-- 03. SHOWCASE: MEDDUE (TRUE MOBILE MOCKUP + LIVE WEBSITE LINK) -->
+    <section id="showcase-mediduo" class="scroll-mt-24 py-10 space-y-8">
+      <div class="space-y-3 stagger-item">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="med_badge">03 / Caso de Estudio Móvil · v2.38.0</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">MedDue (antes MediTime)</h2>
       </div>
 
-      <!-- Dynamic Projects Grid -->
-      <div id="githubProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 gap-6 reveal">
-        <!-- Skeleton Loaders -->
-        <div class="glass-card rounded-3xl p-8 h-64 skeleton-loader"></div>
-        <div class="glass-card rounded-3xl p-8 h-64 skeleton-loader"></div>
-      </div>
-    </section>
-
-    <!-- GITHUB METRICS & TOP LANGUAGES -->
-    <section id="github" class="scroll-mt-28 py-10 md:py-16 space-y-10">
-      <div class="space-y-3 reveal">
-        <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="github_badge">Métricas en Tiempo Real</span>
-        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="github_title">Estadísticas & Top Lenguajes</h2>
-        <p class="text-sm max-w-xl opacity-75" data-i18n="github_desc">
-          Datos calculados en vivo directamente de mis repositorios y commits públicos.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        
-        <!-- Left: Summary Counters -->
-        <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4 reveal">
-          
-          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
-            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-500 flex items-center justify-center">
-              <i data-lucide="folder-git-2" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div id="statTotalRepos" class="text-3xl font-extrabold font-mono">21</div>
-              <div class="text-xs opacity-70" data-i18n="stat_repos">Repositorios Públicos</div>
+      <div class="glass-card showcase-shell rounded-3xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
+        <div class="lg:col-span-5 flex flex-col items-center space-y-4 parallax-media">
+          <div class="phone-mockup">
+            <div class="phone-notch" aria-hidden="true"></div>
+            <div class="phone-stage">
+              <img src="assets/img/mediduo-receta.jpg" alt="MedDue medicamentos y adherencia" class="carousel-img active lightbox-trigger" data-caption="MedDue — Panel principal de medicamentos y adherencia diaria" />
+              <img src="assets/img/mediduo-calendario.jpg" alt="MedDue calendario de dosis" class="carousel-img lightbox-trigger" data-caption="MedDue — Calendario interactivo de seguimiento de tratamientos" />
+              <img src="assets/img/mediduo-progreso.jpg" alt="MedDue estadísticas de progreso" class="carousel-img lightbox-trigger" data-caption="MedDue — Estadísticas de adherencia y reportes médicos PDF" />
             </div>
           </div>
 
-          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
-            <div class="w-12 h-12 rounded-xl bg-yellow-500/15 text-yellow-500 flex items-center justify-center">
-              <i data-lucide="star" class="w-6 h-6"></i>
+          <div class="flex items-center justify-center space-x-4 w-full">
+            <button type="button" id="medPrevBtn" class="btn-press px-3.5 py-1.5 rounded-xl glass-card text-xs font-semibold cursor-pointer" aria-label="Captura anterior">‹</button>
+            <div id="medDots" class="flex items-center space-x-2">
+              <button type="button" data-slide="0" class="w-2.5 h-2.5 rounded-full accent-dot-bg cursor-pointer" aria-label="Slide 1"></button>
+              <button type="button" data-slide="1" class="w-2.5 h-2.5 rounded-full accent-dot-muted cursor-pointer" aria-label="Slide 2"></button>
+              <button type="button" data-slide="2" class="w-2.5 h-2.5 rounded-full accent-dot-muted cursor-pointer" aria-label="Slide 3"></button>
             </div>
-            <div>
-              <div id="statTotalStars" class="text-3xl font-extrabold font-mono">2</div>
-              <div class="text-xs opacity-70" data-i18n="stat_stars">Estrellas Totales</div>
-            </div>
+            <button type="button" id="medNextBtn" class="btn-press px-3.5 py-1.5 rounded-xl glass-card text-xs font-semibold cursor-pointer" aria-label="Siguiente captura">›</button>
           </div>
-
-          <div class="glass-card p-6 rounded-2xl flex items-center space-x-5">
-            <div class="w-12 h-12 rounded-xl bg-teal-500/15 text-teal-500 flex items-center justify-center">
-              <i data-lucide="users" class="w-6 h-6"></i>
-            </div>
-            <div>
-              <div id="statTotalFollowers" class="text-3xl font-extrabold font-mono">0</div>
-              <div class="text-xs opacity-70" data-i18n="stat_followers">Seguidores</div>
-            </div>
-          </div>
-
+          <span class="text-[11px] font-mono opacity-70" data-i18n="click_zoom">Clic en la pantalla para ampliar</span>
         </div>
 
-        <!-- Right: Language Distribution Breakdown -->
-        <div class="lg:col-span-7 glass-card p-8 rounded-3xl space-y-6 flex flex-col justify-between reveal delay-200">
-          <div class="space-y-4">
-            <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold flex items-center space-x-2">
-                <i data-lucide="pie-chart" class="w-5 h-5 text-emerald-500"></i>
-                <span data-i18n="stat_langs_title">Distribución de Lenguajes Más Usados</span>
-              </h3>
-              <span class="text-xs font-mono text-emerald-500">GitHub API Live</span>
-            </div>
-
-            <!-- Segmented Top Bar -->
-            <div id="langProgressBar" class="lang-progress-bar">
-              <div style="width: 40%; background-color: #00B4AB;"></div>
-              <div style="width: 35%; background-color: #F7DF1E;"></div>
-              <div style="width: 25%; background-color: #E34F26;"></div>
-            </div>
-          </div>
-
-          <!-- Dynamic Legend Items -->
-          <div id="githubLangsBreakdown" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-            <!-- Populated by script.js -->
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section id="contact" class="scroll-mt-28 py-10 md:py-16 space-y-12">
-      <div class="glass-card rounded-3xl p-8 sm:p-14 relative overflow-hidden border-emerald-500/40 reveal">
-        
-        <div class="max-w-2xl space-y-6">
-          <span class="text-xs font-bold uppercase tracking-wider text-emerald-500" data-i18n="contact_badge">¿Hablamos?</span>
-          <h2 class="text-3xl sm:text-5xl font-extrabold leading-tight" data-i18n="contact_title">
-            ¿Tienes una vacante o proyecto en mente?
-          </h2>
-          <p class="text-base leading-relaxed opacity-80" data-i18n="contact_desc">
-            Estoy activamente disponible para pasantías de ingeniería de software, puestos junior y proyectos de desarrollo.
+        <div class="lg:col-span-7 space-y-5">
+          <p class="text-sm sm:text-base leading-relaxed opacity-90" data-i18n="med_desc">
+            Aplicación móvil multiplataforma (proyecto de grado) desarrollada en <strong>Flutter &amp; Dart</strong> con <strong>Clean Architecture</strong>, Provider y Result Pattern. Gestiona recetas médicas y adherencia terapéutica con alarmas nativas persistentes offline, modo Cuidador &amp; Mascotas, geolocalización MapLibre GL, síntesis de voz (TTS) y exportación de reportes clínicos en PDF.
           </p>
 
-          <div class="pt-4 flex flex-wrap gap-4 items-center">
-            <!-- Copy Email Button -->
-            <button onclick="copyEmail('degkp13@gmail.com')" class="px-6 py-3.5 rounded-2xl btn-emerald-glow text-white font-semibold text-sm transition-all flex items-center space-x-2 cursor-pointer">
-              <i data-lucide="copy" class="w-4 h-4"></i>
-              <span data-i18n="contact_copy_btn">Copiar Email</span>
-            </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl accent-box space-y-1">
+              <div class="text-xs font-bold accent-text flex items-center space-x-1.5">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span data-i18n="med_ai_title">IA Integrada en Producción</span>
+              </div>
+              <p class="text-xs opacity-85" data-i18n="med_ai_desc">
+                Chatbot médico bilingüe conectado a <strong>Groq API (Llama 3.1)</strong> con streaming SSE + micro-consejos clínicos con caché en disco de 12h.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl accent-box space-y-1">
+              <div class="text-xs font-bold accent-text flex items-center space-x-1.5">
+                <i data-lucide="bell-ring" class="w-3.5 h-3.5"></i>
+                <span data-i18n="med_alarm_title">Alarmas Offline &amp; Multiperfil</span>
+              </div>
+              <p class="text-xs opacity-85" data-i18n="med_alarm_desc">
+                Notificaciones nativas persistentes incluso tras reinicio, modo Cuidador y gestión para dependientes y mascotas.
+              </p>
+            </div>
+          </div>
 
-            <!-- Direct Mail Link -->
-            <a href="mailto:degkp13@gmail.com" class="px-6 py-3.5 rounded-2xl glass-card hover:border-emerald-500/50 font-semibold text-sm transition-all flex items-center space-x-2">
-              <i data-lucide="send" class="w-4 h-4 text-emerald-500"></i>
-              <span data-i18n="contact_send_mail">Enviar Correo Directo</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-pill">Flutter</span>
+            <span class="tech-pill">Dart</span>
+            <span class="tech-pill">Firebase Auth &amp; Firestore</span>
+            <span class="tech-pill">Groq LLM (SSE)</span>
+            <span class="tech-pill">MapLibre GL</span>
+            <span class="tech-pill">TTS &amp; PDF</span>
+          </div>
+
+          <div class="flex flex-wrap gap-3">
+            <a href="https://jdkinior.github.io/MedDue/" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl btn-emerald-glow text-xs font-semibold">
+              <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+              <span data-i18n="med_visit_web">Visitar Página Web</span>
             </a>
+            <a href="https://github.com/JDkinior/MediTime" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl glass-card text-xs font-semibold">
+              <span data-i18n="proj_view_repo">Ver Repositorio</span>
+              <i data-lucide="external-link" class="w-3.5 h-3.5 accent-text"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <!-- LinkedIn Link -->
-            <a href="https://www.linkedin.com/in/TU_USUARIO_LINKEDIN/" target="_blank" class="px-6 py-3.5 rounded-2xl glass-card hover:border-emerald-500/50 font-semibold text-sm transition-all flex items-center space-x-2">
-              <svg class="w-4 h-4 fill-current shrink-0 text-[#0a66c2]" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.62 1.62 0 1 0 0 3.24 1.62 1.62 0 0 0 0-3.24z"></path>
-              </svg>
-              <span data-i18n="contact_linkedin_btn">Conectar en LinkedIn</span>
+    <!-- 04. SHOWCASE: PROYECTO LIMBO (SCROLL-AUTOPLAY VIDEO + REFRESHED DRIVE CAPTURES) -->
+    <section id="showcase-limbo" class="scroll-mt-24 py-10 space-y-8">
+      <div class="space-y-3 stagger-item">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="limbo_badge">04 / Videojuego 3D Cooperativo · v1.0.26</span>
+        <h2 class="text-3xl sm:text-4xl font-bold">Proyecto Limbo — Godot Engine 4</h2>
+      </div>
+
+      <div class="glass-card showcase-shell rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
+        <div class="lg:col-span-5 space-y-4 order-2 lg:order-1">
+          <p class="text-sm leading-relaxed opacity-90" data-i18n="limbo_desc">
+            Videojuego 3D multiplataforma (<strong>Windows y Android</strong>) con mecánicas cooperativas de doble plano (<strong>Vivo y Fantasma</strong>), grietas dimensionales, hordas de espectros enemigos y escenarios flotantes en <strong>Godot Engine 4</strong> con física <strong>Jolt Physics 3D</strong>.
+          </p>
+          <div class="p-4 rounded-2xl accent-box space-y-1.5">
+            <div class="text-xs font-bold accent-text flex items-center space-x-1.5">
+              <i data-lucide="network" class="w-3.5 h-3.5"></i>
+              <span data-i18n="limbo_net_title">Multijugador P2P &amp; Epic Online Services</span>
+            </div>
+            <p class="text-xs opacity-85" data-i18n="limbo_net_desc">
+              Integración completa de lobbies, sesiones, autenticación, logros, estadísticas y red P2P mediante <strong>EOS (Epic Online Services)</strong>.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-pill">Godot Engine 4</span>
+            <span class="tech-pill">GDScript</span>
+            <span class="tech-pill">Jolt Physics 3D</span>
+            <span class="tech-pill">Epic Online Services</span>
+            <span class="tech-pill">Blender</span>
+          </div>
+          <a href="https://github.com/JDkinior/proyecto-limbo" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center space-x-2 px-5 py-2.5 rounded-xl btn-emerald-glow text-xs font-semibold">
+            <span data-i18n="proj_view_repo">Ver Repositorio</span>
+            <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="lg:col-span-7 space-y-3 order-1 lg:order-2 parallax-media">
+          <div class="rounded-2xl overflow-hidden accent-border bg-black aspect-video">
+            <video autoplay muted loop playsinline preload="auto" controls poster="assets/img/limbo-espectros.jpg?v=2" class="w-full h-full object-cover block scroll-autoplay-video">
+              <source src="assets/video/limbo-reel.mp4?v=2" type="video/mp4" />
+            </video>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <img src="assets/img/limbo-espectros.jpg?v=2" alt="Proyecto Limbo oleada de espectros" class="w-full h-24 object-cover rounded-xl accent-border lightbox-trigger" data-caption="Proyecto Limbo — Versión reciente: grietas y oleada de espectros translúcidos" />
+            <img src="assets/img/limbo-planos.jpg?v=2" alt="Proyecto Limbo cambio de plano" class="w-full h-24 object-cover rounded-xl accent-border lightbox-trigger" data-caption="Proyecto Limbo — Alternando entre Plano Físico (Vivo) y Plano Espiritual (Fantasma)" />
+            <img src="assets/img/limbo-isla.jpg?v=2" alt="Proyecto Limbo isla en plano espiritual" class="w-full h-24 object-cover rounded-xl accent-border lightbox-trigger" data-caption="Proyecto Limbo — Vista aérea de isla en plano espiritual" />
+            <img src="assets/img/limbo-dual.jpg?v=2" alt="Proyecto Limbo gameplay cooperativo" class="w-full h-24 object-cover rounded-xl accent-border lightbox-trigger" data-caption="Proyecto Limbo — Mecánicas cooperativas y exploración de islas" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. SHOWCASE: INVESOFT (REAL SCREENSHOTS + GROQ AI QUICK AUDIT) & GESTIÓN DE PARCHES -->
+    <section id="showcase-security" class="scroll-mt-24 py-10 space-y-8">
+      <div class="space-y-3 stagger-item">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="sec_badge">05 / Seguridad de Aplicaciones, IA &amp; Laravel 12</span>
+        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="sec_title">Invesoft (Control de Inventarios con IA) &amp; Gestión de Parches</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Real Invesoft Screenshots + AI Quick Audit -->
+        <article class="lg:col-span-7 glass-card showcase-shell rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-5 stagger-item">
+          <div class="space-y-4">
+            <div class="rounded-2xl overflow-hidden accent-border bg-black/40 aspect-video relative">
+              <img id="invesoftMainShot" src="assets/img/invesoft-dashboard.png" alt="Invesoft Panel Empresarial Laravel 12" class="w-full h-full object-cover object-top lightbox-trigger" data-caption="Invesoft — Panel principal en tiempo real con métricas de inventario, flujo de mercancía y alertas críticas" />
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5">
+              <button type="button" data-invesoft-shot="assets/img/invesoft-dashboard.png" data-caption="Invesoft — Panel principal en tiempo real con métricas de inventario, flujo de mercancía y alertas críticas" class="invesoft-thumb btn-press rounded-xl overflow-hidden accent-border p-0.5 cursor-pointer opacity-100">
+                <img src="assets/img/invesoft-dashboard.png" alt="Dashboard Invesoft" class="w-full h-16 object-cover object-top rounded-lg" />
+                <div class="text-[10px] font-mono py-1 text-center">Panel</div>
+              </button>
+              <button type="button" data-invesoft-shot="assets/img/invesoft-ai.png" data-caption="Invesoft — Auditoría Rápida y Asistente IA (Groq LLM) con diagnóstico predictivo y planes de compra aprobables" class="invesoft-thumb btn-press rounded-xl overflow-hidden accent-border p-0.5 cursor-pointer opacity-70">
+                <img src="assets/img/invesoft-ai.png" alt="Asistente IA Invesoft" class="w-full h-16 object-cover object-top rounded-lg" />
+                <div class="text-[10px] font-mono py-1 text-center">Asistente IA</div>
+              </button>
+              <button type="button" data-invesoft-shot="assets/img/invesoft-inventory.png" data-caption="Invesoft — Gestión de Inventario con filtros, SKUs, categorías, stock mínimo y movimientos auditados" class="invesoft-thumb btn-press rounded-xl overflow-hidden accent-border p-0.5 cursor-pointer opacity-70">
+                <img src="assets/img/invesoft-inventory.png" alt="Inventario Invesoft" class="w-full h-16 object-cover object-top rounded-lg" />
+                <div class="text-[10px] font-mono py-1 text-center">Inventario</div>
+              </button>
+            </div>
+
+            <h3 class="text-xl font-bold">Invesoft — Control de Inventarios &amp; Asistente IA</h3>
+            <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="invesoft_desc">
+              Plataforma empresarial en <strong>Laravel 12 (PHP 8.2)</strong> con RBAC, verificación de correo, <em>SecurityHeaders</em>, observadores automáticos de auditoría y exportación en CSV/Excel/PDF. Integra <strong>Auditoría Rápida con IA (GroqService + Llama 3.1/3.3)</strong> que analiza el historial de 30 días, detecta quiebres de stock y genera planes de compra aprobables por el usuario.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-pill">Laravel 12</span>
+            <span class="tech-pill">Groq AI (QuickAudit)</span>
+            <span class="tech-pill">RBAC &amp; Audit Logs</span>
+            <span class="tech-pill">DomPDF / CSV / Excel</span>
+            <span class="tech-pill">SQLite / MySQL</span>
+          </div>
+        </article>
+
+        <!-- Gestión de Parches + CSRF -->
+        <article class="lg:col-span-5 glass-card showcase-shell rounded-3xl p-6 sm:p-8 flex flex-col justify-between space-y-6 stagger-item">
+          <div class="space-y-4">
+            <div class="w-11 h-11 rounded-2xl accent-icon-box flex items-center justify-center">
+              <i data-lucide="shield-alert" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-xl font-bold" data-i18n="patch_title">Gestión de Parches &amp; Seguridad CSRF</h3>
+            <p class="text-xs sm:text-sm leading-relaxed opacity-85" data-i18n="patch_desc">
+              Suite de seguridad aplicativa desarrollada en Laravel: <strong>Gestión de Parches</strong> con inventario de sistemas (SystemController), métricas en vivo (/dashboard-chart-data) y rutas autenticadas/verificadas, junto con laboratorios de mitigación <strong>CSRF / OWASP</strong>.
+            </p>
+
+            <div class="p-4 rounded-2xl accent-box space-y-1.5">
+              <div class="text-xs font-bold accent-text flex items-center space-x-1.5">
+                <i data-lucide="bot" class="w-3.5 h-3.5"></i>
+                <span data-i18n="invesoft_ai_box_title">Motor IA en Auditoría Rápida</span>
+              </div>
+              <p class="text-xs opacity-85" data-i18n="invesoft_ai_box_desc">
+                Botones rápidos de <em>Plan IA completo, Diagnóstico, Críticos, Ajustar mínimos, Revisar órdenes y Anomalías</em> con límite diario de consultas y aprobación explícita antes de ejecutar cambios.
+              </p>
+            </div>
+          </div>
+          <div class="space-y-4">
+            <div class="flex flex-wrap gap-2">
+              <span class="tech-pill">Laravel Auth</span>
+              <span class="tech-pill">CSRF Protection</span>
+              <span class="tech-pill">OWASP</span>
+              <span class="tech-pill">Patch Tracking</span>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <a href="https://github.com/JDkinior/Gesti-n-de-Parches" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center space-x-1.5 text-xs font-semibold accent-text hover:underline">
+                <span>Gestión de Parches</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+              <a href="https://github.com/JDkinior/P-gina-Web-Segura-con-Laravel-CSRF-" target="_blank" rel="noopener noreferrer" class="btn-press inline-flex items-center space-x-1.5 text-xs font-semibold accent-text hover:underline">
+                <span>Laravel CSRF</span>
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 06. IA, DEEP LEARNING, SIMULACIÓN & FLUJO CON AGENTES -->
+    <section id="ai-workflow" class="scroll-mt-24 py-10 space-y-10">
+      <div class="space-y-3 stagger-item">
+        <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="ai_badge">06 / IA, Deep Learning &amp; Simulación</span>
+        <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="ai_title">Deep Learning, FlexSim &amp; Flujo con Agentes IA</h2>
+      </div>
+
+      <div class="glass-card showcase-shell rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
+        <div class="lg:col-span-6 parallax-media">
+          <div class="rounded-2xl overflow-hidden accent-border bg-black aspect-video">
+            <video autoplay muted loop playsinline preload="auto" controls poster="assets/img/flexsim-poster.jpg" class="w-full h-full object-cover block scroll-autoplay-video">
+              <source src="assets/video/flexsim-preview.mp4" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <div class="lg:col-span-6 space-y-4">
+          <h3 class="text-xl font-bold" data-i18n="dl_title">ConvDAE (MNIST), ML &amp; Simulación FlexSim</h3>
+          <p class="text-sm leading-relaxed opacity-85" data-i18n="dl_desc">
+            Autoencoder convolucional de eliminación de ruido (ConvDAE sobre MNIST) logrando <strong>+11,08 dB en PSNR</strong> y <strong>+112 % en SSIM</strong>; modelos de clasificación, clustering K-Means/PCA, detección con YOLO y simulación de procesos operativos en FlexSim.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="tech-pill">Python</span>
+            <span class="tech-pill">TensorFlow / Keras</span>
+            <span class="tech-pill">YOLO</span>
+            <span class="tech-pill">K-Means &amp; PCA</span>
+            <span class="tech-pill">FlexSim</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <span class="text-xs font-mono font-bold accent-text">01 // SPEC</span>
+          <h3 class="text-base font-bold" data-i18n="ai_step1_title">Arquitectura &amp; Contexto</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="ai_step1_desc">Defino requisitos, modelos de datos y límites de seguridad antes de generar código.</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <span class="text-xs font-mono font-bold accent-text">02 // BUILD</span>
+          <h3 class="text-base font-bold" data-i18n="ai_step2_title">Co-desarrollo con Agentes</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="ai_step2_desc">Orquestación de LLMs, agentes en IDE y servidores MCP para acelerar desarrollo y prototipos.</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <span class="text-xs font-mono font-bold accent-text">03 // VERIFY</span>
+          <h3 class="text-base font-bold" data-i18n="ai_step3_title">Auditoría &amp; Pruebas</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="ai_step3_desc">Revisión crítica línea a línea, seguridad CSRF/RBAC y verificación real en navegador y móvil.</p>
+        </div>
+        <div class="glass-card p-6 rounded-2xl space-y-2.5 stagger-item">
+          <span class="text-xs font-mono font-bold accent-text">04 // SHIP</span>
+          <h3 class="text-base font-bold" data-i18n="ai_step4_title">Entrega &amp; Iteración</h3>
+          <p class="text-xs opacity-80 leading-relaxed" data-i18n="ai_step4_desc">Git limpio, documentación técnica y despliegue continuo enfocado en mantenibilidad.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. INTERACTIVE TECH STACK -->
+    <section id="skills" class="scroll-mt-24 py-10 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 stagger-item">
+        <div class="space-y-3">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="skills_badge">07 / Stack Tecnológico</span>
+          <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="skills_title">Habilidades &amp; Tecnologías</h2>
+          <p class="text-xs sm:text-sm opacity-75" data-i18n="skills_hint">Haz clic en cualquier tecnología para ver en qué proyectos míos la utilizo y detalles técnicos.</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar habilidades">
+          <button type="button" data-skill-filter="all" class="skill-filter-btn accent-filter-btn is-active px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_all">Todos</button>
+          <button type="button" data-skill-filter="mobile" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_mobile">Móvil</button>
+          <button type="button" data-skill-filter="backend" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_backend">Backend &amp; Web</button>
+          <button type="button" data-skill-filter="ai" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_ai">IA &amp; Datos</button>
+          <button type="button" data-skill-filter="sec3d" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_sec3d">Seguridad &amp; 3D</button>
+          <button type="button" data-skill-filter="db" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_db">Cloud &amp; BD</button>
+          <button type="button" data-skill-filter="tools" class="skill-filter-btn accent-filter-btn px-3.5 py-2 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="filter_tools">Herramientas</button>
+        </div>
+      </div>
+
+      <!-- Interactive Skill Detail Drawer/Panel -->
+      <div id="skillDetailPanel" class="hidden glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+        <div class="flex items-start justify-between gap-4">
+          <div class="space-y-1">
+            <span id="skillDetailRole" class="text-[11px] font-mono uppercase tracking-wider accent-text"></span>
+            <h3 id="skillDetailTitle" class="text-xl font-bold"></h3>
+          </div>
+          <button type="button" id="closeSkillDetailBtn" class="btn-press px-3 py-1 rounded-xl accent-box text-xs font-semibold cursor-pointer" aria-label="Cerrar detalle">✕</button>
+        </div>
+        <p id="skillDetailDesc" class="text-xs sm:text-sm leading-relaxed opacity-90"></p>
+        <div class="space-y-2">
+          <div class="text-[11px] font-mono uppercase tracking-wider opacity-70" data-i18n="skill_projects_label">Proyectos donde la aplico:</div>
+          <div id="skillDetailProjects" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div id="skillsGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 stagger-item">
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="mobile" data-skill="flutter" aria-pressed="false"><i class="devicon-flutter-plain colored text-3xl"></i><span class="text-xs font-semibold">Flutter</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="mobile" data-skill="dart" aria-pressed="false"><i class="devicon-dart-plain colored text-3xl"></i><span class="text-xs font-semibold">Dart</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="backend sec3d" data-skill="laravel" aria-pressed="false"><i class="devicon-laravel-original colored text-3xl"></i><span class="text-xs font-semibold">Laravel 12</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="backend sec3d" data-skill="php" aria-pressed="false"><i class="devicon-php-plain colored text-3xl"></i><span class="text-xs font-semibold">PHP 8.2</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="backend" data-skill="nodejs" aria-pressed="false"><i class="devicon-nodejs-plain colored text-3xl"></i><span class="text-xs font-semibold">Node.js</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="backend sec3d" data-skill="javascript" aria-pressed="false"><i class="devicon-javascript-plain colored text-3xl"></i><span class="text-xs font-semibold">JavaScript</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="backend" data-skill="typescript" aria-pressed="false"><i class="devicon-typescript-plain colored text-3xl"></i><span class="text-xs font-semibold">TypeScript</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="ai backend" data-skill="python" aria-pressed="false"><i class="devicon-python-plain colored text-3xl"></i><span class="text-xs font-semibold">Python</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="ai" data-skill="tensorflow" aria-pressed="false"><i class="devicon-tensorflow-original colored text-3xl"></i><span class="text-xs font-semibold">TensorFlow</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="ai" data-skill="jupyter" aria-pressed="false"><i class="devicon-jupyter-plain colored text-3xl"></i><span class="text-xs font-semibold">Jupyter / ML</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="sec3d" data-skill="godot" aria-pressed="false"><i class="devicon-godot-plain colored text-3xl"></i><span class="text-xs font-semibold">Godot 4</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="sec3d" data-skill="blender" aria-pressed="false"><i class="devicon-blender-original colored text-3xl"></i><span class="text-xs font-semibold">Blender</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="sec3d backend" data-skill="threejs" aria-pressed="false"><i class="devicon-threejs-original text-3xl accent-text"></i><span class="text-xs font-semibold">Three.js</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="db" data-skill="aws" aria-pressed="false"><i class="devicon-amazonwebservices-plain-wordmark colored text-3xl"></i><span class="text-xs font-semibold">AWS</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="db mobile" data-skill="firebase" aria-pressed="false"><i class="devicon-firebase-plain colored text-3xl"></i><span class="text-xs font-semibold">Firebase</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="db" data-skill="mysql" aria-pressed="false"><i class="devicon-mysql-plain colored text-3xl"></i><span class="text-xs font-semibold">MySQL</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="db" data-skill="postgresql" aria-pressed="false"><i class="devicon-postgresql-plain colored text-3xl"></i><span class="text-xs font-semibold">PostgreSQL</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="tools" data-skill="linux" aria-pressed="false"><i class="devicon-linux-plain text-3xl accent-text"></i><span class="text-xs font-semibold">Linux Debian</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="tools" data-skill="docker" aria-pressed="false"><i class="devicon-docker-plain colored text-3xl"></i><span class="text-xs font-semibold">Docker</span></button>
+        <button type="button" class="skill-card glass-card p-4 rounded-2xl flex flex-col items-center justify-center text-center space-y-2" data-category="tools" data-skill="git" aria-pressed="false"><i class="devicon-git-plain colored text-3xl"></i><span class="text-xs font-semibold">Git &amp; GitHub</span></button>
+      </div>
+    </section>
+
+    <!-- 08. CATÁLOGO GITHUB & MÉTRICAS -->
+    <section id="projects" class="scroll-mt-24 py-10 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 stagger-item">
+        <div class="space-y-3">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="projects_badge">08 / Repositorios en Vivo</span>
+          <h2 class="text-3xl sm:text-4xl font-bold" data-i18n="catalog_title">Todos los Repositorios Públicos</h2>
+        </div>
+        <div class="flex flex-wrap gap-2" role="group" aria-label="Filtrar proyectos">
+          <button type="button" data-project-filter="all" class="proj-filter-btn accent-filter-btn is-active px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_all">Todos</button>
+          <button type="button" data-project-filter="mobile" class="proj-filter-btn accent-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_mobile">Móvil</button>
+          <button type="button" data-project-filter="web" class="proj-filter-btn accent-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_web">Web &amp; Backend</button>
+          <button type="button" data-project-filter="ai" class="proj-filter-btn accent-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_ai">IA &amp; ML</button>
+          <button type="button" data-project-filter="security" class="proj-filter-btn accent-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_sec">Seguridad</button>
+          <button type="button" data-project-filter="gamedev" class="proj-filter-btn accent-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-semibold cursor-pointer" data-i18n="pfilter_game">3D &amp; Sistemas</button>
+        </div>
+      </div>
+
+      <div id="githubProjectsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div class="flex justify-center">
+        <button id="toggleAllReposBtn" type="button" class="hidden btn-press px-6 py-2.5 rounded-xl glass-card text-xs font-semibold accent-text cursor-pointer"></button>
+      </div>
+
+      <div id="github" class="glass-card p-7 rounded-3xl space-y-5 stagger-item">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-bold flex items-center space-x-2">
+            <i data-lucide="pie-chart" class="w-5 h-5 accent-text"></i>
+            <span data-i18n="stat_langs_title">Distribución de Lenguajes en GitHub</span>
+          </h3>
+          <span class="text-xs font-mono accent-text">GitHub API</span>
+        </div>
+        <div id="langProgressBar" class="lang-progress-bar"></div>
+        <div id="githubLangsBreakdown" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- 09. CONTACTO & HOJAS DE VIDA -->
+    <section id="contact" class="scroll-mt-24 py-10">
+      <div class="glass-card rounded-3xl p-8 sm:p-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-mono font-bold uppercase tracking-wider chapter-kicker" data-i18n="contact_badge">09 / Hablemos</span>
+          <h2 class="text-3xl sm:text-4xl font-extrabold leading-tight" data-i18n="contact_title">¿Buscas talento para tu equipo?</h2>
+          <p class="text-sm sm:text-base leading-relaxed opacity-85" data-i18n="contact_desc">
+            Disponible para oportunidades en desarrollo de software (móvil/web), soporte TI, análisis de datos o roles operativos en Ubaté, Cundinamarca y modalidad remota.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <button id="copyEmailBtn" type="button" class="btn-press px-5 py-3 rounded-2xl btn-emerald-glow font-semibold text-sm flex items-center space-x-2 cursor-pointer">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>invicant@gmail.com</span>
+            </button>
+            <a href="https://wa.me/573115537459" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
+              <i data-lucide="message-circle" class="w-4 h-4 accent-text"></i>
+              <span>WhatsApp +57 311 553 7459</span>
+            </a>
+            <a href="https://github.com/JDkinior" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
+              <i data-lucide="github" class="w-4 h-4 accent-text"></i>
+              <span>GitHub</span>
             </a>
           </div>
         </div>
 
+        <div class="lg:col-span-5 glass-card p-6 rounded-2xl space-y-3">
+          <h3 class="text-base font-bold" data-i18n="cv_panel_title">Hojas de Vida (PDF)</h3>
+          <p class="text-xs opacity-75" data-i18n="cv_panel_desc">Elige la versión optimizada según el proceso de selección:</p>
+          <a href="assets/cv/CV_Jorge_Delgado_Tech_ATS.pdf" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-between p-3.5 rounded-xl accent-box text-xs font-semibold">
+            <span>CV Tech / LinkedIn (Formato ATS)</span>
+            <i data-lucide="external-link" class="w-4 h-4 accent-text"></i>
+          </a>
+          <a href="assets/cv/CV_Jorge_Delgado_Empresas_Locales.pdf" target="_blank" rel="noopener noreferrer" class="btn-press flex items-center justify-between p-3.5 rounded-xl accent-box text-xs font-semibold">
+            <span>CV Empresas Locales (Con Foto)</span>
+            <i data-lucide="external-link" class="w-4 h-4 accent-text"></i>
+          </a>
+        </div>
       </div>
     </section>
 
   </main>
 
-  <!-- FOOTER -->
-  <footer class="mt-40 md:mt-56 border-t border-emerald-500/15 py-14 text-center text-xs opacity-75 relative z-10">
+  <footer class="mt-24 border-t accent-border py-10 text-center text-xs opacity-75 relative z-10">
     <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="font-mono text-gradient font-bold text-base">
-        &lt;JDkinior /&gt;
-      </div>
-      <p data-i18n="footer_text">
-        Diseñado y desarrollado por JDkinior. Todos los derechos reservados.
-      </p>
-      <div class="flex items-center space-x-4">
-        <a href="https://github.com/JDkinior" target="_blank" class="hover:text-emerald-500 transition-colors" aria-label="GitHub">
-          <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
-            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
-          </svg>
-        </a>
-      </div>
+      <span class="font-mono text-gradient font-bold text-base">&lt;JDkinior /&gt;</span>
+      <p data-i18n="footer_text">© 2026 Jorge Eliecer Delgado Cortés · Ubaté, Cundinamarca, Colombia</p>
+      <a href="https://github.com/JDkinior" target="_blank" rel="noopener noreferrer" class="accent-hover" aria-label="GitHub">GitHub ↗</a>
     </div>
   </footer>
 
-  <!-- BACK TO TOP BUTTON WITH CIRCULAR SCROLL PROGRESS (At end of body) -->
-  <button id="backToTopBtn" aria-label="Volver arriba">
-    <svg class="progress-ring" width="50" height="50">
-      <circle class="progress-circle" cx="25" cy="25" r="23"></circle>
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <button id="lightboxClose" type="button" class="absolute top-6 right-6 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center text-lg cursor-pointer" aria-label="Cerrar imagen">✕</button>
+    <img src="" alt="" id="lightboxImg" />
+    <p id="lightboxCaption" class="mt-4 text-xs sm:text-sm text-white/90 text-center max-w-xl"></p>
+  </div>
+
+  <!-- BACK TO TOP -->
+  <button id="backToTopBtn" type="button" aria-label="Volver arriba">
+    <svg class="progress-ring" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true">
+      <circle class="progress-circle" cx="24" cy="24" r="21"></circle>
     </svg>
-    <i data-lucide="arrow-up" class="w-5 h-5 text-emerald-500"></i>
+    <i data-lucide="arrow-up" class="w-4 h-4 accent-text"></i>
   </button>
 
-  <!-- App Script with Cache-Buster v4.1 -->
-  <script src="script.js?v=4.1"></script>
+  <script type="module" src="script.js?v=18.0"></script>
 </body>
 </html>

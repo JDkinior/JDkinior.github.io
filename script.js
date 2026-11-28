@@ -1,157 +1,550 @@
-// ==========================================
-// 1. TRANSLATIONS DICTIONARY (ES / EN)
-// ==========================================
+import { initScene3D } from './scene3d.js?v=18.0';
+
 const translations = {
   es: {
-    // Nav
-    nav_about: "Sobre Mí",
-    nav_skills: "Habilidades",
-    nav_projects: "Proyectos en Vivo",
-    nav_github: "Métricas GitHub",
-    nav_contact: "Contacto",
-    
-    // Hero
-    hero_badge: "Disponible para Pasantías & Oportunidades",
-    hero_greeting: "Hola, soy",
-    hero_role: "Desarrollador Full-Stack & Móvil | Estudiante de Ing. de Software",
-    hero_desc: "Especializado en construir aplicaciones móviles fluidas con Flutter y backends escalables con Node.js, Java y C#. Enfocado en código limpio, arquitecturas modernas y soluciones innovadoras.",
-    hero_btn_projects: "Explorar Proyectos",
-    hero_btn_contact: "Contáctame",
-    hero_btn_github: "GitHub Oficial",
-    
-    // About
-    about_badge: "Perfil & Filosofía",
-    about_title: "Sobre Mí & Enfoque Técnico",
-    about_p1: "Soy estudiante de <strong>Ingeniería de Software / Sistemas</strong> con un fuerte enfoque en el desarrollo de productos digitales ágiles, robustos y escalables.",
-    about_p2: "Me apasiona el ecosistema de <strong>Flutter & Dart</strong> para soluciones móviles, así como el diseño de arquitecturas de backend eficientes y bases de datos optimizadas.",
-    about_card1_title: "Desarrollo Móvil Multiplataforma",
-    about_card1_desc: "Interfaces reactivas, fluidas y con excelente experiencia de usuario en Android e iOS con Flutter.",
-    about_card2_title: "Arquitectura & Backend",
-    about_card2_desc: "Diseño de APIs RESTful seguras, patrones de diseño limpios y microservicios con Node.js, Java y C#.",
-    about_card3_title: "Bases de Datos & Cloud",
-    about_card3_desc: "Modelado eficiente relacional (PostgreSQL, MySQL) y NoSQL (Firebase, MongoDB).",
-    about_card4_title: "DevOps & Metodologías",
-    about_card4_desc: "Control de versiones Git, contenedores Docker, CI/CD y mentalidad de mejora continua.",
+    rail_hero: '01 Intro',
+    rail_about: '02 Trayectoria',
+    rail_sec: '05 Seguridad',
+    rail_ai: '06 IA & ML',
+    rail_skills: '07 Stack',
+    rail_projects: '08 Repos',
+    rail_contact: '09 Contacto',
 
-    // Skills
-    skills_badge: "Stack Tecnológico",
-    skills_title: "Habilidades & Tecnologías",
-    filter_all: "Todos",
-    filter_mobile: "Móvil",
-    filter_backend: "Backend & Web",
-    filter_db: "Bases de Datos",
-    filter_tools: "Herramientas",
+    nav_about: 'Trayectoria',
+    nav_sec: 'Invesoft & Parches',
+    nav_ai: 'IA & ML',
+    nav_projects: 'Repositorios',
+    nav_contact: 'Contacto',
+    nav_cv: 'CV PDF',
 
-    // Projects (Dynamic GitHub)
-    projects_badge: "Repositorios en Vivo",
-    projects_title: "Proyectos Destacados en GitHub",
-    projects_desc: "Conectado en tiempo real a la API de GitHub para mostrar repositorios públicos actualizados.",
-    proj_stars: "Estrellas",
-    proj_forks: "Forks",
-    proj_updated: "Actualizado",
-    proj_view_repo: "Ver Repositorio",
-    proj_loading: "Sincronizando repositorios desde GitHub...",
+    hero_badge: 'Disponible · Ing. de Sistemas y Computación · AWS Certified',
+    hero_role: 'Desarrollador Móvil (Flutter), Web (Laravel/Node), Cloud (AWS) & Deep Learning',
+    hero_desc: 'Culminé el plan de estudios de <strong>Ingeniería de Sistemas y Computación</strong> (Universidad de Cundinamarca, Ubaté) e iniciaré mi <strong>Especialización en Inteligencia Artificial</strong> en 2027. Certificado en <strong>AWS Technical Essentials</strong>, construyo apps móviles en Flutter/Firebase, sistemas seguros en Laravel 12, videojuegos 3D en Godot 4 y modelos de Deep Learning.',
+    hero_btn_projects: 'Explorar Proyectos',
+    hero_btn_cv_local: 'CV Local',
+    kpi_repos: 'Repos GitHub',
+    kpi_areas: 'Áreas Tech',
+    hero_location_sub: 'Remoto & Presencial · Inglés A2–B1',
 
-    // GitHub Stats (Dynamic Native)
-    github_badge: "Métricas en Tiempo Real",
-    github_title: "Estadísticas & Top Lenguajes",
-    github_desc: "Datos calculados en vivo directamente de mis repositorios y commits públicos.",
-    stat_repos: "Repositorios Públicos",
-    stat_stars: "Estrellas Totales",
-    stat_followers: "Seguidores",
-    stat_langs_title: "Distribución de Lenguajes Más Usados",
+    about_badge: '02 / Formación, AWS & Áreas',
+    about_title: 'Trayectoria Académica, Cloud & Dominios Técnicos',
+    edu_tag: 'Educación Superior',
+    edu_title: 'Ingeniería de Sistemas y Computación',
+    edu_desc: 'Plan de estudios culminado (9.º semestre aprobado). Opción de grado: <strong>Especialización en Inteligencia Artificial</strong> (inicio 2027-I; grado estimado mediados de 2027).',
+    aws_tag: 'Certificación Cloud',
+    aws_desc: 'Arquitectura en la nube AWS: cómputo (EC2), almacenamiento (S3), redes (VPC), seguridad y gestión de identidades (IAM).',
+    aws_btn: 'Ver Certificado PDF',
 
-    // Contact
-    contact_badge: "¿Hablamos?",
-    contact_title: "¿Tienes una vacante o proyecto en mente?",
-    contact_desc: "Estoy activamente disponible para pasantías de ingeniería de software, puestos junior y proyectos de desarrollo.",
-    contact_copy_btn: "Copiar Email",
-    contact_send_mail: "Enviar Correo Directo",
-    contact_linkedin_btn: "Conectar en LinkedIn",
-    contact_toast: "¡Correo electrónico copiado al portapapeles! 🚀",
+    domain1_title: 'Móvil Multiplataforma',
+    domain1_desc: 'Flutter & Dart, Clean Architecture, Firebase Auth/Firestore, alarmas offline, MapLibre GL, TTS y PDF (MedDue).',
+    domain2_title: 'Web & Backend Empresarial',
+    domain2_desc: 'Laravel 12, PHP 8.2, Node.js, TypeScript, Java y C#/.NET con RBAC, auditoría y APIs RESTful (Invesoft, PlataformaDK).',
+    domain3_title: 'IA, Deep Learning & Datos',
+    domain3_desc: 'ConvDAE (TensorFlow/Keras), YOLO, K-Means, PCA, clasificación supervisada y chatbots LLM vía Groq/SSE.',
+    domain4_title: 'Ciberseguridad Aplicativa',
+    domain4_desc: 'Mitigación CSRF/OWASP, verificación de correo, control de roles RBAC, logs de auditoría y gestión de parches.',
+    domain5_title: 'Videojuegos & 3D',
+    domain5_desc: 'Godot Engine 4, GDScript, Jolt Physics 3D, Epic Online Services P2P, Blender y WebGL/Three.js (Proyecto Limbo).',
+    domain6_title: 'Cloud, Redes & Simulación',
+    domain6_desc: 'AWS, Firebase, Supabase, MySQL, PostgreSQL, Cisco Packet Tracer, FlexSim, Linux Debian y Docker.',
 
-    // Footer
-    footer_text: "Diseñado y desarrollado por JDkinior. Todos los derechos reservados."
+    exp_title: 'Experiencia Operativa & Logística (+3 años)',
+    exp1_desc: 'Atención al cliente en alta demanda, gestión de pedidos y coordinación logística optimizando rutas y tiempos.',
+    exp2_desc: 'Control de inventario de insumos y producto terminado bajo estándares de calidad y metas diarias.',
+    exp3_desc: 'Toma y control de pedidos en alto volumen, resolución ágil de incidencias bajo presión y trabajo en equipo.',
+
+    med_badge: '03 / Caso de Estudio Móvil · v2.38.0',
+    med_desc: 'Aplicación móvil multiplataforma (proyecto de grado) desarrollada en <strong>Flutter & Dart</strong> con <strong>Clean Architecture</strong>, Provider y Result Pattern. Gestiona recetas médicas y adherencia terapéutica con alarmas nativas persistentes offline, modo Cuidador & Mascotas, geolocalización MapLibre GL, síntesis de voz (TTS) y exportación de reportes clínicos en PDF.',
+    med_ai_title: 'IA Integrada en Producción',
+    med_ai_desc: 'Chatbot médico bilingüe conectado a <strong>Groq API (Llama 3.1)</strong> con streaming SSE + micro-consejos clínicos con caché en disco de 12h.',
+    med_alarm_title: 'Alarmas Offline & Multiperfil',
+    med_alarm_desc: 'Notificaciones nativas persistentes incluso tras reinicio, modo Cuidador y gestión para dependientes y mascotas.',
+    med_visit_web: 'Visitar Página Web',
+    click_zoom: 'Clic en la pantalla para ampliar',
+
+    limbo_badge: '04 / Videojuego 3D Cooperativo · v1.0.26',
+    limbo_desc: 'Videojuego 3D multiplataforma (<strong>Windows y Android</strong>) con mecánicas cooperativas de doble plano (<strong>Vivo y Fantasma</strong>), grietas dimensionales, hordas de espectros enemigos y escenarios flotantes en <strong>Godot Engine 4</strong> con física <strong>Jolt Physics 3D</strong>.',
+    limbo_net_title: 'Multijugador P2P & Epic Online Services',
+    limbo_net_desc: 'Integración completa de lobbies, sesiones, autenticación, logros, estadísticas y red P2P mediante <strong>EOS (Epic Online Services)</strong>.',
+
+    sec_badge: '05 / Seguridad de Aplicaciones, IA & Laravel 12',
+    sec_title: 'Invesoft (Control de Inventarios con IA) & Gestión de Parches',
+    invesoft_desc: 'Plataforma empresarial en <strong>Laravel 12 (PHP 8.2)</strong> con RBAC, verificación de correo, <em>SecurityHeaders</em>, observadores automáticos de auditoría y exportación en CSV/Excel/PDF. Integra <strong>Auditoría Rápida con IA (GroqService + Llama 3.1/3.3)</strong> que analiza el historial de 30 días, detecta quiebres de stock y genera planes de compra aprobables por el usuario.',
+    invesoft_ai_box_title: 'Motor IA en Auditoría Rápida',
+    invesoft_ai_box_desc: 'Botones rápidos de <em>Plan IA completo, Diagnóstico, Críticos, Ajustar mínimos, Revisar órdenes y Anomalías</em> con límite diario de consultas y aprobación explícita antes de ejecutar cambios.',
+    patch_title: 'Gestión de Parches & Seguridad CSRF',
+    patch_desc: 'Suite de seguridad aplicativa desarrollada en Laravel: <strong>Gestión de Parches</strong> con inventario de sistemas (SystemController), métricas en vivo (/dashboard-chart-data) y rutas autenticadas/verificadas, junto con laboratorios de mitigación <strong>CSRF / OWASP</strong>.',
+
+    ai_badge: '06 / IA, Deep Learning & Simulación',
+    ai_title: 'Deep Learning, FlexSim & Flujo con Agentes IA',
+    dl_title: 'ConvDAE (MNIST), ML & Simulación FlexSim',
+    dl_desc: 'Autoencoder convolucional de eliminación de ruido (ConvDAE sobre MNIST) logrando <strong>+11,08 dB en PSNR</strong> y <strong>+112 % en SSIM</strong>; modelos de clasificación, clustering K-Means/PCA, detección con YOLO y simulación de procesos operativos en FlexSim.',
+    ai_step1_title: 'Arquitectura & Contexto',
+    ai_step1_desc: 'Defino requisitos, modelos de datos y límites de seguridad antes de generar código.',
+    ai_step2_title: 'Co-desarrollo con Agentes',
+    ai_step2_desc: 'Orquestación de LLMs, agentes en IDE y servidores MCP para acelerar desarrollo y prototipos.',
+    ai_step3_title: 'Auditoría & Pruebas',
+    ai_step3_desc: 'Revisión crítica línea a línea, seguridad CSRF/RBAC y verificación real en navegador y móvil.',
+    ai_step4_title: 'Entrega & Iteración',
+    ai_step4_desc: 'Git limpio, documentación técnica y despliegue continuo enfocado en mantenibilidad.',
+
+    skills_badge: '07 / Stack Tecnológico',
+    skills_title: 'Habilidades & Tecnologías',
+    skills_hint: 'Haz clic en cualquier tecnología para ver en qué proyectos míos la utilizo y detalles técnicos.',
+    skill_projects_label: 'Proyectos donde la aplico:',
+    filter_all: 'Todos',
+    filter_mobile: 'Móvil',
+    filter_backend: 'Backend & Web',
+    filter_ai: 'IA & Datos',
+    filter_sec3d: 'Seguridad & 3D',
+    filter_db: 'Cloud & BD',
+    filter_tools: 'Herramientas',
+
+    projects_badge: '08 / Repositorios en Vivo',
+    catalog_title: 'Todos los Repositorios Públicos',
+    pfilter_all: 'Todos',
+    pfilter_mobile: 'Móvil',
+    pfilter_web: 'Web & Backend',
+    pfilter_ai: 'IA & ML',
+    pfilter_sec: 'Seguridad',
+    pfilter_game: '3D & Sistemas',
+    proj_view_repo: 'Ver Repositorio',
+    proj_show_all: 'Ver todos los repositorios',
+    proj_show_less: 'Mostrar menos',
+    stat_langs_title: 'Distribución de Lenguajes en GitHub',
+
+    contact_badge: '09 / Hablemos',
+    contact_title: '¿Buscas talento para tu equipo?',
+    contact_desc: 'Disponible para oportunidades en desarrollo de software (móvil/web), soporte TI, análisis de datos o roles operativos en Ubaté, Cundinamarca y modalidad remota.',
+    cv_panel_title: 'Hojas de Vida (PDF)',
+    cv_panel_desc: 'Elige la versión optimizada según el proceso de selección:',
+    contact_toast: 'Correo invicant@gmail.com copiado al portapapeles.',
+    footer_text: '© 2026 Jorge Eliecer Delgado Cortés · Ubaté, Cundinamarca, Colombia'
   },
   en: {
-    // Nav
-    nav_about: "About Me",
-    nav_skills: "Skills",
-    nav_projects: "Live Projects",
-    nav_github: "GitHub Metrics",
-    nav_contact: "Contact",
-    
-    // Hero
-    hero_badge: "Open to Internships & Opportunities",
-    hero_greeting: "Hi, I'm",
-    hero_role: "Full-Stack & Mobile Developer | Software Engineering Student",
-    hero_desc: "Specialized in crafting fluid mobile applications with Flutter and scalable backends with Node.js, Java, and C#. Dedicated to clean code, modern architecture, and innovative solutions.",
-    hero_btn_projects: "Explore Projects",
-    hero_btn_contact: "Get in Touch",
-    hero_btn_github: "Official GitHub",
-    
-    // About
-    about_badge: "Profile & Philosophy",
-    about_title: "About Me & Technical Focus",
-    about_p1: "I am a <strong>Software Engineering / Computer Science Student</strong> with a deep focus on building scalable, high-performance digital products.",
-    about_p2: "Passionate about the <strong>Flutter & Dart</strong> ecosystem for cross-platform mobile experiences, as well as robust backend architecture and data design.",
-    about_card1_title: "Cross-Platform Mobile",
-    about_card1_desc: "Creating responsive, fluid, and accessible mobile apps with Flutter & Dart for Android & iOS.",
-    about_card2_title: "Architecture & Backend",
-    about_card2_desc: "Designing secure RESTful APIs, clean patterns, and services with Node.js, Java, and C#.",
-    about_card3_title: "Databases & Cloud",
-    about_card3_desc: "Efficient data modeling in relational (PostgreSQL, MySQL) and NoSQL (Firebase, MongoDB).",
-    about_card4_title: "DevOps & Tooling",
-    about_card4_desc: "Version control with Git, Docker containers, CI/CD, and agile problem solving.",
+    rail_hero: '01 Intro',
+    rail_about: '02 Background',
+    rail_sec: '05 Security',
+    rail_ai: '06 AI & ML',
+    rail_skills: '07 Stack',
+    rail_projects: '08 Repos',
+    rail_contact: '09 Contact',
 
-    // Skills
-    skills_badge: "Tech Stack",
-    skills_title: "Skills & Technologies",
-    filter_all: "All",
-    filter_mobile: "Mobile",
-    filter_backend: "Backend & Web",
-    filter_db: "Databases",
-    filter_tools: "Tools",
+    nav_about: 'Background',
+    nav_sec: 'Invesoft & Patches',
+    nav_ai: 'AI & ML',
+    nav_projects: 'Repositories',
+    nav_contact: 'Contact',
+    nav_cv: 'Resume PDF',
 
-    // Projects (Dynamic GitHub)
-    projects_badge: "Live Repositories",
-    projects_title: "Featured GitHub Projects",
-    projects_desc: "Connected in real-time to GitHub REST API showcasing live public repositories.",
-    proj_stars: "Stars",
-    proj_forks: "Forks",
-    proj_updated: "Updated",
-    proj_view_repo: "View Repository",
-    proj_loading: "Syncing repositories from GitHub...",
+    hero_badge: 'Available · Systems & Computing Eng. · AWS Certified',
+    hero_role: 'Mobile (Flutter), Web (Laravel/Node), Cloud (AWS) & Deep Learning Developer',
+    hero_desc: 'Completed the <strong>Systems & Computing Engineering</strong> curriculum (Universidad de Cundinamarca, Ubaté) and starting my <strong>AI Specialization</strong> in 2027. Certified in <strong>AWS Technical Essentials</strong>, building Flutter/Firebase mobile apps, secure Laravel 12 systems, Godot 4 3D games, and Deep Learning models.',
+    hero_btn_projects: 'Explore Projects',
+    hero_btn_cv_local: 'Local CV',
+    kpi_repos: 'GitHub Repos',
+    kpi_areas: 'Tech Areas',
+    hero_location_sub: 'Remote & On-site · English A2–B1',
 
-    // GitHub Stats (Dynamic Native)
-    github_badge: "Real-time Metrics",
-    github_title: "Analytics & Top Languages",
-    github_desc: "Live calculated data directly from my public repositories and commits.",
-    stat_repos: "Public Repositories",
-    stat_stars: "Total Stars Earned",
-    stat_followers: "Followers",
-    stat_langs_title: "Top Languages Breakdown",
+    about_badge: '02 / Education, AWS & Domains',
+    about_title: 'Academic Background, Cloud & Technical Domains',
+    edu_tag: 'Higher Education',
+    edu_title: 'Systems and Computing Engineering',
+    edu_desc: 'Curriculum completed (9th semester passed). Degree track: <strong>Specialization in Artificial Intelligence</strong> (starting 2027-I; expected graduation mid-2027).',
+    aws_tag: 'Cloud Certification',
+    aws_desc: 'AWS cloud architecture fundamentals: compute (EC2), storage (S3), networking (VPC), security, and identity management (IAM).',
+    aws_btn: 'View Certificate PDF',
 
-    // Contact
-    contact_badge: "Let's Connect",
-    contact_title: "Have an internship or project in mind?",
-    contact_desc: "I am actively open to software engineering internships, junior developer roles, and collaborations.",
-    contact_copy_btn: "Copy Email",
-    contact_send_mail: "Send Direct Email",
-    contact_linkedin_btn: "Connect on LinkedIn",
-    contact_toast: "Email address copied to clipboard! 🚀",
+    domain1_title: 'Cross-Platform Mobile',
+    domain1_desc: 'Flutter & Dart, Clean Architecture, Firebase Auth/Firestore, offline alarms, MapLibre GL, TTS & PDF (MedDue).',
+    domain2_title: 'Enterprise Web & Backend',
+    domain2_desc: 'Laravel 12, PHP 8.2, Node.js, TypeScript, Java & C#/.NET with RBAC, audit logs, and REST APIs (Invesoft, PlataformaDK).',
+    domain3_title: 'AI, Deep Learning & Data',
+    domain3_desc: 'ConvDAE (TensorFlow/Keras), YOLO, K-Means, PCA, supervised classification, and Groq/SSE LLM chatbots.',
+    domain4_title: 'Application Security',
+    domain4_desc: 'CSRF/OWASP mitigation, email verification, RBAC access control, audit trails, and patch management.',
+    domain5_title: 'GameDev & 3D',
+    domain5_desc: 'Godot Engine 4, GDScript, Jolt Physics 3D, Epic Online Services P2P, Blender & WebGL/Three.js (Proyecto Limbo).',
+    domain6_title: 'Cloud, Networks & Simulation',
+    domain6_desc: 'AWS, Firebase, Supabase, MySQL, PostgreSQL, Cisco Packet Tracer, FlexSim, Linux Debian & Docker.',
 
-    // Footer
-    footer_text: "Designed and built by JDkinior. All rights reserved."
+    exp_title: 'Operational & Logistics Experience (3+ years)',
+    exp1_desc: 'High-demand customer service, order management, and delivery logistics optimizing routes and response times.',
+    exp2_desc: 'Inventory control of supplies and finished goods under strict quality standards and daily targets.',
+    exp3_desc: 'High-volume order management, agile incident resolution under pressure, and teamwork.',
+
+    med_badge: '03 / Mobile Case Study · v2.38.0',
+    med_desc: 'Cross-platform mobile app (capstone project) built with <strong>Flutter & Dart</strong> using <strong>Clean Architecture</strong>, Provider, and Result Pattern. Manages prescriptions and adherence with persistent offline alarms, Caregiver & Pet multi-profile mode, MapLibre GL geolocation, TTS voice assistant, and PDF medical reports.',
+    med_ai_title: 'Production AI Integration',
+    med_ai_desc: 'Bilingual medical chatbot powered by <strong>Groq API (Llama 3.1)</strong> with SSE streaming + 12h disk-cached clinical AI micro-tips.',
+    med_alarm_title: 'Offline Alarms & Multi-Profile',
+    med_alarm_desc: 'Persistent native notifications even after device reboot, plus Caregiver mode for dependents and pets.',
+    med_visit_web: 'Visit Website',
+    click_zoom: 'Click screen to zoom',
+
+    limbo_badge: '04 / 3D Co-op Game · v1.0.26',
+    limbo_desc: 'Cross-platform 3D game (<strong>Windows & Android</strong>) with dual-plane cooperative mechanics (<strong>Living & Ghost</strong>), dimensional rifts, enemy specter waves, and floating islands in <strong>Godot Engine 4</strong> with <strong>Jolt Physics 3D</strong>.',
+    limbo_net_title: 'P2P Multiplayer & Epic Online Services',
+    limbo_net_desc: 'Full lobbies, sessions, auth, achievements, stats, and P2P networking via <strong>EOS (Epic Online Services)</strong>.',
+
+    sec_badge: '05 / App Security, AI & Laravel 12',
+    sec_title: 'Invesoft (AI Inventory Control) & Patch Management',
+    invesoft_desc: 'Enterprise platform in <strong>Laravel 12 (PHP 8.2)</strong> with RBAC, email verification, <em>SecurityHeaders</em>, automatic audit observers, and CSV/Excel/PDF exports. Includes <strong>Quick Audit AI Assistant (GroqService + Llama 3.1/3.3)</strong> analyzing 30-day history, predicting stockouts, and building human-approved purchase plans.',
+    invesoft_ai_box_title: 'AI Engine in Quick Audit',
+    invesoft_ai_box_desc: 'Quick-action prompts for <em>Full AI Plan, Diagnostics, Critical Stock, Adjust Minimums, Review Orders, and Anomalies</em> with daily quota limits and explicit approval before execution.',
+    patch_title: 'Patch Management & CSRF Security',
+    patch_desc: 'Application security suite in Laravel: <strong>Patch Management</strong> with system inventory (SystemController), live analytics (/dashboard-chart-data), and verified auth routes, alongside <strong>CSRF / OWASP</strong> defense labs.',
+
+    ai_badge: '06 / AI, Deep Learning & Simulation',
+    ai_title: 'Deep Learning, FlexSim & AI Agent Workflow',
+    dl_title: 'ConvDAE (MNIST), ML & FlexSim Simulation',
+    dl_desc: 'Convolutional denoising autoencoder (ConvDAE on MNIST) achieving <strong>+11.08 dB PSNR</strong> and <strong>+112% SSIM</strong>; classification models, K-Means/PCA clustering, YOLO detection, and FlexSim process simulation.',
+    ai_step1_title: 'Architecture & Context',
+    ai_step1_desc: 'I define requirements, data models, and security boundaries before generating code.',
+    ai_step2_title: 'Agent Co-Development',
+    ai_step2_desc: 'Orchestrating LLMs, IDE agents, and MCP servers to accelerate delivery and prototyping.',
+    ai_step3_title: 'Audit & Verification',
+    ai_step3_desc: 'Line-by-line review, CSRF/RBAC security checks, and real browser/device verification.',
+    ai_step4_title: 'Delivery & Iteration',
+    ai_step4_desc: 'Clean Git history, technical documentation, and maintainable continuous delivery.',
+
+    skills_badge: '07 / Tech Stack',
+    skills_title: 'Skills & Technologies',
+    skills_hint: 'Click any technology to see which of my real projects use it and brief technical context.',
+    skill_projects_label: 'Projects built with this tool:',
+    filter_all: 'All',
+    filter_mobile: 'Mobile',
+    filter_backend: 'Backend & Web',
+    filter_ai: 'AI & Data',
+    filter_sec3d: 'Security & 3D',
+    filter_db: 'Cloud & DB',
+    filter_tools: 'Tools',
+
+    projects_badge: '08 / Live Repositories',
+    catalog_title: 'All Public Repositories',
+    pfilter_all: 'All',
+    pfilter_mobile: 'Mobile',
+    pfilter_web: 'Web & Backend',
+    pfilter_ai: 'AI & ML',
+    pfilter_sec: 'Security',
+    pfilter_game: '3D & Systems',
+    proj_view_repo: 'View Repository',
+    proj_show_all: 'Show all repositories',
+    proj_show_less: 'Show less',
+    stat_langs_title: 'GitHub Language Distribution',
+
+    contact_badge: "09 / Let's Connect",
+    contact_title: 'Looking for talent for your team?',
+    contact_desc: 'Available for software engineering (mobile/web), IT support, data analysis, or operational roles in Ubaté, Cundinamarca and remote.',
+    cv_panel_title: 'Resumes (PDF)',
+    cv_panel_desc: 'Choose the version tailored to your hiring process:',
+    contact_toast: 'Email invicant@gmail.com copied to clipboard.',
+    footer_text: '© 2026 Jorge Eliecer Delgado Cortés · Ubaté, Cundinamarca, Colombia'
+  }
+};
+
+// Detailed per-skill knowledge base grounded in Jorge's real projects
+const SKILL_DETAILS = {
+  flutter: {
+    name: 'Flutter',
+    role: { es: 'Framework Móvil Multiplataforma', en: 'Cross-Platform Mobile Framework' },
+    desc: {
+      es: 'Framework principal para construir MedDue (v2.38.0) en Android/iOS con Clean Architecture, Provider, alarmas nativas persistentes, MapLibre GL, TTS y generación de reportes médicos PDF.',
+      en: 'Core framework behind MedDue (v2.38.0) on Android/iOS using Clean Architecture, Provider, persistent native alarms, MapLibre GL, TTS, and PDF clinical exports.'
+    },
+    projects: [
+      { label: 'MedDue (Caso de Estudio)', href: '#showcase-mediduo' },
+      { label: 'MedDue Web', href: 'https://jdkinior.github.io/MedDue/', external: true },
+      { label: 'Profundizacion', href: 'https://github.com/JDkinior/Profundizacion', external: true },
+      { label: 'educaci-n', href: 'https://github.com/JDkinior/educaci-n', external: true }
+    ]
+  },
+  dart: {
+    name: 'Dart',
+    role: { es: 'Lenguaje Móvil & Arquitectura', en: 'Mobile Language & Architecture' },
+    desc: {
+      es: 'Tipado fuerte, programación asíncrona (Streams/SSE para Groq AI en MedDue), Result Pattern para manejo seguro de errores y servicios desacoplados.',
+      en: 'Strongly typed async programming (Streams/SSE for Groq AI in MedDue), Result Pattern for safe error handling, and decoupled domain services.'
+    },
+    projects: [
+      { label: 'MedDue (GitHub)', href: 'https://github.com/JDkinior/MediTime', external: true },
+      { label: 'Profundizacion', href: 'https://github.com/JDkinior/Profundizacion', external: true }
+    ]
+  },
+  laravel: {
+    name: 'Laravel 12',
+    role: { es: 'Framework Backend Empresarial', en: 'Enterprise Backend Framework' },
+    desc: {
+      es: 'Arquitectura MVC en Invesoft y Gestión de Parches: middlewares RBAC, verificación de email, observers de auditoría antes/después, protección CSRF, DomPDF y QuickAudit con Groq AI.',
+      en: 'MVC architecture in Invesoft & Patch Management: RBAC middlewares, email verification, before/after audit observers, CSRF protection, DomPDF, and Groq AI QuickAudit.'
+    },
+    projects: [
+      { label: 'Invesoft & Parches', href: '#showcase-security' },
+      { label: 'Gestión de Parches', href: 'https://github.com/JDkinior/Gesti-n-de-Parches', external: true },
+      { label: 'Laravel CSRF', href: 'https://github.com/JDkinior/P-gina-Web-Segura-con-Laravel-CSRF-', external: true }
+    ]
+  },
+  php: {
+    name: 'PHP 8.2',
+    role: { es: 'Backend & Seguridad Web', en: 'Backend & Web Security' },
+    desc: {
+      es: 'Servicios backend orientados a objetos en Invesoft (`QuickAuditService`, `GroqService`, `DashboardService`) y laboratorios de defensa OWASP/CSRF.',
+      en: 'Object-oriented backend services in Invesoft (`QuickAuditService`, `GroqService`, `DashboardService`) and OWASP/CSRF defense labs.'
+    },
+    projects: [
+      { label: 'Invesoft (Ver Capturas)', href: '#showcase-security' },
+      { label: 'Laravel CSRF', href: 'https://github.com/JDkinior/P-gina-Web-Segura-con-Laravel-CSRF-', external: true }
+    ]
+  },
+  nodejs: {
+    name: 'Node.js',
+    role: { es: 'APIs & Servicios Web', en: 'APIs & Web Services' },
+    desc: {
+      es: 'Desarrollo de servicios RESTful, herramientas de scripting y utilidades web modernas en el ecosistema JavaScript/TypeScript.',
+      en: 'Building RESTful services, tooling scripts, and modern web utilities in the JavaScript/TypeScript ecosystem.'
+    },
+    projects: [
+      { label: 'PlataformaDK', href: 'https://github.com/JDkinior/PlataformaDK', external: true },
+      { label: 'Tabordic-Taller-2-DSS', href: 'https://github.com/JDkinior/Tabordic-Taller-2-DSS', external: true }
+    ]
+  },
+  javascript: {
+    name: 'JavaScript',
+    role: { es: 'Frontend Interactivo & Scrollytelling', en: 'Interactive Frontend & Scrollytelling' },
+    desc: {
+      es: 'Motor completo de este portafolio 3D Scrollytelling (ES Modules, GSAP ScrollTrigger, Lenis, GitHub API) además de plataformas educativas y gráficas en Invesoft.',
+      en: 'Powers this 3D Scrollytelling portfolio (ES Modules, GSAP ScrollTrigger, Lenis, GitHub API) as well as educational web platforms and Invesoft charts.'
+    },
+    projects: [
+      { label: 'JDkinior.github.io', href: 'https://github.com/JDkinior/JDkinior.github.io', external: true },
+      { label: 'PlataformaDK', href: 'https://github.com/JDkinior/PlataformaDK', external: true },
+      { label: 'educacion', href: 'https://github.com/JDkinior/educacion', external: true }
+    ]
+  },
+  typescript: {
+    name: 'TypeScript',
+    role: { es: 'Desarrollo Tipado Web', en: 'Typed Web Development' },
+    desc: {
+      es: 'Contratos de datos seguros y tipado estático para proyectos web y módulos de arquitectura de software.',
+      en: 'Type-safe data contracts and static typing for web apps and software architecture modules.'
+    },
+    projects: [
+      { label: 'Tabordic-Taller-2-DSS', href: 'https://github.com/JDkinior/Tabordic-Taller-2-DSS', external: true }
+    ]
+  },
+  python: {
+    name: 'Python',
+    role: { es: 'IA, Deep Learning & Automatización', en: 'AI, Deep Learning & Automation' },
+    desc: {
+      es: 'Autoencoder convolucional ConvDAE (+11,08 dB PSNR / +112 % SSIM), detección con YOLO, clustering K-Means/PCA, clasificación supervisada y procesamiento multimedia.',
+      en: 'Convolutional denoising autoencoder ConvDAE (+11.08 dB PSNR / +112% SSIM), YOLO detection, K-Means/PCA clustering, supervised classification, and automation.'
+    },
+    projects: [
+      { label: 'Sección IA & Deep Learning', href: '#ai-workflow' },
+      { label: 'K-Means & PCA', href: 'https://github.com/JDkinior/customer-segmentation-kmeans-pca', external: true },
+      { label: 'Clasificación ML', href: 'https://github.com/JDkinior/Tarea-Clasificacion-ML', external: true }
+    ]
+  },
+  tensorflow: {
+    name: 'TensorFlow / Keras',
+    role: { es: 'Redes Neuronales & Deep Learning', en: 'Neural Networks & Deep Learning' },
+    desc: {
+      es: 'Diseño y entrenamiento de redes neuronales convolucionales (ConvDAE sobre MNIST) evaluadas con métricas PSNR y SSIM.',
+      en: 'Design and training of convolutional neural networks (ConvDAE on MNIST) evaluated with PSNR and SSIM metrics.'
+    },
+    projects: [
+      { label: 'Ver Resultados ConvDAE', href: '#ai-workflow' }
+    ]
+  },
+  jupyter: {
+    name: 'Jupyter / ML',
+    role: { es: 'Ciencia de Datos & Experimentación', en: 'Data Science & Experimentation' },
+    desc: {
+      es: 'Notebooks reproducibles para reducción de dimensionalidad (PCA), clustering K-Means y clasificación supervisada.',
+      en: 'Reproducible notebooks for dimensionality reduction (PCA), K-Means clustering, and supervised classification.'
+    },
+    projects: [
+      { label: 'customer-segmentation-kmeans-pca', href: 'https://github.com/JDkinior/customer-segmentation-kmeans-pca', external: true },
+      { label: 'Tarea_Dimensionalidad_Clustering', href: 'https://github.com/JDkinior/Tarea_Dimensionalidad_Clustering', external: true },
+      { label: 'Tarea-Clasificacion-ML', href: 'https://github.com/JDkinior/Tarea-Clasificacion-ML', external: true }
+    ]
+  },
+  godot: {
+    name: 'Godot Engine 4 & GDScript',
+    role: { es: 'Motor de Videojuegos 3D', en: '3D Game Engine' },
+    desc: {
+      es: 'Motor de Proyecto Limbo (Windows y Android): mecánicas cooperativas de doble plano (Vivo/Fantasma), Jolt Physics 3D, Epic Online Services P2P y addons propios.',
+      en: 'Engine behind Proyecto Limbo (Windows & Android): dual-plane co-op mechanics (Living/Ghost), Jolt Physics 3D, Epic Online Services P2P, and custom addons.'
+    },
+    projects: [
+      { label: 'Proyecto Limbo (Showcase)', href: '#showcase-limbo' },
+      { label: 'proyecto-limbo (GitHub)', href: 'https://github.com/JDkinior/proyecto-limbo', external: true }
+    ]
+  },
+  blender: {
+    name: 'Blender',
+    role: { es: 'Modelado & Texturizado 3D', en: '3D Modeling & Texturing' },
+    desc: {
+      es: 'Creación y optimización de assets 3D, escenarios flotantes, props y materiales exportados hacia Godot Engine 4 para Proyecto Limbo.',
+      en: 'Creation and optimization of 3D assets, floating islands, props, and materials exported to Godot Engine 4 for Proyecto Limbo.'
+    },
+    projects: [
+      { label: 'Proyecto Limbo 3D', href: '#showcase-limbo' }
+    ]
+  },
+  threejs: {
+    name: 'Three.js / WebGL',
+    role: { es: 'Gráficos 3D en Navegador', en: 'Browser 3D Graphics' },
+    desc: {
+      es: 'Motor de partículas WebGL con morphing en tiempo real (Esfera, ADN, Gamepad, Escudo, Red Neuronal y Toroide) sincronizado con GSAP ScrollTrigger y Lenis en este portafolio.',
+      en: 'Real-time WebGL particle morphing engine (Sphere, DNA, Gamepad, Shield, Neural Net, Torus) synced with GSAP ScrollTrigger and Lenis in this portfolio.'
+    },
+    projects: [
+      { label: 'JDkinior.github.io', href: 'https://github.com/JDkinior/JDkinior.github.io', external: true }
+    ]
+  },
+  aws: {
+    name: 'AWS (Amazon Web Services)',
+    role: { es: 'Cloud Computing · Certificado 2026', en: 'Cloud Computing · Certified 2026' },
+    desc: {
+      es: 'Certificación oficial AWS Technical Essentials (noviembre 2026): cómputo EC2, almacenamiento S3, redes VPC e identidad/seguridad IAM.',
+      en: 'Official AWS Technical Essentials certification (Nov 2026): EC2 compute, S3 storage, VPC networking, and IAM security.'
+    },
+    projects: [
+      { label: 'Ver Certificado PDF', href: 'assets/cv/Certificado_AWS_Technical_Essentials.pdf', external: true },
+      { label: 'Trayectoria Cloud', href: '#about' }
+    ]
+  },
+  firebase: {
+    name: 'Firebase (Auth, Firestore, Storage)',
+    role: { es: 'Backend Serverless & Tiempo Real', en: 'Serverless & Real-Time Backend' },
+    desc: {
+      es: 'Autenticación Google/Email, sincronización en tiempo real multiperfil (Cuidador y Mascotas), reglas de seguridad Firestore y almacenamiento en MedDue.',
+      en: 'Google/Email authentication, real-time multi-profile sync (Caregiver & Pets), Firestore security rules, and storage in MedDue.'
+    },
+    projects: [
+      { label: 'MedDue (Showcase)', href: '#showcase-mediduo' },
+      { label: 'MedDue Web', href: 'https://jdkinior.github.io/MedDue/', external: true }
+    ]
+  },
+  mysql: {
+    name: 'MySQL / SQLite',
+    role: { es: 'Bases de Datos Relacionales', en: 'Relational Databases' },
+    desc: {
+      es: 'Modelado relacional, migraciones, índices y trazabilidad transaccional para inventarios, movimientos, órdenes de compra y auditorías en Invesoft y Gestión de Parches.',
+      en: 'Relational modeling, migrations, indexing, and transactional audit trails for inventory, movements, and purchase orders in Invesoft & Patch Management.'
+    },
+    projects: [
+      { label: 'Invesoft & Parches', href: '#showcase-security' }
+    ]
+  },
+  postgresql: {
+    name: 'PostgreSQL',
+    role: { es: 'Base de Datos Relacional Avanzada', en: 'Advanced Relational Database' },
+    desc: {
+      es: 'Diseño de esquemas normalizados, integridad referencial y consultas analíticas para sistemas web y backends estructurados.',
+      en: 'Normalized schema design, referential integrity, and analytical queries for structured backends and web systems.'
+    },
+    projects: [
+      { label: 'Invesoft / Arquitectura Backend', href: '#showcase-security' }
+    ]
+  },
+  linux: {
+    name: 'Linux Debian & Automatización',
+    role: { es: 'Sistemas Operativos & Scripting', en: 'Operating Systems & Scripting' },
+    desc: {
+      es: 'Administración de entornos Linux Debian, scripting de automatización y documentación técnica en zenityOS y servidores de desarrollo.',
+      en: 'Linux Debian environment administration, automation scripting, and system documentation in zenityOS and dev servers.'
+    },
+    projects: [
+      { label: 'zenityOS', href: 'https://github.com/JDkinior/zenityOS', external: true }
+    ]
+  },
+  docker: {
+    name: 'Docker',
+    role: { es: 'Contenedores & Despliegue', en: 'Containers & Deployment' },
+    desc: {
+      es: 'Empaquetado reproducible de entornos de desarrollo y servicios backend para mantener consistencia entre desarrollo y producción.',
+      en: 'Reproducible containerization of dev environments and backend services for consistent local-to-production parity.'
+    },
+    projects: [
+      { label: 'Flujo DevOps & Entrega', href: '#ai-workflow' }
+    ]
+  },
+  git: {
+    name: 'Git & GitHub',
+    role: { es: 'Control de Versiones & CI/Pages', en: 'Version Control & CI/Pages' },
+    desc: {
+      es: 'Más de 20 repositorios públicos, flujos con ramas limpias, despliegue estático en GitHub Pages (JDkinior.github.io, MedDue, kiniorlabs).',
+      en: '20+ public repositories, clean branching workflows, and static deployments via GitHub Pages (JDkinior.github.io, MedDue, kiniorlabs).'
+    },
+    projects: [
+      { label: 'Perfil GitHub', href: 'https://github.com/JDkinior', external: true },
+      { label: 'Catálogo Completo', href: '#projects' }
+    ]
   }
 };
 
 let currentLang = localStorage.getItem('jdkinior_lang') || 'es';
+let currentProjectFilter = 'all';
+let showAllRepos = false;
+let cachedRepos = [];
+let selectedSkillKey = null;
+
+const LANGUAGE_COLORS = {
+  Dart: '#00B4AB',
+  JavaScript: '#F7DF1E',
+  TypeScript: '#3178C6',
+  HTML: '#E34F26',
+  CSS: '#1572B6',
+  Java: '#ED8B00',
+  'C#': '#239120',
+  Python: '#3776AB',
+  'Jupyter Notebook': '#F37626',
+  PHP: '#777BB4',
+  Blade: '#F7523F',
+  GDScript: '#478CBF',
+  Shell: '#89e051'
+};
+
+const FALLBACK_REPOS = [
+  { name: 'MedDue', language: 'Dart', description: 'App móvil Flutter/Dart (MedDue v2.38) para gestión médica, alarmas offline, Groq AI chatbot y reportes PDF.', stargazers_count: 2, forks_count: 0, html_url: 'https://github.com/JDkinior/MediTime', domain: 'mobile' },
+  { name: 'proyecto-limbo', language: 'GDScript', description: 'Videojuego 3D cooperativo en Godot Engine 4 con Jolt Physics 3D, Epic Online Services P2P y Blender.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/proyecto-limbo', domain: 'gamedev' },
+  { name: 'Gesti-n-de-Parches', language: 'Blade', description: 'Plataforma Laravel de gestión de parches, inventario de sistemas y analítica operativa.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Gesti-n-de-Parches', domain: 'security' },
+  { name: 'P-gina-Web-Segura-con-Laravel-CSRF-', language: 'PHP', description: 'Implementación práctica de defensa contra ataques CSRF y seguridad aplicativa en Laravel.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/P-gina-Web-Segura-con-Laravel-CSRF-', domain: 'security' },
+  { name: 'customer-segmentation-kmeans-pca', language: 'Jupyter Notebook', description: 'Segmentación de clientes con aprendizaje no supervisado usando K-Means y PCA.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/customer-segmentation-kmeans-pca', domain: 'ai' },
+  { name: 'Tarea-Clasificacion-ML', language: 'Jupyter Notebook', description: 'Modelos de clasificación supervisada en Python y Jupyter Notebook.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Tarea-Clasificacion-ML', domain: 'ai' },
+  { name: 'Tarea_Dimensionalidad_Clustering', language: 'Jupyter Notebook', description: 'Análisis de dimensionalidad y algoritmos de clustering en Python.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Tarea_Dimensionalidad_Clustering', domain: 'ai' },
+  { name: 'PlataformaDK', language: 'JavaScript', description: 'Plataforma web interactiva con arquitectura modular en JavaScript.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/PlataformaDK', domain: 'web' },
+  { name: 'Tabordic-Taller-2-DSS', language: 'JavaScript', description: 'Proyecto de Diseño de Software (DSS) aplicando arquitectura limpia.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Tabordic-Taller-2-DSS', domain: 'web' },
+  { name: 'Profundizacion', language: 'Dart', description: 'Proyecto de profundización técnica en desarrollo móvil con Dart y Flutter.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Profundizacion', domain: 'mobile' },
+  { name: 'educaci-n', language: 'Dart', description: 'Aplicación educativa multiplataforma construida en Dart/Flutter.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/educaci-n', domain: 'mobile' },
+  { name: 'zenityOS', language: 'Shell', description: 'Documentación y utilidades de sistema enfocadas en automatización.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/zenityOS', domain: 'gamedev' },
+  { name: 'JDkinior.github.io', language: 'JavaScript', description: 'Portafolio 3D Scrollytelling con Three.js, GSAP ScrollTrigger y Lenis.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/JDkinior.github.io', domain: 'web' },
+  { name: 'kiniorlabs.github.io', language: 'HTML', description: 'Sitio web de laboratorio y experimentos de ingeniería de software.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/kiniorlabs.github.io', domain: 'web' },
+  { name: 'Tabordic-s', language: 'HTML', description: 'Maquetación web interactiva con enfoque responsivo.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/Tabordic-s', domain: 'web' },
+  { name: 'educacion', language: 'JavaScript', description: 'Módulo web educativo desarrollado en JavaScript.', stargazers_count: 0, forks_count: 0, html_url: 'https://github.com/JDkinior/educacion', domain: 'web' }
+];
+
+const REPO_DOMAIN_MAP = new Map(FALLBACK_REPOS.map(r => [r.name.toLowerCase(), r]));
+
+function classifyRepoDomain(repo) {
+  const known = REPO_DOMAIN_MAP.get(repo.name.toLowerCase());
+  if (known) return known.domain;
+  const lang = (repo.language || '').toLowerCase();
+  const n = repo.name.toLowerCase();
+  if (lang === 'dart') return 'mobile';
+  if (lang.includes('jupyter') || lang === 'python' || n.includes('ml') || n.includes('kmeans')) return 'ai';
+  if (n.includes('csrf') || n.includes('parch') || lang === 'php' || lang === 'blade') return 'security';
+  if (lang === 'gdscript' || n.includes('limbo') || n.includes('zenity')) return 'gamedev';
+  return 'web';
+}
 
 function setLanguage(lang) {
   currentLang = lang;
   localStorage.setItem('jdkinior_lang', lang);
-  
+  document.documentElement.lang = lang;
+
   document.querySelectorAll('[data-i18n]').forEach(el => {
     const key = el.getAttribute('data-i18n');
     if (translations[lang] && translations[lang][key]) {
@@ -163,527 +556,56 @@ function setLanguage(lang) {
   if (langToggleText) {
     langToggleText.textContent = lang === 'es' ? 'EN 🇺🇸' : 'ES 🇪🇸';
   }
-
-  if (window.lucide) {
-    window.lucide.createIcons();
-  }
+  if (selectedSkillKey) renderSkillDetail(selectedSkillKey);
+  if (cachedRepos.length) renderRepositories(cachedRepos);
+  if (window.lucide) window.lucide.createIcons();
 }
 
-// ==========================================
-// 2. THEME MANAGER (DARK / LIGHT MODE)
-// ==========================================
-let currentTheme = localStorage.getItem('jdkinior_theme') || 'dark';
-
-function applyTheme(theme) {
-  currentTheme = theme;
+function applyTheme(theme, scene3d) {
   localStorage.setItem('jdkinior_theme', theme);
-  const html = document.documentElement;
-
-  if (theme === 'dark') {
-    html.classList.add('dark');
-  } else {
-    html.classList.remove('dark');
-  }
+  const isDark = theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  if (scene3d) scene3d.setTheme(isDark);
 }
-
-function toggleTheme() {
-  const isDark = document.documentElement.classList.contains('dark');
-  applyTheme(isDark ? 'light' : 'dark');
-}
-
-// ==========================================
-// 3. ORGANIC DYNAMIC TRIANGULATION (ASYMMETRIC LIVING MESH + AMBIENT PARTICLES)
-// ==========================================
-function initTriangleCanvas() {
-  const canvas = document.getElementById('triangleCanvas');
-  if (!canvas) return;
-  const ctx = canvas.getContext('2d');
-
-  let width, height;
-  const spacing = window.innerWidth < 768 ? 52 : 68;
-  const rowHeight = spacing * Math.sqrt(3) / 2;
-  const interactionRadius = window.innerWidth < 768 ? 160 : 220;
-
-  let vertices = [];
-  let triangles = [];
-  let edges = [];
-
-  let mouseX = -2000;
-  let mouseY = -2000;
-  let easedMouseX = -2000;
-  let easedMouseY = -2000;
-
-  function initMesh() {
-    vertices = [];
-    triangles = [];
-    edges = [];
-    const edgeSet = new Set();
-
-    const cols = Math.ceil(width / spacing) + 3;
-    const rows = Math.ceil(height / rowHeight) + 3;
-
-    const grid = {};
-
-    for (let r = -1; r < rows; r++) {
-      grid[r] = {};
-      const y = r * rowHeight;
-      const xOffset = (r % 2 !== 0) ? spacing / 2 : 0;
-
-      for (let c = -1; c < cols; c++) {
-        // Random organic jitter for natural asymmetric triangles
-        const jx = (Math.random() - 0.5) * (spacing * 0.50);
-        const jy = (Math.random() - 0.5) * (rowHeight * 0.50);
-        const baseX = c * spacing + xOffset + jx;
-        const baseY = y + jy;
-
-        // ~35% of vertices act as visible ambient floating particles
-        const isAmbient = Math.random() < 0.35;
-        const ambientBaseAlpha = isAmbient ? (0.16 + Math.random() * 0.16) : 0;
-
-        const idx = vertices.length;
-        vertices.push({
-          baseX: baseX,
-          baseY: baseY,
-          x: baseX,
-          y: baseY,
-          isAmbient: isAmbient,
-          ambientBaseAlpha: ambientBaseAlpha,
-          twinkleSpeed: 0.0010 + Math.random() * 0.0016,
-          twinklePhase: Math.random() * Math.PI * 2,
-          radius: isAmbient ? (1.5 + Math.random() * 1.2) : 2.2,
-          mouseAlpha: 0,
-          targetMouseAlpha: 0,
-          pointAlpha: 0,
-          // Organic floating drift parameters
-          freqX: 0.0006 + Math.random() * 0.0009,
-          freqY: 0.0006 + Math.random() * 0.0009,
-          phaseX: Math.random() * Math.PI * 2,
-          phaseY: Math.random() * Math.PI * 2,
-          ampX: 7 + Math.random() * 9,
-          ampY: 7 + Math.random() * 9
-        });
-        grid[r][c] = idx;
-      }
-    }
-
-    for (let r = -1; r < rows - 1; r++) {
-      for (let c = -1; c < cols - 1; c++) {
-        if (
-          grid[r] && grid[r + 1] &&
-          grid[r][c] !== undefined && grid[r][c + 1] !== undefined &&
-          grid[r + 1][c] !== undefined && grid[r + 1][c + 1] !== undefined
-        ) {
-          const tl = grid[r][c];
-          const tr = grid[r][c + 1];
-          const bl = grid[r + 1][c];
-          const br = grid[r + 1][c + 1];
-
-          let tList;
-          if (r % 2 === 0) {
-            tList = [[tl, tr, bl], [tr, br, bl]];
-          } else {
-            tList = [[tl, tr, br], [tl, br, bl]];
-          }
-
-          tList.forEach(t => {
-            triangles.push(t);
-            for (let i = 0; i < 3; i++) {
-              const a = Math.min(t[i], t[(i + 1) % 3]);
-              const b = Math.max(t[i], t[(i + 1) % 3]);
-              const key = `${a}_${b}`;
-              if (!edgeSet.has(key)) {
-                edgeSet.add(key);
-                edges.push([a, b]);
-              }
-            }
-          });
-        }
-      }
-    }
-  }
-
-  function resize() {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
-    initMesh();
-  }
-
-  window.addEventListener('resize', resize);
-  resize();
-
-  function updateMouse(x, y) {
-    mouseX = x;
-    mouseY = y;
-  }
-
-  window.addEventListener('mousemove', (e) => {
-    updateMouse(e.clientX, e.clientY);
-  });
-
-  window.addEventListener('touchmove', (e) => {
-    if (e.touches && e.touches.length > 0) {
-      updateMouse(e.touches[0].clientX, e.touches[0].clientY);
-    }
-  }, { passive: true });
-
-  window.addEventListener('mouseleave', () => {
-    mouseX = -2000;
-    mouseY = -2000;
-  });
-
-  window.addEventListener('touchend', () => {
-    mouseX = -2000;
-    mouseY = -2000;
-  });
-
-  function render(time) {
-    ctx.clearRect(0, 0, width, height);
-
-    // Easing creates the smooth trailing delay
-    easedMouseX += (mouseX - easedMouseX) * 0.12;
-    easedMouseY += (mouseY - easedMouseY) * 0.12;
-
-    const isDark = document.documentElement.classList.contains('dark');
-
-    // 1. Update vertex positions and visibility (both ambient & mouse)
-    for (let i = 0; i < vertices.length; i++) {
-      const v = vertices[i];
-
-      // Smooth harmonic undulation
-      const floatX = Math.sin(time * v.freqX + v.phaseX) * v.ampX;
-      const floatY = Math.cos(time * v.freqY + v.phaseY) * v.ampY;
-      const curBaseX = v.baseX + floatX;
-      const curBaseY = v.baseY + floatY;
-
-      const dx = easedMouseX - curBaseX;
-      const dy = easedMouseY - curBaseY;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-
-      if (dist < interactionRadius) {
-        const factor = 1 - dist / interactionRadius;
-        v.targetMouseAlpha = Math.pow(factor, 1.2);
-        // Subtle organic deflection towards cursor
-        const pull = factor * 11;
-        v.x += (curBaseX + (dx / (dist || 1)) * pull - v.x) * 0.15;
-        v.y += (curBaseY + (dy / (dist || 1)) * pull - v.y) * 0.15;
-      } else {
-        // Smoothly resets to floating base when away from cursor
-        v.targetMouseAlpha = 0;
-        v.x += (curBaseX - v.x) * 0.15;
-        v.y += (curBaseY - v.y) * 0.15;
-      }
-
-      // Smooth decay / delay for mouse interaction
-      v.mouseAlpha += (v.targetMouseAlpha - v.mouseAlpha) * 0.10;
-
-      // Ambient particle gentle breathing / twinkling at low intensity
-      let ambientAlpha = 0;
-      if (v.isAmbient) {
-        const twinkle = (Math.sin(time * v.twinkleSpeed + v.twinklePhase) + 1) * 0.5;
-        ambientAlpha = v.ambientBaseAlpha * (0.65 + 0.35 * twinkle);
-      }
-
-      // Point overall alpha (ambient when far, intense when hovered)
-      v.pointAlpha = Math.max(ambientAlpha, v.mouseAlpha);
-    }
-
-    // 2. Draw Asymmetric Triangles (Surfaces) - only where mouse is active!
-    for (let i = 0; i < triangles.length; i++) {
-      const [i1, i2, i3] = triangles[i];
-      const v1 = vertices[i1];
-      const v2 = vertices[i2];
-      const v3 = vertices[i3];
-
-      const minMouseAlpha = Math.min(v1.mouseAlpha, v2.mouseAlpha, v3.mouseAlpha);
-      if (minMouseAlpha > 0.03) {
-        ctx.beginPath();
-        ctx.moveTo(v1.x, v1.y);
-        ctx.lineTo(v2.x, v2.y);
-        ctx.lineTo(v3.x, v3.y);
-        ctx.closePath();
-
-        ctx.fillStyle = isDark
-          ? `rgba(16, 185, 129, ${minMouseAlpha * 0.22})`
-          : `rgba(52, 211, 153, ${minMouseAlpha * 0.18})`;
-        ctx.fill();
-      }
-    }
-
-    // 3. Draw Connecting Edges - only where mouse is active!
-    for (let i = 0; i < edges.length; i++) {
-      const [i1, i2] = edges[i];
-      const v1 = vertices[i1];
-      const v2 = vertices[i2];
-
-      const edgeMouseAlpha = Math.min(v1.mouseAlpha, v2.mouseAlpha);
-      if (edgeMouseAlpha > 0.02) {
-        ctx.beginPath();
-        ctx.moveTo(v1.x, v1.y);
-        ctx.lineTo(v2.x, v2.y);
-        ctx.strokeStyle = isDark
-          ? `rgba(52, 211, 153, ${edgeMouseAlpha * 0.75})`
-          : `rgba(16, 185, 129, ${edgeMouseAlpha * 0.70})`;
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-
-    // 4. Draw Points (Ambient floating particles + High-intensity active vertices)
-    for (let i = 0; i < vertices.length; i++) {
-      const v = vertices[i];
-      if (v.pointAlpha > 0.02) {
-        ctx.beginPath();
-        ctx.arc(v.x, v.y, v.radius, 0, Math.PI * 2);
-
-        if (v.mouseAlpha > 0.2) {
-          // Intense active state near cursor
-          ctx.fillStyle = isDark
-            ? `rgba(110, 231, 183, ${v.pointAlpha})`
-            : `rgba(5, 150, 105, ${v.pointAlpha})`;
-          ctx.shadowColor = isDark
-            ? 'rgba(52, 211, 153, 0.8)'
-            : 'rgba(16, 185, 129, 0.6)';
-          ctx.shadowBlur = 6 * v.mouseAlpha;
-          ctx.fill();
-          ctx.shadowBlur = 0;
-        } else {
-          // Subtle ambient floating particle state
-          ctx.fillStyle = isDark
-            ? `rgba(110, 231, 183, ${v.pointAlpha})`
-            : `rgba(16, 185, 129, ${v.pointAlpha})`;
-          ctx.fill();
-        }
-      }
-    }
-
-    requestAnimationFrame(render);
-  }
-
-  requestAnimationFrame(render);
-}
-
-// ==========================================
-// 4. SCROLL PROGRESS & REVEAL ANIMATIONS
-// ==========================================
-function initScrollFeatures() {
-  const progressBar = document.getElementById('scrollProgressBar');
-  const backToTopBtn = document.getElementById('backToTopBtn');
-  const progressCircle = backToTopBtn ? backToTopBtn.querySelector('.progress-circle') : null;
-  const circumference = 2 * Math.PI * 23;
-
-  if (progressCircle) {
-    progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
-    progressCircle.style.strokeDashoffset = `${circumference}`;
-  }
-
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.scrollY || document.documentElement.scrollTop;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) : 0;
-
-    if (progressBar) {
-      progressBar.style.width = `${scrollPercent * 100}%`;
-    }
-
-    if (backToTopBtn) {
-      if (scrollTop > 250) {
-        backToTopBtn.classList.add('visible');
-      } else {
-        backToTopBtn.classList.remove('visible');
-      }
-
-      if (progressCircle) {
-        const offset = circumference - scrollPercent * circumference;
-        progressCircle.style.strokeDashoffset = offset;
-      }
-    }
-
-    const sections = document.querySelectorAll('section[id]');
-    const navLinks = document.querySelectorAll('nav a[href^="#"]');
-    let currentSectionId = '';
-
-    sections.forEach(section => {
-      const sectionTop = section.offsetTop - 140;
-      const sectionHeight = section.offsetHeight;
-      if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
-        currentSectionId = section.getAttribute('id');
-      }
-    });
-
-    navLinks.forEach(link => {
-      if (link.getAttribute('href') === `#${currentSectionId}`) {
-        link.classList.add('text-emerald-500', 'font-semibold');
-      } else {
-        link.classList.remove('text-emerald-500', 'font-semibold');
-      }
-    });
-  });
-
-  if (backToTopBtn) {
-    backToTopBtn.addEventListener('click', () => {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-  }
-
-  const revealElements = document.querySelectorAll('.reveal');
-  const revealObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('active');
-      }
-    });
-  }, {
-    root: null,
-    threshold: 0.08,
-    rootMargin: '0px 0px -20px 0px'
-  });
-
-  revealElements.forEach(el => revealObserver.observe(el));
-
-  initCardInteractions();
-}
-
-function initCardInteractions() {
-  const cards = document.querySelectorAll('.glass-card');
-
-  cards.forEach(card => {
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-
-      card.style.setProperty('--mouse-x', `${x}px`);
-      card.style.setProperty('--mouse-y', `${y}px`);
-
-      const centerX = rect.width / 2;
-      const centerY = rect.height / 2;
-      const rotateX = ((y - centerY) / centerY) * -4;
-      const rotateY = ((x - centerX) / centerX) * 4;
-
-      card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-5px)`;
-    });
-
-    card.addEventListener('mouseleave', () => {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) translateY(0px)';
-    });
-  });
-}
-
-// ==========================================
-// 5. GITHUB REST API SERVICE (REAL DATA)
-// ==========================================
-const GITHUB_USERNAME = 'JDkinior';
-
-const LANGUAGE_COLORS = {
-  Dart: '#00B4AB',
-  JavaScript: '#F7DF1E',
-  TypeScript: '#3178C6',
-  HTML: '#E34F26',
-  CSS: '#1572B6',
-  Java: '#ED8B00',
-  'C#': '#239120',
-  Python: '#3776AB',
-  Shell: '#89e051',
-  Vue: '#41B883',
-  Other: '#10b981'
-};
-
-const FALLBACK_REPOS = [
-  {
-    name: "MediTime",
-    description: "Aplicación móvil desarrollada en Flutter/Dart para la gestión y recordatorio inteligente de recetas médicas y tratamientos.",
-    html_url: "https://github.com/JDkinior/MediTime",
-    language: "Dart",
-    stargazers_count: 2,
-    forks_count: 0,
-    topics: ["flutter", "dart", "healthcare", "mobile-app"],
-    updated_at: "2026-08-20T12:00:00Z",
-    featured: true
-  },
-  {
-    name: "Tabordic-Taller-2-DSS",
-    description: "Proyecto de desarrollo de software y arquitectura de sistemas con buenas prácticas de ingeniería.",
-    html_url: "https://github.com/JDkinior/Tabordic-Taller-2-DSS",
-    language: "JavaScript",
-    stargazers_count: 0,
-    forks_count: 0,
-    topics: ["javascript", "software-design", "clean-code"],
-    updated_at: "2026-07-15T12:00:00Z",
-    featured: false
-  },
-  {
-    name: "Tabordic-s",
-    description: "Componente web y maquetación interactiva con enfoque responsivo y accesible.",
-    html_url: "https://github.com/JDkinior/Tabordic-s",
-    language: "HTML",
-    stargazers_count: 0,
-    forks_count: 0,
-    topics: ["html5", "css3", "web"],
-    updated_at: "2026-06-10T12:00:00Z",
-    featured: false
-  },
-  {
-    name: "zenityOS",
-    description: "Sistema y utilidades de automatización con enfoque en rendimiento y desarrollo estructurado.",
-    html_url: "https://github.com/JDkinior/zenityOS",
-    language: "Shell",
-    stargazers_count: 0,
-    forks_count: 0,
-    topics: ["automation", "os", "devops"],
-    updated_at: "2026-05-18T12:00:00Z",
-    featured: false
-  }
-];
 
 async function loadGitHubData() {
   try {
-    const userRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}`);
-    let userData = { public_repos: 21, followers: 0, following: 0 };
-    if (userRes.ok) {
-      userData = await userRes.json();
-    }
+    const reposRes = await fetch('https://api.github.com/users/JDkinior/repos?sort=updated&per_page=100');
+    if (!reposRes.ok) throw new Error('Rate limited');
+    const apiRepos = await reposRes.json();
 
-    const reposRes = await fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=100`);
-    let repos = [];
-    if (reposRes.ok) {
-      repos = await reposRes.json();
-    } else {
-      repos = FALLBACK_REPOS;
-    }
-
-    let totalStars = 0;
-    const languageCounts = {};
-
-    repos.forEach(repo => {
-      totalStars += repo.stargazers_count || 0;
-      if (repo.language) {
-        languageCounts[repo.language] = (languageCounts[repo.language] || 0) + 1;
-      }
+    const merged = apiRepos.map(repo => {
+      const fb = REPO_DOMAIN_MAP.get(repo.name.toLowerCase());
+      return {
+        ...repo,
+        description: repo.description || (fb ? fb.description : 'Proyecto de ingeniería de software por JDkinior.'),
+        language: repo.language || (fb ? fb.language : 'Software'),
+        domain: classifyRepoDomain(repo)
+      };
     });
 
-    renderStats(userData.public_repos || repos.length, totalStars, userData.followers || 0);
-    renderLanguages(languageCounts);
-    renderRepositories(repos);
-
-  } catch (error) {
-    console.error('Error loading GitHub data:', error);
-    renderStats(21, 2, 0);
-    renderLanguages({ Dart: 4, JavaScript: 8, HTML: 5, Java: 2, CSS: 2 });
+    const langCounts = {};
+    merged.forEach(r => {
+      if (r.language && r.language !== 'Software') {
+        langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+      }
+    });
+    cachedRepos = merged;
+    renderLanguages(langCounts);
+    renderRepositories(merged);
+  } catch {
+    cachedRepos = FALLBACK_REPOS;
+    const langCounts = {};
+    FALLBACK_REPOS.forEach(r => {
+      langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+    });
+    renderLanguages(langCounts);
     renderRepositories(FALLBACK_REPOS);
   }
 }
 
-function renderStats(reposCount, totalStars, followers) {
-  const r = document.getElementById('statTotalRepos');
-  const s = document.getElementById('statTotalStars');
-  const f = document.getElementById('statTotalFollowers');
-  if (r) r.textContent = reposCount;
-  if (s) s.textContent = totalStars;
-  if (f) f.textContent = followers;
-}
-
 function renderLanguages(langCounts) {
-  const total = Object.values(langCounts).reduce((a, b) => a + b, 0);
+  const total = Object.values(langCounts).reduce((a, b) => a + b, 0) || 1;
   const container = document.getElementById('githubLangsBreakdown');
   const barContainer = document.getElementById('langProgressBar');
   if (!container || !barContainer) return;
@@ -691,27 +613,24 @@ function renderLanguages(langCounts) {
   container.innerHTML = '';
   barContainer.innerHTML = '';
 
-  const sortedLangs = Object.entries(langCounts).sort((a, b) => b[1] - a[1]);
-
-  sortedLangs.slice(0, 5).forEach(([lang, count]) => {
-    const percentage = ((count / total) * 100).toFixed(1);
+  Object.entries(langCounts).sort((a, b) => b[1] - a[1]).slice(0, 6).forEach(([lang, count]) => {
+    const pct = ((count / total) * 100).toFixed(1);
     const color = LANGUAGE_COLORS[lang] || '#10b981';
 
-    const segment = document.createElement('div');
-    segment.style.width = `${percentage}%`;
-    segment.style.backgroundColor = color;
-    segment.title = `${lang}: ${percentage}%`;
-    segment.className = 'h-full transition-all duration-700';
-    barContainer.appendChild(segment);
+    const seg = document.createElement('div');
+    seg.style.width = `${pct}%`;
+    seg.style.backgroundColor = color;
+    seg.title = `${lang}: ${pct}%`;
+    barContainer.appendChild(seg);
 
     const item = document.createElement('div');
-    item.className = 'flex items-center justify-between p-2.5 rounded-xl bg-slate-500/5 border border-emerald-500/20 text-xs';
+    item.className = 'flex items-center justify-between p-2.5 rounded-xl accent-box text-xs';
     item.innerHTML = `
-      <div class="flex items-center space-x-2.5">
-        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${color}"></span>
+      <div class="flex items-center space-x-2">
+        <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background-color: ${color}"></span>
         <span class="font-medium">${lang}</span>
       </div>
-      <span class="font-mono text-emerald-500 font-semibold">${percentage}%</span>
+      <span class="font-mono accent-text font-semibold">${pct}%</span>
     `;
     container.appendChild(item);
   });
@@ -719,193 +638,633 @@ function renderLanguages(langCounts) {
 
 function renderRepositories(repos) {
   const grid = document.getElementById('githubProjectsGrid');
+  const toggleBtn = document.getElementById('toggleAllReposBtn');
   if (!grid) return;
+
+  const filtered = repos.filter(repo =>
+    currentProjectFilter === 'all' || classifyRepoDomain(repo) === currentProjectFilter
+  );
+
+  const sorted = [...filtered].sort((a, b) => (b.stargazers_count || 0) - (a.stargazers_count || 0));
+  const visible = sorted.slice(0, showAllRepos ? sorted.length : 9);
+
   grid.innerHTML = '';
-
-  const sorted = [...repos].sort((a, b) => {
-    if (a.name.toLowerCase() === 'meditime') return -1;
-    if (b.name.toLowerCase() === 'meditime') return 1;
-    return (b.stargazers_count || 0) - (a.stargazers_count || 0);
-  });
-
-  const displayRepos = sorted.slice(0, 6);
-
-  displayRepos.forEach(repo => {
-    const isFeatured = repo.name.toLowerCase() === 'meditime';
-    const langColor = LANGUAGE_COLORS[repo.language] || '#34d399';
-    const desc = repo.description || 'Proyecto de desarrollo de software desarrollado por JDkinior.';
-    
-    const card = document.createElement('div');
-    card.className = `glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6 ${
-      isFeatured ? 'border-emerald-500/50 md:col-span-2 shadow-lg' : ''
-    }`;
-
-    let topicsHtml = '';
-    if (repo.topics && repo.topics.length > 0) {
-      topicsHtml = repo.topics.slice(0, 4).map(t => 
-        `<span class="px-2.5 py-0.5 rounded-md bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-600 dark:text-emerald-300">#${t}</span>`
-      ).join(' ');
-    }
-
+  visible.forEach(repo => {
+    const langColor = LANGUAGE_COLORS[repo.language] || '#10b981';
+    const domain = classifyRepoDomain(repo);
+    const card = document.createElement('article');
+    card.className = 'glass-card rounded-2xl p-6 flex flex-col justify-between space-y-4';
     card.innerHTML = `
-      <div class="space-y-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center space-x-2">
-            ${isFeatured ? `
-              <span class="px-3 py-1 rounded-full badge-emerald text-xs font-semibold flex items-center space-x-1.5">
-                <i data-lucide="sparkles" class="w-3.5 h-3.5 text-emerald-500"></i>
-                <span>Proyecto Destacado</span>
-              </span>
-            ` : `
-              <span class="px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-xs font-mono">
-                Public Repo
-              </span>
-            `}
-          </div>
-
-          <div class="flex items-center space-x-3 text-xs text-slate-400 font-mono">
-            <span class="flex items-center space-x-1"><i data-lucide="star" class="w-3.5 h-3.5 text-yellow-400 fill-yellow-400"></i> <span>${repo.stargazers_count || 0}</span></span>
-            <span class="flex items-center space-x-1"><i data-lucide="git-fork" class="w-3.5 h-3.5"></i> <span>${repo.forks_count || 0}</span></span>
+      <div class="space-y-3">
+        <div class="flex items-center justify-between gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded-full accent-box font-mono accent-text uppercase">${domain}</span>
+          <div class="flex items-center space-x-3 font-mono opacity-75">
+            <span class="flex items-center space-x-1"><i data-lucide="star" class="w-3.5 h-3.5 text-amber-400"></i><span>${repo.stargazers_count || 0}</span></span>
+            <span class="flex items-center space-x-1"><i data-lucide="git-fork" class="w-3.5 h-3.5"></i><span>${repo.forks_count || 0}</span></span>
           </div>
         </div>
-
-        <h3 class="text-xl sm:text-2xl font-bold transition-colors">
-          ${repo.name}
-        </h3>
-
-        <p class="text-xs sm:text-sm leading-relaxed opacity-85">
-          ${desc}
-        </p>
-
-        ${topicsHtml ? `<div class="flex flex-wrap gap-1.5 pt-1">${topicsHtml}</div>` : ''}
+        <h4 class="text-base font-bold break-words">${repo.name}</h4>
+        <p class="text-xs leading-relaxed opacity-80">${repo.description || 'Proyecto de ingeniería de software.'}</p>
       </div>
-
-      <div class="pt-4 border-t border-slate-500/15 flex items-center justify-between">
-        <div class="flex items-center space-x-2 text-xs font-medium">
-          <span class="w-3 h-3 rounded-full" style="background-color: ${langColor}"></span>
+      <div class="pt-3 border-t accent-border flex items-center justify-between text-xs">
+        <span class="flex items-center space-x-2 font-medium">
+          <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${langColor}"></span>
           <span>${repo.language || 'Software'}</span>
-        </div>
-
-        <a href="${repo.html_url}" target="_blank" class="px-4 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500 hover:text-white border border-emerald-500/30 text-xs font-semibold transition-all flex items-center space-x-1.5">
-          <span>Ver en GitHub</span>
+        </span>
+        <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="font-semibold accent-text hover:underline inline-flex items-center space-x-1">
+          <span>${translations[currentLang].proj_view_repo}</span>
           <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
         </a>
       </div>
     `;
-
     grid.appendChild(card);
   });
 
-  if (window.lucide) {
-    window.lucide.createIcons();
+  if (toggleBtn) {
+    if (sorted.length > 9) {
+      toggleBtn.classList.remove('hidden');
+      toggleBtn.textContent = showAllRepos
+        ? translations[currentLang].proj_show_less
+        : `${translations[currentLang].proj_show_all} (${sorted.length})`;
+    } else {
+      toggleBtn.classList.add('hidden');
+    }
   }
 
-  initCardInteractions();
+  initCardTiltAndSpotlight();
+  if (window.lucide) window.lucide.createIcons();
 }
 
 // ==========================================
-// 6. TERMINAL CODE ANIMATION (HERO)
+// LOOPING NAVBAR TYPEWRITER + LINE-BY-LINE TERMINAL
 // ==========================================
-const terminalCodeSnippet = `const developer = {
-  name: "JDkinior",
-  role: "Full-Stack & Mobile Developer",
-  focus: ["Flutter", "Dart", "Node.js", "Java", "C#"],
-  status: "🟢 Available for Opportunities & Internships",
-  location: "Colombia",
-  passion: "Clean Architecture & High-Performance Apps"
-};`;
+function initBrandTypewriterLoop() {
+  const target = document.getElementById('brandTypewriter');
+  if (!target) return;
 
-function initTerminal() {
-  const terminalContent = document.getElementById('terminalCode');
-  if (!terminalContent) return;
-  terminalContent.textContent = terminalCodeSnippet;
+  const word = 'JDkinior';
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    target.textContent = word;
+    return;
+  }
+
+  let charCount = word.length;
+  let deleting = true;
+
+  function step() {
+    if (deleting) {
+      charCount--;
+      target.textContent = word.slice(0, Math.max(0, charCount));
+      if (charCount <= 0) {
+        deleting = false;
+        setTimeout(step, 350);
+      } else {
+        setTimeout(step, 75);
+      }
+    } else {
+      charCount++;
+      target.textContent = word.slice(0, charCount);
+      if (charCount >= word.length) {
+        deleting = true;
+        setTimeout(step, 2000);
+      } else {
+        setTimeout(step, 115);
+      }
+    }
+  }
+
+  setTimeout(step, 1600);
 }
 
-// ==========================================
-// 7. UTILITIES
-// ==========================================
-function copyEmail(email) {
-  navigator.clipboard.writeText(email).then(() => {
-    showToast(translations[currentLang].contact_toast);
-  }).catch(err => {
-    console.error('Error copying email:', err);
+function initTerminalTyping() {
+  const el = document.getElementById('terminalCode');
+  if (!el) return;
+
+  const lines = [
+    'const developer = {',
+    '  name: "Jorge Delgado (JDkinior)",',
+    '  degree: "Ing. Sistemas y Computación",',
+    '  cloud: "AWS Technical Essentials 2026",',
+    '  stack: ["Flutter", "Laravel 12", "Godot 4", "Python"],',
+    '  ai: ["Groq LLM", "ConvDAE", "Agents & MCP"]',
+    '};'
+  ];
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    el.textContent = lines.join('\n');
+    return;
+  }
+
+  let lineIdx = 0;
+  let charIdx = 0;
+  let completedLines = [];
+
+  function typeNext() {
+    if (lineIdx >= lines.length) {
+      setTimeout(() => {
+        lineIdx = 0;
+        charIdx = 0;
+        completedLines = [];
+        el.textContent = '';
+        typeNext();
+      }, 4200);
+      return;
+    }
+
+    const currentLine = lines[lineIdx];
+    charIdx += 2;
+    const partial = currentLine.slice(0, charIdx);
+    el.textContent = [...completedLines, partial].join('\n');
+
+    if (charIdx >= currentLine.length) {
+      completedLines.push(currentLine);
+      lineIdx++;
+      charIdx = 0;
+      setTimeout(typeNext, 220);
+    } else {
+      setTimeout(typeNext, 28);
+    }
+  }
+
+  el.textContent = '';
+  typeNext();
+}
+
+function initCustomCursor() {
+  const dot = document.getElementById('cursorDot');
+  const ring = document.getElementById('cursorRing');
+  if (!dot || !ring) return;
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  let mouseX = -100, mouseY = -100;
+  let ringX = -100, ringY = -100;
+  let visible = false;
+
+  window.addEventListener('pointermove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    if (!visible) {
+      visible = true;
+      dot.style.opacity = '1';
+      ring.style.opacity = '1';
+    }
+    dot.style.transform = `translate3d(${mouseX - 3.5}px, ${mouseY - 3.5}px, 0)`;
+
+    const interactive = e.target.closest('a, button, .glass-card, .lightbox-trigger, video');
+    ring.classList.toggle('is-hover', Boolean(interactive));
+  }, { passive: true });
+
+  window.addEventListener('pointerdown', () => ring.classList.add('is-down'));
+  window.addEventListener('pointerup', () => ring.classList.remove('is-down'));
+  document.addEventListener('mouseleave', () => {
+    visible = false;
+    dot.style.opacity = '0';
+    ring.style.opacity = '0';
   });
+
+  function updateRing() {
+    ringX += (mouseX - ringX) * 0.16;
+    ringY += (mouseY - ringY) * 0.16;
+    const size = ring.classList.contains('is-hover') ? 25 : (ring.classList.contains('is-down') ? 12 : 17);
+    ring.style.transform = `translate3d(${ringX - size}px, ${ringY - size}px, 0)`;
+    requestAnimationFrame(updateRing);
+  }
+  requestAnimationFrame(updateRing);
+}
+
+function initCardTiltAndSpotlight() {
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  document.querySelectorAll('.glass-card:not(.showcase-shell)').forEach(card => {
+    if (card.dataset.tiltBound) return;
+    card.dataset.tiltBound = '1';
+
+    card.addEventListener('pointermove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      card.style.setProperty('--mouse-x', `${x}px`);
+      card.style.setProperty('--mouse-y', `${y}px`);
+      const rx = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+      const ry = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+      card.style.transform = `perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-3px)`;
+    });
+
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+}
+
+// ==========================================
+// SCROLL-TRIGGERED VIDEO AUTOPLAY + CAROUSELS + SKILL DETAILS
+// ==========================================
+function initScrollAutoplayVideos() {
+  const videos = document.querySelectorAll('video.scroll-autoplay-video');
+  if (!videos.length) return;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      const video = entry.target;
+      if (reduced) return;
+      if (entry.isIntersecting) {
+        video.muted = true;
+        if (video.readyState === 0) video.load();
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {});
+        }
+      } else if (!video.paused) {
+        video.pause();
+      }
+    });
+  }, { threshold: 0.25 });
+
+  videos.forEach(v => {
+    v.muted = true;
+    observer.observe(v);
+  });
+}
+
+function initMedDueCarousel() {
+  const imgs = document.querySelectorAll('#showcase-mediduo .carousel-img');
+  const dots = document.querySelectorAll('#medDots button');
+  const prev = document.getElementById('medPrevBtn');
+  const next = document.getElementById('medNextBtn');
+  if (!imgs.length) return;
+
+  let idx = 0;
+  function show(i) {
+    idx = (i + imgs.length) % imgs.length;
+    imgs.forEach((img, k) => img.classList.toggle('active', k === idx));
+    dots.forEach((d, k) => {
+      d.classList.toggle('accent-dot-bg', k === idx);
+      d.classList.toggle('accent-dot-muted', k !== idx);
+    });
+  }
+
+  if (prev) prev.addEventListener('click', () => show(idx - 1));
+  if (next) next.addEventListener('click', () => show(idx + 1));
+  dots.forEach(d => d.addEventListener('click', () => show(Number(d.dataset.slide))));
+}
+
+function initInvesoftGallery() {
+  const mainShot = document.getElementById('invesoftMainShot');
+  const thumbs = document.querySelectorAll('.invesoft-thumb');
+  if (!mainShot || !thumbs.length) return;
+
+  thumbs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const src = btn.getAttribute('data-invesoft-shot');
+      const cap = btn.getAttribute('data-caption');
+      if (src) mainShot.setAttribute('src', src);
+      if (cap) mainShot.setAttribute('data-caption', cap);
+      thumbs.forEach(t => {
+        const active = t === btn;
+        t.classList.toggle('opacity-100', active);
+        t.classList.toggle('opacity-70', !active);
+      });
+    });
+  });
+}
+
+function renderSkillDetail(skillKey) {
+  const data = SKILL_DETAILS[skillKey];
+  const panel = document.getElementById('skillDetailPanel');
+  const titleEl = document.getElementById('skillDetailTitle');
+  const roleEl = document.getElementById('skillDetailRole');
+  const descEl = document.getElementById('skillDetailDesc');
+  const projsEl = document.getElementById('skillDetailProjects');
+  if (!data || !panel || !titleEl || !roleEl || !descEl || !projsEl) return;
+
+  roleEl.textContent = data.role[currentLang] || data.role.es;
+  titleEl.textContent = data.name;
+  descEl.textContent = data.desc[currentLang] || data.desc.es;
+  projsEl.innerHTML = '';
+
+  data.projects.forEach(p => {
+    const a = document.createElement('a');
+    a.href = p.href;
+    a.className = 'btn-press px-3.5 py-1.5 rounded-xl accent-box text-xs font-semibold accent-text inline-flex items-center space-x-1.5';
+    if (p.external) {
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    }
+    a.innerHTML = `<span>${p.label}</span><i data-lucide="${p.external ? 'external-link' : 'arrow-up-right'}" class="w-3.5 h-3.5"></i>`;
+    projsEl.appendChild(a);
+  });
+
+  panel.classList.remove('hidden');
+  if (window.lucide) window.lucide.createIcons();
+}
+
+function setupInteractiveSkills() {
+  const buttons = document.querySelectorAll('.skill-filter-btn');
+  const cards = document.querySelectorAll('.skill-card');
+  const panel = document.getElementById('skillDetailPanel');
+  const closeBtn = document.getElementById('closeSkillDetailBtn');
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-skill-filter');
+      buttons.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-skill-filter') === filter));
+      cards.forEach(card => {
+        const cats = card.getAttribute('data-category') || '';
+        card.style.display = filter === 'all' || cats.includes(filter) ? 'flex' : 'none';
+      });
+    });
+  });
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const key = card.getAttribute('data-skill');
+      if (!key) return;
+
+      if (selectedSkillKey === key && panel && !panel.classList.contains('hidden')) {
+        selectedSkillKey = null;
+        panel.classList.add('hidden');
+        card.classList.remove('is-selected');
+        card.setAttribute('aria-pressed', 'false');
+        return;
+      }
+
+      selectedSkillKey = key;
+      cards.forEach(c => {
+        const active = c === card;
+        c.classList.toggle('is-selected', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
+      renderSkillDetail(key);
+    });
+  });
+
+  if (closeBtn && panel) {
+    closeBtn.addEventListener('click', () => {
+      selectedSkillKey = null;
+      panel.classList.add('hidden');
+      cards.forEach(c => {
+        c.classList.remove('is-selected');
+        c.setAttribute('aria-pressed', 'false');
+      });
+    });
+  }
+}
+
+function initLightbox() {
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightboxImg');
+  const lbCap = document.getElementById('lightboxCaption');
+  const lbClose = document.getElementById('lightboxClose');
+  if (!lb || !lbImg) return;
+
+  function open(src, caption, alt) {
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    if (lbCap) lbCap.textContent = caption || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+  }
+
+  function close() {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+  }
+
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('.lightbox-trigger');
+    if (trigger) {
+      open(trigger.getAttribute('src'), trigger.getAttribute('data-caption'), trigger.getAttribute('alt'));
+    }
+  });
+
+  if (lbClose) lbClose.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && lb.classList.contains('open')) close(); });
 }
 
 function showToast(message) {
   const toast = document.getElementById('toast');
+  if (!toast) return;
   toast.textContent = message;
   toast.classList.add('show');
-  setTimeout(() => {
-    toast.classList.remove('show');
-  }, 3500);
+  setTimeout(() => toast.classList.remove('show'), 3200);
 }
 
-function filterSkills(category) {
-  const cards = document.querySelectorAll('.skill-card');
-  const buttons = document.querySelectorAll('.filter-btn');
-
+function setupProjectFilters() {
+  const buttons = document.querySelectorAll('.proj-filter-btn');
   buttons.forEach(btn => {
-    if (btn.getAttribute('data-filter') === category) {
-      btn.classList.add('bg-emerald-500/20', 'text-emerald-500', 'border-emerald-500/50');
-      btn.classList.remove('opacity-70', 'border-transparent');
-    } else {
-      btn.classList.remove('bg-emerald-500/20', 'text-emerald-500', 'border-emerald-500/50');
-      btn.classList.add('opacity-70', 'border-transparent');
-    }
-  });
-
-  cards.forEach(card => {
-    const cat = card.getAttribute('data-category');
-    if (category === 'all' || cat.includes(category)) {
-      card.style.display = 'flex';
-    } else {
-      card.style.display = 'none';
-    }
-  });
-}
-
-function setupMobileMenu() {
-  const toggleBtn = document.getElementById('mobileMenuBtn');
-  const mobileMenu = document.getElementById('mobileMenu');
-  if (!toggleBtn || !mobileMenu) return;
-
-  toggleBtn.addEventListener('click', () => {
-    mobileMenu.classList.toggle('hidden');
-  });
-
-  mobileMenu.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      mobileMenu.classList.add('hidden');
+    btn.addEventListener('click', () => {
+      currentProjectFilter = btn.getAttribute('data-project-filter') || 'all';
+      showAllRepos = false;
+      buttons.forEach(b => b.classList.toggle('is-active', b.getAttribute('data-project-filter') === currentProjectFilter));
+      renderRepositories(cachedRepos);
     });
   });
+
+  const toggleBtn = document.getElementById('toggleAllReposBtn');
+  if (toggleBtn) {
+    toggleBtn.addEventListener('click', () => {
+      showAllRepos = !showAllRepos;
+      renderRepositories(cachedRepos);
+    });
+  }
 }
 
-// ==========================================
-// 8. INITIALIZATION
-// ==========================================
+function initScrollytelling(scene3d) {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const gsap = window.gsap;
+  const ScrollTrigger = window.ScrollTrigger;
+  let lenis = null;
+
+  if (!prefersReducedMotion && window.Lenis && gsap && ScrollTrigger) {
+    gsap.registerPlugin(ScrollTrigger);
+    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.5 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((time) => {
+      lenis.raf(time * 1000);
+      scene3d.tick(time);
+    });
+    gsap.ticker.lagSmoothing(0);
+  } else {
+    document.documentElement.classList.add('no-lenis');
+    if (gsap && ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.ticker.add((time) => { if (!prefersReducedMotion) scene3d.tick(time); });
+    }
+    scene3d.renderOnce();
+  }
+
+  if (!prefersReducedMotion && gsap && ScrollTrigger) {
+    gsap.from('.hero-anim', {
+      y: 26, scale: 0.96, opacity: 0, duration: 0.65, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity'
+    });
+
+    ScrollTrigger.batch('.stagger-item', {
+      start: 'top 88%',
+      once: true,
+      onEnter: (batch) => {
+        gsap.fromTo(batch, { y: 26, scale: 0.96, opacity: 0 }, {
+          y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity'
+        });
+      }
+    });
+
+    document.querySelectorAll('.parallax-media').forEach(el => {
+      gsap.to(el, {
+        y: -14,
+        ease: 'none',
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+      });
+    });
+
+    document.querySelectorAll('.count-up').forEach(el => {
+      const target = Number(el.dataset.target || 0);
+      const suffix = el.dataset.suffix || '';
+      const obj = { val: 0 };
+      gsap.to(obj, {
+        val: target,
+        duration: 1.1,
+        ease: 'power2.out',
+        scrollTrigger: { trigger: el, start: 'top 90%', once: true },
+        onUpdate: () => { el.textContent = `${Math.round(obj.val)}${suffix}`; }
+      });
+    });
+  }
+
+  const sections = document.querySelectorAll('main section[id]');
+  const railDots = document.querySelectorAll('#chapterRail .chapter-dot');
+  const navLinks = document.querySelectorAll('header nav a[href^="#"]');
+
+  function updateActiveChapter(id) {
+    document.body.dataset.chapter = id;
+    railDots.forEach(dot => dot.classList.toggle('is-active', dot.getAttribute('data-chapter') === id));
+    navLinks.forEach(link => {
+      const match = link.getAttribute('href') === `#${id}`;
+      link.classList.toggle('is-active', match);
+      link.classList.toggle('font-semibold', match);
+    });
+  }
+
+  updateActiveChapter('hero');
+
+  if (ScrollTrigger) {
+    sections.forEach(sec => {
+      ScrollTrigger.create({
+        trigger: sec,
+        start: 'top center',
+        end: 'bottom center',
+        onEnter: () => updateActiveChapter(sec.id),
+        onEnterBack: () => updateActiveChapter(sec.id)
+      });
+    });
+    window.addEventListener('resize', () => ScrollTrigger.refresh(), { passive: true });
+  }
+
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', (e) => {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) lenis.scrollTo(target, { offset: -72 });
+      else target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  const progressBar = document.getElementById('scrollProgressBar');
+  const supportsScrollTimeline = CSS.supports('animation-timeline', 'scroll()');
+  const backToTopBtn = document.getElementById('backToTopBtn');
+  const progressCircle = backToTopBtn ? backToTopBtn.querySelector('.progress-circle') : null;
+  const circumference = 2 * Math.PI * 21;
+
+  if (progressCircle) {
+    progressCircle.style.strokeDasharray = `${circumference} ${circumference}`;
+    progressCircle.style.strokeDashoffset = `${circumference}`;
+  }
+
+  function onScrollUpdate() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+
+    if (progressBar && !supportsScrollTimeline && !prefersReducedMotion) {
+      progressBar.style.transform = `scaleX(${pct})`;
+    }
+    if (backToTopBtn) {
+      backToTopBtn.classList.toggle('visible', scrollTop > 280);
+      if (progressCircle) progressCircle.style.strokeDashoffset = circumference - pct * circumference;
+    }
+  }
+
+  window.addEventListener('scroll', onScrollUpdate, { passive: true });
+  onScrollUpdate();
+
+  if (backToTopBtn) {
+    backToTopBtn.addEventListener('click', () => {
+      if (lenis) lenis.scrollTo(0);
+      else window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+    });
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
-  applyTheme(currentTheme);
-  setLanguage(currentLang);
-  initTriangleCanvas();
-  initTerminal();
-  initScrollFeatures();
-  loadGitHubData();
-  setupMobileMenu();
+  const scene3d = initScene3D('webgl-canvas');
+  const savedTheme = localStorage.getItem('jdkinior_theme') ||
+    (document.documentElement.classList.contains('dark') ? 'dark' : 'light');
 
+  applyTheme(savedTheme, scene3d);
+  setLanguage(currentLang);
+  initBrandTypewriterLoop();
+  initCustomCursor();
+  initTerminalTyping();
+  initCardTiltAndSpotlight();
+  initScrollAutoplayVideos();
+  initMedDueCarousel();
+  initInvesoftGallery();
+  initLightbox();
+  setupInteractiveSkills();
+  setupProjectFilters();
+  initScrollytelling(scene3d);
+  loadGitHubData();
+
+  document.querySelectorAll('.theme-toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.classList.contains('dark') ? 'light' : 'dark';
+      applyTheme(next, scene3d);
+    });
+  });
+
+  const toggleLang = () => setLanguage(currentLang === 'es' ? 'en' : 'es');
   const langBtn = document.getElementById('langToggle');
-  if (langBtn) {
-    langBtn.addEventListener('click', () => {
-      setLanguage(currentLang === 'es' ? 'en' : 'es');
+  const mobileLangBtn = document.getElementById('mobileLangToggle');
+  if (langBtn) langBtn.addEventListener('click', toggleLang);
+  if (mobileLangBtn) mobileLangBtn.addEventListener('click', toggleLang);
+
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const mobileMenu = document.getElementById('mobileMenu');
+  if (mobileMenuBtn && mobileMenu) {
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
-  const themeBtns = document.querySelectorAll('.theme-toggle-btn');
-  themeBtns.forEach(btn => {
-    btn.addEventListener('click', toggleTheme);
-  });
-
-  if (window.lucide) {
-    window.lucide.createIcons();
+  const copyBtn = document.getElementById('copyEmailBtn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('invicant@gmail.com')
+        .then(() => showToast(translations[currentLang].contact_toast))
+        .catch(() => showToast('invicant@gmail.com'));
+    });
   }
+
+  if (window.lucide) window.lucide.createIcons();
 });
