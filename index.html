@@ -63,7 +63,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
 
-  <link rel="stylesheet" href="styles.css?v=13.0" />
+  <link rel="stylesheet" href="styles.css?v=14.0" />
 </head>
 <body data-chapter="hero" class="antialiased relative">
 
@@ -159,11 +159,6 @@
     <section id="hero" class="hero-section flex flex-col justify-center pt-28 pb-12">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div class="lg:col-span-7 space-y-5">
-          <div class="hero-anim inline-flex items-center space-x-2.5 px-4 py-2 rounded-full glass-card text-xs font-medium badge-emerald">
-            <span class="w-2 h-2 rounded-full accent-dot-bg"></span>
-            <span data-i18n="hero_badge">Disponible · Ing. de Sistemas y Computación · AWS Certified</span>
-          </div>
-
           <h1 class="hero-anim text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">
             Jorge Eliecer <span class="text-gradient">Delgado Cortés</span>
           </h1>
@@ -448,7 +443,7 @@
 
         <div class="lg:col-span-7 space-y-3 order-1 lg:order-2 parallax-media">
           <div class="rounded-2xl overflow-hidden accent-border bg-black aspect-video">
-            <video autoplay muted loop playsinline preload="auto" controls poster="assets/img/limbo-espectros.jpg?v=2" class="w-full h-full object-cover block scroll-autoplay-video">
+            <video muted loop playsinline preload="none" controls poster="assets/img/limbo-espectros.jpg?v=2" class="w-full h-full object-cover block scroll-autoplay-video">
               <source src="assets/video/limbo-reel.mp4?v=2" type="video/mp4" />
             </video>
           </div>
@@ -559,7 +554,7 @@
       <div class="glass-card showcase-shell rounded-3xl p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center stagger-item">
         <div class="lg:col-span-6 parallax-media">
           <div class="rounded-2xl overflow-hidden accent-border bg-black aspect-video">
-            <video autoplay muted loop playsinline preload="auto" controls poster="assets/img/flexsim-poster.jpg" class="w-full h-full object-cover block scroll-autoplay-video">
+            <video muted loop playsinline preload="none" controls poster="assets/img/flexsim-poster.jpg" class="w-full h-full object-cover block scroll-autoplay-video">
               <source src="assets/video/flexsim-preview.mp4" type="video/mp4" />
             </video>
           </div>
@@ -713,9 +708,9 @@
               <i data-lucide="copy" class="w-4 h-4"></i>
               <span>invicant@gmail.com</span>
             </button>
-            <a href="https://wa.me/573115537459" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
-              <i data-lucide="message-circle" class="w-4 h-4 accent-text"></i>
-              <span>WhatsApp +57 311 553 7459</span>
+            <a href="https://www.linkedin.com/in/jorge-eliecer-delgado-cortes/" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
+              <i data-lucide="linkedin" class="w-4 h-4 accent-text" aria-hidden="true"></i>
+              <span>LinkedIn</span>
             </a>
             <a href="https://github.com/JDkinior" target="_blank" rel="noopener noreferrer" class="btn-press px-5 py-3 rounded-2xl glass-card font-semibold text-sm flex items-center space-x-2">
               <i data-lucide="github" class="w-4 h-4 accent-text"></i>
@@ -764,6 +759,6 @@
     <i data-lucide="arrow-up" class="w-4 h-4 accent-text"></i>
   </button>
 
-  <script type="module" src="script.js?v=18.0"></script>
+  <script type="module" src="script.js?v=19.0"></script>
 </body>
 </html>

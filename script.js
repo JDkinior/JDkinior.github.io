@@ -1,4 +1,6 @@
-import { initScene3D } from './scene3d.js?v=18.0';
+import { initScene3D } from './scene3d.js?v=19.0';
+
+const hasTouchPointer = window.matchMedia('(pointer: coarse)').matches;
 
 const translations = {
   es: {
@@ -17,7 +19,6 @@ const translations = {
     nav_contact: 'Contacto',
     nav_cv: 'CV PDF',
 
-    hero_badge: 'Disponible · Ing. de Sistemas y Computación · AWS Certified',
     hero_role: 'Desarrollador Móvil (Flutter), Web (Laravel/Node), Cloud (AWS) & Deep Learning',
     hero_desc: 'Culminé el plan de estudios de <strong>Ingeniería de Sistemas y Computación</strong> (Universidad de Cundinamarca, Ubaté) e iniciaré mi <strong>Especialización en Inteligencia Artificial</strong> en 2027. Certificado en <strong>AWS Technical Essentials</strong>, construyo apps móviles en Flutter/Firebase, sistemas seguros en Laravel 12, videojuegos 3D en Godot 4 y modelos de Deep Learning.',
     hero_btn_projects: 'Explorar Proyectos',
@@ -137,7 +138,6 @@ const translations = {
     nav_contact: 'Contact',
     nav_cv: 'Resume PDF',
 
-    hero_badge: 'Available · Systems & Computing Eng. · AWS Certified',
     hero_role: 'Mobile (Flutter), Web (Laravel/Node), Cloud (AWS) & Deep Learning Developer',
     hero_desc: 'Completed the <strong>Systems & Computing Engineering</strong> curriculum (Universidad de Cundinamarca, Ubaté) and starting my <strong>AI Specialization</strong> in 2027. Certified in <strong>AWS Technical Essentials</strong>, building Flutter/Firebase mobile apps, secure Laravel 12 systems, Godot 4 3D games, and Deep Learning models.',
     hero_btn_projects: 'Explore Projects',
@@ -750,7 +750,7 @@ function initTerminalTyping() {
     '};'
   ];
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (hasTouchPointer || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     el.textContent = lines.join('\n');
     return;
   }
@@ -864,13 +864,13 @@ function initScrollAutoplayVideos() {
   if (!videos.length) return;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const minimumVisibility = 0.25;
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
       const video = entry.target;
       if (reduced) return;
-      if (entry.isIntersecting) {
+      if (entry.isIntersecting && entry.intersectionRatio >= minimumVisibility) {
         video.muted = true;
-        if (video.readyState === 0) video.load();
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
           playPromise.catch(() => {});
@@ -879,7 +879,7 @@ function initScrollAutoplayVideos() {
         video.pause();
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: minimumVisibility });
 
   videos.forEach(v => {
     v.muted = true;
@@ -1077,22 +1077,19 @@ function initScrollytelling(scene3d) {
   const ScrollTrigger = window.ScrollTrigger;
   let lenis = null;
 
-  if (!prefersReducedMotion && window.Lenis && gsap && ScrollTrigger) {
+  if (gsap && ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 1, touchMultiplier: 1.5 });
+    ScrollTrigger.config({ ignoreMobileResize: true });
+  }
+
+  if (!prefersReducedMotion && !hasTouchPointer && window.Lenis && gsap && ScrollTrigger) {
+    lenis = new window.Lenis({ lerp: 0.085, wheelMultiplier: 1 });
     lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => {
-      lenis.raf(time * 1000);
-      scene3d.tick(time);
-    });
+    gsap.ticker.add((time) => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-  } else {
-    document.documentElement.classList.add('no-lenis');
-    if (gsap && ScrollTrigger) {
-      gsap.registerPlugin(ScrollTrigger);
-      gsap.ticker.add((time) => { if (!prefersReducedMotion) scene3d.tick(time); });
-    }
-    scene3d.renderOnce();
+  }
+  if (!prefersReducedMotion && gsap) {
+    gsap.ticker.add(scene3d.tick);
   }
 
   if (!prefersReducedMotion && gsap && ScrollTrigger) {
@@ -1100,23 +1097,25 @@ function initScrollytelling(scene3d) {
       y: 26, scale: 0.96, opacity: 0, duration: 0.65, stagger: 0.06, ease: 'power3.out', clearProps: 'transform,opacity'
     });
 
-    ScrollTrigger.batch('.stagger-item', {
-      start: 'top 88%',
-      once: true,
-      onEnter: (batch) => {
-        gsap.fromTo(batch, { y: 26, scale: 0.96, opacity: 0 }, {
-          y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity'
-        });
-      }
-    });
-
-    document.querySelectorAll('.parallax-media').forEach(el => {
-      gsap.to(el, {
-        y: -14,
-        ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+    if (!hasTouchPointer) {
+      ScrollTrigger.batch('.stagger-item', {
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => {
+          gsap.fromTo(batch, { y: 26, scale: 0.96, opacity: 0 }, {
+            y: 0, scale: 1, opacity: 1, duration: 0.55, stagger: 0.05, ease: 'power3.out', clearProps: 'transform,opacity'
+          });
+        }
       });
-    });
+
+      document.querySelectorAll('.parallax-media').forEach(el => {
+        gsap.to(el, {
+          y: -14,
+          ease: 'none',
+          scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 1 }
+        });
+      });
+    }
 
     document.querySelectorAll('.count-up').forEach(el => {
       const target = Number(el.dataset.target || 0);
@@ -1138,6 +1137,7 @@ function initScrollytelling(scene3d) {
 
   function updateActiveChapter(id) {
     document.body.dataset.chapter = id;
+    scene3d.setChapter(id);
     railDots.forEach(dot => dot.classList.toggle('is-active', dot.getAttribute('data-chapter') === id));
     navLinks.forEach(link => {
       const match = link.getAttribute('href') === `#${id}`;
@@ -1149,6 +1149,7 @@ function initScrollytelling(scene3d) {
   updateActiveChapter('hero');
 
   if (ScrollTrigger) {
+    const sectionObserver = new ResizeObserver(() => ScrollTrigger.refresh(true));
     sections.forEach(sec => {
       ScrollTrigger.create({
         trigger: sec,
@@ -1157,8 +1158,8 @@ function initScrollytelling(scene3d) {
         onEnter: () => updateActiveChapter(sec.id),
         onEnterBack: () => updateActiveChapter(sec.id)
       });
+      sectionObserver.observe(sec);
     });
-    window.addEventListener('resize', () => ScrollTrigger.refresh(), { passive: true });
   }
 
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {

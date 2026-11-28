@@ -23,17 +23,20 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     return createNoopController();
   }
 
+  const hasTouchPointer = window.matchMedia('(pointer: coarse)').matches;
+  const isLowPower =
+    hasTouchPointer || window.innerWidth < 768 ||
+    (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
+
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+  let width = canvas.clientWidth;
+  let height = canvas.clientHeight;
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
   camera.position.set(0, 0, 7.6);
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isLowPower ? 1.5 : 2));
+  renderer.setSize(width, height, false);
   renderer.setClearColor(0x000000, 0);
-
-  const isLowPower =
-    window.innerWidth < 768 ||
-    (typeof navigator !== 'undefined' && navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4);
 
   const COUNT = isLowPower ? 650 : 1100;
 
@@ -409,11 +412,11 @@ export function initScene3D(canvasId = 'webgl-canvas') {
   const targetGroupPos = new THREE.Vector3(2.1, 0, 0);
 
   let isDarkTheme = document.documentElement.classList.contains('dark');
-  const sectionElements = Array.from(document.querySelectorAll('main section[id]'));
 
   window.addEventListener('pointermove', (e) => {
-    pointerNDC.x = (e.clientX / window.innerWidth) * 2 - 1;
-    pointerNDC.y = -(e.clientY / window.innerHeight) * 2 + 1;
+    if (e.pointerType === 'touch') return;
+    pointerNDC.x = (e.clientX / width) * 2 - 1;
+    pointerNDC.y = -(e.clientY / height) * 2 + 1;
   }, { passive: true });
 
   window.addEventListener('pointerleave', () => {
@@ -429,15 +432,19 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     renderer.render(scene, camera);
   }
 
-  window.addEventListener('resize', () => {
-    const w = window.innerWidth;
-    const h = window.innerHeight;
-    camera.aspect = w / h;
+  // The CSS viewport size stays stable when mobile browser controls move.
+  const canvasObserver = new ResizeObserver(() => {
+    const nextWidth = canvas.clientWidth;
+    const nextHeight = canvas.clientHeight;
+    if (!nextWidth || !nextHeight || (nextWidth === width && nextHeight === height)) return;
+    width = nextWidth;
+    height = nextHeight;
+    camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(w, h);
+    renderer.setSize(width, height, false);
     renderOnce();
   });
+  canvasObserver.observe(canvas);
 
   function setTheme(isDark) {
     isDarkTheme = Boolean(isDark);
@@ -460,24 +467,6 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     renderOnce();
   }
 
-  function detectActiveChapter() {
-    if (!sectionElements.length) return 'hero';
-    const focusY = window.innerHeight * 0.45;
-    let bestId = activeChapter;
-    let bestDist = Infinity;
-
-    for (let i = 0; i < sectionElements.length; i++) {
-      const rect = sectionElements[i].getBoundingClientRect();
-      const center = (rect.top + rect.bottom) * 0.5;
-      const dist = Math.abs(center - focusY);
-      if (dist < bestDist) {
-        bestDist = dist;
-        bestId = sectionElements[i].id;
-      }
-    }
-    return bestId;
-  }
-
   let prevTime = 0;
   let spinAngle = 0;
 
@@ -487,12 +476,11 @@ export function initScene3D(canvasId = 'webgl-canvas') {
     const dt = Math.min(0.05, Math.max(0.001, t - prevTime));
     prevTime = t;
 
-    activeChapter = detectActiveChapter();
     const cfg = CHAPTER_CONFIG[activeChapter] || CHAPTER_CONFIG.hero;
     const targetArr = shapes[cfg.shape] || shapes.sphere;
 
     // Responsive X offset so mobile keeps 3D centered subtly behind cards
-    const mobile = window.innerWidth < 768;
+    const mobile = width < 768;
     targetGroupPos.set(mobile ? 0 : cfg.x, cfg.y, mobile ? cfg.z - 1.2 : cfg.z);
     masterGroup.position.lerp(targetGroupPos, 0.055);
 
@@ -522,14 +510,12 @@ export function initScene3D(canvasId = 'webgl-canvas') {
 
     // Smoothly rotate group
     spinAngle += dt * cfg.rotSpeed;
-    if (cfg.shape === 'gamepad' || cfg.shape === 'shield') {
-      // Face viewer gently while wobbling so the gamepad/shield silhouette stays legible
-      masterGroup.rotation.y += (Math.sin(t * 0.65) * 0.42 - masterGroup.rotation.y) * 0.05;
-      masterGroup.rotation.x += (Math.cos(t * 0.5) * 0.16 - masterGroup.rotation.x) * 0.05;
-    } else {
-      masterGroup.rotation.y = spinAngle;
-      masterGroup.rotation.x += (Math.sin(t * 0.35) * 0.22 - masterGroup.rotation.x) * 0.05;
-    }
+    const facesViewer = cfg.shape === 'gamepad' || cfg.shape === 'shield';
+    const targetRotationY = facesViewer ? Math.sin(t * 0.65) * 0.42 : spinAngle;
+    const targetRotationX = facesViewer ? Math.cos(t * 0.5) * 0.16 : Math.sin(t * 0.35) * 0.22;
+    const deltaY = targetRotationY - masterGroup.rotation.y;
+    masterGroup.rotation.y += Math.atan2(Math.sin(deltaY), Math.cos(deltaY)) * 0.05;
+    masterGroup.rotation.x += (targetRotationX - masterGroup.rotation.x) * 0.05;
 
     // Morph every particle smoothly + apply 3D pointer repulsion/swirl
     const pos = posAttr.array;
@@ -649,15 +635,17 @@ export function initScene3D(canvasId = 'webgl-canvas') {
 
   return {
     tick,
-    renderOnce,
-    setTheme
+    setTheme,
+    setChapter(id) {
+      activeChapter = id;
+    }
   };
 }
 
 function createNoopController() {
   return {
     tick() {},
-    renderOnce() {},
-    setTheme() {}
+    setTheme() {},
+    setChapter() {}
   };
 }
